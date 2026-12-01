@@ -1,0 +1,19 @@
+model_id: MODEL-LGBM-BASE
+run_id: RUN010
+display_name: LightGBM
+family: Ensemble (Boosting)
+core_required: false
+owner: Sumaiya Islam Trisha (M3)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: lightgbm.LGBMClassifier
+scale_numeric: false
+include_fe: false
+params:
+  n_estimators: 200
+  learning_rate: 0.05
+  num_leaves: 31
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+  verbose: -1
+  n_jobs: -1

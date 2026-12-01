@@ -1,0 +1,15 @@
+model_id: MODEL-KNN-BASE
+run_id: RUN002
+display_name: K-Nearest Neighbors
+family: Distance-based
+core_required: true
+owner: Jahidul Islam (M2)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.neighbors.KNeighborsClassifier
+scale_numeric: true
+include_fe: false
+params:
+  n_neighbors: 5
+  weights: uniform
+  metric: minkowski
+  p: 2

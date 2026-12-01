@@ -1,0 +1,17 @@
+model_id: MODEL-DT-BASE
+run_id: RUN004
+display_name: Decision Tree
+family: Tree-based
+core_required: true
+owner: Sumaiya Islam Trisha (M3)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.tree.DecisionTreeClassifier
+scale_numeric: false
+include_fe: false
+params:
+  criterion: gini
+  max_depth: null
+  min_samples_split: 2
+  min_samples_leaf: 1
+  class_weight: null
+  random_state: 42

@@ -1,0 +1,17 @@
+model_id: MODEL-SVM-BASE
+run_id: RUN003
+display_name: Support Vector Machine (RBF)
+family: Kernel-based
+core_required: true
+owner: Jahidul Islam (M2)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.svm.SVC
+scale_numeric: true
+include_fe: false
+params:
+  kernel: rbf
+  C: 1.0
+  gamma: scale
+  probability: true
+  class_weight: null
+  random_state: 42

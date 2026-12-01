@@ -2,8 +2,8 @@ GateID,Steps,Outcome,Assessor,Date,Versions_Reviewed,Evidence_Links,Unresolved_I
 G01,001-004,PASS,Group 6 + M1 Review,2026-12-01,OS v1.2.0; Blueprint v1.2.0,docs/scope.md; docs/responsibility_matrix.csv; README.md; .gitignore; git 563de00,Non-blocking D03 minor clarifications (submission hour/citation/hosting) tracked in course_requirements.md,S02 authorized (already executing)
 G02,005-011,PASS,M1+M2+M4 Verified,2026-12-01,DS001 SHA256 2fe2621d...c31; load_dengue.py; audit_dengue.py; 01_eda_audit.ipynb,docs/dataset_card.md; reports/data_quality_v1.md; TAB01-02; FIG01-05; reports/eda_observations.md; 8/8 pytest,Verify exact CC badge text on Mendeley landing page before final PDF citation,S03 STEP-012-018 authorized
 G03,012-018,PASS,Sanzida Akter Nupur (M4),2026-12-01,SPLIT001 (712/153/153); schema.py; cleaners.py; features.py; pipelines.py,docs/feature_contract.md; docs/evaluation_protocol_v1.md; reports/splits/SPLIT001.csv; reports/leakage_audit_G03.md; TAB03; FIG06; 11/11 pytest,None — test set (n=153) remains strictly locked,S04 STEP-019-027 authorized
-G04,019-027,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-019-026,Blocked until G03 PASS
-G05,028-035,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-028-034,Blocked until G04 PASS
+G04,019-027,PASS,2026-12-01,2026-12-01,Sanzida Akter Nupur (M4) + Group 6,pytest -v (15 passed); nbconvert notebooks/03_baselines.ipynb; TAB04/TAB05/FIG07/FIG08,10 models across 6 families (5 ensembles + 1 MLP) benchmarked on 5-fold Train CV (N=712) & Val (N=153) with test (N=153) untouched,Authorized to proceed to S05 (STEP-028-036 Tuning & XAI)
+G05,028-035,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-028-035,Authorized by G04 PASS
 G06,035-036,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Candidate & threshold freeze before held-out test,Blocked until G05 PASS
 G07,037-042,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-037-041,Blocked until G06 PASS
 G08,043-047,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-043-047,Blocked until G06 & G07 PASS

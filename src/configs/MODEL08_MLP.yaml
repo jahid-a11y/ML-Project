@@ -1,0 +1,22 @@
+model_id: MODEL-MLP-BASE
+run_id: RUN008
+display_name: MLP Classifier
+family: Neural Network
+core_required: true
+owner: Abdur Rahman Nayeem (M5)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.neural_network.MLPClassifier
+scale_numeric: true
+include_fe: false
+params:
+  hidden_layer_sizes:
+    - 64
+    - 32
+  activation: relu
+  solver: adam
+  alpha: 0.0001
+  learning_rate_init: 0.001
+  early_stopping: true
+  validation_fraction: 0.15
+  max_iter: 500
+  random_state: 42

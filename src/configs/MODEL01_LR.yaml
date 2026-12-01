@@ -1,0 +1,17 @@
+model_id: MODEL-LR-BASE
+run_id: RUN001
+display_name: Logistic Regression
+family: Linear / Statistical
+core_required: true
+owner: Jahidul Islam (M2)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.linear_model.LogisticRegression
+scale_numeric: true
+include_fe: false
+params:
+  C: 1.0
+  l1_ratio: 0.0
+  solver: lbfgs
+  max_iter: 1000
+  class_weight: null
+  random_state: 42
