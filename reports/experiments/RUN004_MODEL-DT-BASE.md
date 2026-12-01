@@ -4,10 +4,10 @@
 - **Family:** `Tree-based` | **Core Course Model:** `True`
 - **Owner / Reviewer:** Sumaiya Islam Trisha (M3) / Sanzida Akter Nupur (M4)
 - **Data (`DS001`) SHA-256:** `2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31`
-- **Git Revision:** `15b9f44` | **Config SHA-256:** `efbed4852b37fc5b...`
+- **Git Revision:** `b5bdefe` | **Config SHA-256:** `efbed4852b37fc5b...`
 - **Preprocessing:** `Set A (22 base + temp_missing_flag)` | `scale_numeric=False`
 - **Explicit Parameters:** `{'criterion': 'gini', 'max_depth': None, 'min_samples_split': 2, 'min_samples_leaf': 1, 'class_weight': None, 'random_state': 42}`
-- **Runtime (5-fold CV + Val fit):** `0.31 s`
+- **Runtime (5-fold CV + Val fit):** `0.30 s`
 - **Extra Convergence / Estimator Notes:** None
 - **Warnings Captured (0):** None
 

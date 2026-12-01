@@ -4,10 +4,10 @@
 - **Family:** `Kernel-based` | **Core Course Model:** `True`
 - **Owner / Reviewer:** Jahidul Islam (M2) / Sanzida Akter Nupur (M4)
 - **Data (`DS001`) SHA-256:** `2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31`
-- **Git Revision:** `15b9f44` | **Config SHA-256:** `f3ec6c1e0b4d05bb...`
+- **Git Revision:** `b5bdefe` | **Config SHA-256:** `f3ec6c1e0b4d05bb...`
 - **Preprocessing:** `Set A (22 base + temp_missing_flag)` | `scale_numeric=True`
 - **Explicit Parameters:** `{'kernel': 'rbf', 'C': 1.0, 'gamma': 'scale', 'probability': True, 'class_weight': None, 'random_state': 42}`
-- **Runtime (5-fold CV + Val fit):** `0.49 s`
+- **Runtime (5-fold CV + Val fit):** `0.38 s`
 - **Extra Convergence / Estimator Notes:** n_iter_=[321]
 - **Warnings Captured (1):** ['FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`']
 

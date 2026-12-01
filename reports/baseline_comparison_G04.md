@@ -11,9 +11,9 @@
 
 | Criterion | Requirement | Observed Status | Result |
 |---|---|---|---|
-| Model Count | `>= 8` models | **10 models** (`MODEL-LR-BASE`, `MODEL-KNN-BASE`, `MODEL-SVM-BASE`, `MODEL-DT-BASE`, `MODEL-RF-BASE`, `MODEL-ET-BASE`, `MODEL-GB-BASE`, `MODEL-MLP-BASE`, `MODEL-XGB-BASE`, `MODEL-LGBM-BASE`) | `PASS` |
-| Algorithm Families | `>= 5` distinct families | **6 families**: Linear/Statistical (`LR`), Distance-based (`KNN`), Kernel-based (`SVM`), Tree-based (`DT`), Ensembles (Bagging `RF`, Randomized Trees `ET`, Boosting `GB`/`XGB`/`LGBM`), Neural Network (`MLP`) | `PASS` |
-| Mandatory Ensemble & NN | `>= 1` ensemble & `>= 1` neural network | **5 ensembles** (`RF`, `ET`, `GB`, `XGB`, `LGBM`) + **1 Neural Network** (`MLP Classifier`) | `PASS` |
+| Model Count | `8` core models (`>= 8` required) | **Exact 8 Core Models** (`MODEL-LR-BASE`, `MODEL-KNN-BASE`, `MODEL-SVM-BASE`, `MODEL-DT-BASE`, `MODEL-RF-BASE`, `MODEL-ET-BASE`, `MODEL-GB-BASE`, `MODEL-MLP-BASE`) | `PASS` |
+| Algorithm Families | `>= 5` core algorithm families | **6 families (`>= 5` required)**: Linear/Statistical (`LR`), Distance-based (`KNN`), Kernel-based (`SVM`), Tree-based (`DT`), Ensembles (`RF` Bagging, `ET` Randomized Trees, `GB` Boosting), Neural Network (`MLP`) | `PASS` |
+| Mandatory Ensemble & NN | `>= 1` ensemble & `>= 1` neural network | **3 ensembles** (`RF`, `ET`, `GB`) + **1 Neural Network** (`MLP Classifier`) | `PASS` |
 | Metric Unit Verification | Hand-calculated confusion matrix + continuous score checks | `tests/test_metrics.py` + `tests/test_models.py` + leakage suite (`pytest -v`) | `PASS` |
 | Held-Out Test Isolation | Zero `test` (`N=153`) evaluation before `G06` freeze | Baseline runner evaluates strictly on 5-fold Train CV (`N=712`) and Validation (`N=153`) | `PASS` |
 
@@ -27,8 +27,6 @@ Ordered by `roc_auc_mean` descending (verbatim from [`TAB04_baseline_cv_results.
 | `RUN003` | Support Vector Machine (RBF) | Kernel-based | `True` | `0.9817 ± 0.0057` | `0.9841` | `0.9778` | `0.9852` | `0.9947 ± 0.0026` | `0.9965` | `0.0170` |
 | `RUN006` | Extra Trees | Ensemble (Randomized Trees) | `False` | `0.9747 ± 0.0123` | `0.9841` | `0.9593` | `0.9797` | `0.9938 ± 0.0043` | `0.9956` | `0.0260` |
 | `RUN001` | Logistic Regression | Linear / Statistical | `True` | `0.9775 ± 0.0082` | `0.9841` | `0.9667` | `0.9819` | `0.9930 ± 0.0035` | `0.9958` | `0.0235` |
-| `RUN010` | LightGBM | Ensemble (Boosting) | `False` | `0.9775 ± 0.0121` | `0.9818` | `0.9704` | `0.9818` | `0.9929 ± 0.0030` | `0.9959` | `0.0222` |
-| `RUN009` | XGBoost | Ensemble (Boosting) | `False` | `0.9747 ± 0.0106` | `0.9841` | `0.9594` | `0.9797` | `0.9927 ± 0.0039` | `0.9953` | `0.0208` |
 | `RUN007` | Gradient Boosting | Ensemble (Boosting) | `False` | `0.9634 ± 0.0130` | `0.9727` | `0.9484` | `0.9705` | `0.9918 ± 0.0043` | `0.9947` | `0.0253` |
 | `RUN002` | K-Nearest Neighbors | Distance-based | `True` | `0.9634 ± 0.0122` | `0.9659` | `0.9594` | `0.9703` | `0.9891 ± 0.0047` | `0.9887` | `0.0270` |
 | `RUN008` | MLP Classifier | Neural Network | `True` | `0.9621 ± 0.0123` | `0.9705` | `0.9484` | `0.9693` | `0.9882 ± 0.0038` | `0.9925` | `0.0427` |
@@ -41,10 +39,8 @@ Ordered by `roc_auc` descending (verbatim from [`TAB05_baseline_val_results.csv`
 | Run | Model | `TP / FP / FN / TN` | Accuracy | Sensitivity | Specificity | Pos F1 | ROC-AUC | PR-AUC | Brier |
 |---|---|---|---|---|---|---|---|---|---|
 | `RUN007` | Gradient Boosting | `94 / 2 / 1 / 56` | `0.9804` | `0.9895` | `0.9655` | `0.9843` | `0.9984` | `0.9990` | `0.0148` |
-| `RUN009` | XGBoost | `95 / 2 / 0 / 56` | `0.9869` | `1.0000` | `0.9655` | `0.9896` | `0.9982` | `0.9989` | `0.0138` |
 | `RUN003` | Support Vector Machine (RBF) | `95 / 2 / 0 / 56` | `0.9869` | `1.0000` | `0.9655` | `0.9896` | `0.9980` | `0.9988` | `0.0145` |
 | `RUN006` | Extra Trees | `93 / 2 / 2 / 56` | `0.9739` | `0.9789` | `0.9655` | `0.9789` | `0.9976` | `0.9985` | `0.0242` |
-| `RUN010` | LightGBM | `95 / 3 / 0 / 55` | `0.9804` | `1.0000` | `0.9483` | `0.9845` | `0.9973` | `0.9983` | `0.0154` |
 | `RUN005` | Random Forest | `95 / 2 / 0 / 56` | `0.9869` | `1.0000` | `0.9655` | `0.9896` | `0.9967` | `0.9979` | `0.0224` |
 | `RUN001` | Logistic Regression | `94 / 2 / 1 / 56` | `0.9804` | `0.9895` | `0.9655` | `0.9843` | `0.9831` | `0.9727` | `0.0184` |
 | `RUN002` | K-Nearest Neighbors | `93 / 2 / 2 / 56` | `0.9739` | `0.9789` | `0.9655` | `0.9789` | `0.9806` | `0.9768` | `0.0243` |
@@ -53,10 +49,10 @@ Ordered by `roc_auc` descending (verbatim from [`TAB05_baseline_val_results.csv`
 
 ## 4. Analytical Notes & `S05` Tuning Candidates
 
-1. **Tight Top-Cluster Discrimination Within 1 SD:** Across Train 5-Fold CV, `Random Forest` (`0.9950 ± 0.0034` ROC-AUC), `SVM (RBF)` (`0.9947 ± 0.0026`, highest CV accuracy `0.9817`), `Extra Trees` (`0.9938`), `Logistic Regression` (`0.9930`), `LightGBM` (`0.9929`), and `XGBoost` (`0.9927`) sit within 1 SD of one another; premature single-winner declaration is withheld until `S05` tuning & calibration.
-2. **Ensemble Stabilization vs. Single Decision Tree:** Unregularized single `Decision Tree` (`0.9365 ± 0.0198` CV ROC-AUC, `0.9478` Val ROC-AUC) lags ensembles by ~`0.05`–`0.06` ROC-AUC and misses `5` Dengue Positive validation cases (`FN = 5`), clearly demonstrating variance reduction from bagging (`RF`), randomized thresholds (`ET`), and gradient boosting (`GB`/`XGB`/`LGBM`).
+1. **Tight Top-Cluster Discrimination Within 1 SD:** Across Train 5-Fold CV, `Random Forest` (`0.9950 ± 0.0034` ROC-AUC), `SVM (RBF)` (`0.9947 ± 0.0026`, highest CV accuracy `0.9817`), `Extra Trees` (`0.9938`), `Logistic Regression` (`0.9930`), and `Gradient Boosting` (`0.9918`) sit within 1 SD of one another; premature single-winner declaration is withheld until `S05` tuning & calibration.
+2. **Ensemble Stabilization vs. Single Decision Tree:** Unregularized single `Decision Tree` (`0.9365 ± 0.0198` CV ROC-AUC, `0.9478` Val ROC-AUC) lags ensembles by ~`0.05`–`0.06` ROC-AUC and misses `5` Dengue Positive validation cases (`FN = 5`), clearly demonstrating variance reduction from bagging (`RF`), randomized thresholds (`ET`), and gradient boosting (`GB`).
 3. **MLP Convergence & Calibration Headroom:** `MLP Classifier` converged cleanly (`n_iter_ = 24`, `0` warnings) at `0.9882` CV ROC-AUC (`Brier = 0.0427`) and `0.9799` Val ROC-AUC (`Brier = 0.0450`), leaving clear probability calibration and regularization tuning headroom for `S05`.
-4. **Deprecation Audit (`RUN003`):** `RUN001`, `RUN002`, and `RUN004`–`RUN010` emitted `0` warnings; `RUN003` (`SVC`) captured 1 `scikit-learn 1.9.1` `FutureWarning` noting `SVC(probability=True)` deprecation in favor of `CalibratedClassifierCV(SVC(), ensemble=False)`. We retain raw baseline fidelity here and will adopt `CalibratedClassifierCV` cleanly in `S05`.
-5. **Recommended `S05` Tuning Queue (`STEP-028`, `>= 3` distinct families):** Recommend preregistering **4** tuned models across 4 families: **SVM (RBF)** (Kernel), **Random Forest** (Bagging Ensemble), **XGBoost or Gradient Boosting** (Boosting Ensemble), and **MLP Classifier** (Neural Network).
+4. **Deprecation Audit (`RUN003`):** `RUN001`, `RUN002`, and `RUN004`–`RUN008` emitted `0` warnings; `RUN003` (`SVC`) captured 1 `scikit-learn 1.9.1` `FutureWarning` noting `SVC(probability=True)` deprecation in favor of `CalibratedClassifierCV(SVC(), ensemble=False)`. We retain raw baseline fidelity here and will adopt `CalibratedClassifierCV` cleanly in `S05`.
+5. **Recommended `S05` Tuning Queue (`STEP-028`, `>= 3` distinct families):** Recommend preregistering **4** tuned models across 4 distinct families: **SVM (RBF)** (Kernel), **Random Forest** (Bagging Ensemble), **Gradient Boosting** (Boosting Ensemble), and **MLP Classifier** (Neural Network).
 
 **Gate Outcome:** **`G04 PASS`** — Authorized to proceed to `S05` (`STEP-028`–`STEP-036`).

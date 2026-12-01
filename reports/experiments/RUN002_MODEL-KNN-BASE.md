@@ -4,10 +4,10 @@
 - **Family:** `Distance-based` | **Core Course Model:** `True`
 - **Owner / Reviewer:** Jahidul Islam (M2) / Sanzida Akter Nupur (M4)
 - **Data (`DS001`) SHA-256:** `2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31`
-- **Git Revision:** `15b9f44` | **Config SHA-256:** `6a07ff7249bd0e3d...`
+- **Git Revision:** `b5bdefe` | **Config SHA-256:** `6a07ff7249bd0e3d...`
 - **Preprocessing:** `Set A (22 base + temp_missing_flag)` | `scale_numeric=True`
 - **Explicit Parameters:** `{'n_neighbors': 5, 'weights': 'uniform', 'metric': 'minkowski', 'p': 2}`
-- **Runtime (5-fold CV + Val fit):** `0.53 s`
+- **Runtime (5-fold CV + Val fit):** `0.41 s`
 - **Extra Convergence / Estimator Notes:** None
 - **Warnings Captured (0):** None
 

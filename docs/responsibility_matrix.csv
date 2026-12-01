@@ -5,7 +5,7 @@ TASK-03,Dataset Provenance Audit & EDA (01_eda_audit.ipynb + FIG01-05),Rakib Mon
 TASK-04,UTF-8-sig Intake Cleaning DEC Rules & Bilingual Contract,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Rakib Mondol (M1),S02-S03,D06,Completed
 TASK-05,Locked Stratified Split (SPLIT001) Domain FE & Pipeline Factory,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S03,D05/D07,Completed
 TASK-06,Linear Distance & Kernel Baselines (LR / KNN / SVM),Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Abdur Rahman Nayeem (M5),S04,D08,Completed
-TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB-XGB-LGBM) & Tree Tuning,Sumaiya Islam Trisha (M3),232-15-700,Sanzida Akter Nupur (M4),Jahidul Islam (M2),S04-S05,D08,In Progress (S04 Baselines Completed; S05 Tuning Pending)
+TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB) & Tree Tuning,Sumaiya Islam Trisha (M3),232-15-700,Sanzida Akter Nupur (M4),Jahidul Islam (M2),S04-S05,D08,In Progress (S04 Baselines Completed; S05 Tuning Pending)
 TASK-08,Neural Network Baseline (MLP Classifier) & Tuning,Abdur Rahman Nayeem (M5),232-15-143,Sanzida Akter Nupur (M4) & Sumaiya Islam Trisha (M3),Jahidul Islam (M2),S04-S05,D08,In Progress (S04 Baseline Completed; S05 Tuning Pending)
 TASK-09,Metric Unit-Check Tuning Orchestration & Frozen Held-Out Test (EVAL001),Sanzida Akter Nupur (M4),232-15-759,Jahidul Islam (M2),Rakib Mondol (M1),S04-S07,D05/D10,In Progress (metrics.py & S04 Runner Completed; S05-S07 Pending)
 TASK-10,Global/Local Explainability (SHAP/LIME/Perm + OHE Aggregation),Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Rakib Mondol (M1),S05,D09,Not Started

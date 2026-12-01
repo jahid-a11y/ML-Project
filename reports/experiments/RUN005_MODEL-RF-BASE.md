@@ -4,10 +4,10 @@
 - **Family:** `Ensemble (Bagging)` | **Core Course Model:** `True`
 - **Owner / Reviewer:** Sumaiya Islam Trisha (M3) / Sanzida Akter Nupur (M4)
 - **Data (`DS001`) SHA-256:** `2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31`
-- **Git Revision:** `15b9f44` | **Config SHA-256:** `8408718cfa4030f3...`
+- **Git Revision:** `b5bdefe` | **Config SHA-256:** `8408718cfa4030f3...`
 - **Preprocessing:** `Set A (22 base + temp_missing_flag)` | `scale_numeric=False`
 - **Explicit Parameters:** `{'n_estimators': 200, 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'class_weight': None, 'random_state': 42, 'n_jobs': -1}`
-- **Runtime (5-fold CV + Val fit):** `2.68 s`
+- **Runtime (5-fold CV + Val fit):** `2.16 s`
 - **Extra Convergence / Estimator Notes:** None
 - **Warnings Captured (0):** None
 

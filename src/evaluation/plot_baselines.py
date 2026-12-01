@@ -42,7 +42,7 @@ def generate_baseline_figures() -> None:
     ax.set_yticklabels(labels, fontsize=9.5)
     ax.set_xlim(0.85, 1.01)
     ax.set_xlabel("5-Fold Stratified Train CV Score (N = 712)")
-    ax.set_title("FIG07: Baseline Comparison Across 10 Models / 6 Algorithm Families (Train CV)", fontweight="bold")
+    ax.set_title("FIG07: Baseline Comparison Across 8 Core Models / 6 Algorithm Families (Train CV)", fontweight="bold")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=4, frameon=True)
     plt.tight_layout()
     fig.savefig(fig_dir / "FIG07_baseline_cv_comparison.png", dpi=300, bbox_inches="tight")

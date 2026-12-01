@@ -10,8 +10,8 @@ def test_catalog_meets_course_model_and_family_requirements() -> None:
     core_specs = [s for s in specs if s.core_required]
     families = {s.family for s in specs}
 
-    assert len(core_specs) >= 8
-    assert len(specs) >= 8
+    assert len(core_specs) == 8
+    assert len(specs) == 8
     assert len(families) >= 5
     assert any("Ensemble" in fam for fam in families)
     assert any("Neural" in fam for fam in families)
