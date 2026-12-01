@@ -2,27 +2,28 @@
 
 ## Cover page
 
-**Working project title:** DengueSense AI: An Explainable Machine Learning-Based Early Dengue Screening and Clinical Triage Decision Support System *(Working title; confirm final course title under `D01`)*\
-**Course / Semester / Group:** `OPEN DECISION D01/D03` *(Confirm course code, semester, instructor, and group number from course portal)*\
+**Official course title:** An Explainable Machine Learning-Based Dengue Risk Prediction and Clinical Decision Support System *(Working repo/system codename: DengueSense AI)*\
+**Course / Instructor / Group:** `CSE431` — Machine Learning | Instructor: `Shahriar Shakil` | **Group 6** | **Final Deadline:** `Friday, 11 December 2026`\
 **Project type:** Healthcare industry-oriented machine-learning coursework and educational decision-support prototype\
-**Primary dataset:** `Dengue_Raw_Research_Data_v1.csv` — bilingual (English/Bengali) tabular symptom, exposure, and demographic survey/clinical screening dataset (`1,018` records × `23` columns; `22` predictors + `1` target `dengue_result`)\
-**Version / date:** `v1.0.0` / `2026-12-01`\
-**Status:** Governance and planning baseline; execution is `NOT VERIFIED`; team roster, deadlines, dataset provenance/ethics, and technical choices retain `OPEN DECISION` tags until evidenced\
-**Team:** Five students (`M1`–`M5`); required by project guidelines (`Untitled document.pdf` pp. 3–4); actual names and student IDs are `OPEN DECISION D01`\
-**Operational owner:** `M1` coordinates team records; every work package has a distinct accountable owner and independent reviewer\
+**Primary dataset:** `Dengue_Raw_Research_Data_v1.csv` from Mendeley Data (*Early Detection of Dengue Infection Using Machine Learning: A Survey Dataset from Bangladesh*, DOI: `10.17632/t2h5528tc4.1`, `1,018` records × `23` columns; `22` predictors + `1` target `dengue_result`)\
+**Version / date:** `v1.2.0` / `2026-12-01`\
+**Status:** Governance baseline updated with `CSE431`, Instructor `Shahriar Shakil`, `Friday, 11 December 2026` final deadline, Mendeley Data provenance (`D04`), and public GitHub tracking (`D14`); execution of `S01`–`S02` actively underway\
+**Team:** Five students (`M1` Rakib Mondol `232-15-146`; `M2` Jahidul Islam `232-15-258`; `M3` Sumaiya Islam Trisha `232-15-700`; `M4` Sanzida Akter Nupur `232-15-759`; `M5` Abdur Rahman Nayeem `232-15-143`)\
+**Operational owner:** `M1` (Rakib Mondol) coordinates team records; every work package has a distinct accountable owner and independent reviewer\
 **Scientific authority:** Latest instructor rubric/announcement, then supplied detailed project specification (`Untitled document.pdf`), then verified properties of `Dengue_Raw_Research_Data_v1.csv`\
 **Execution companion:** [DengueSense Project Execution Blueprint](./DENGUESENSE_PROJECT_EXECUTION_BLUEPRINT.md)\
 **Intended output:** Reproducible comparison of at least eight tabular classifiers across at least five algorithm families, hyperparameter tuning of at least three models, explainability evidence (SHAP/LIME/feature importance), a working industry-oriented application using a saved fitted preprocessing-plus-model pipeline, a 17-section PDF report, and a 10-topic presentation\
 **Clinical & industry boundary:** Educational/research early-screening triage prototype; NOT a medical device; NOT validated for clinical diagnosis, laboratory confirmation replacement (NS1/IgM/PCR), prognosis, or treatment prescription
 
-The working title uses "Decision Support System" purely in the educational triage-prototype sense required by the Healthcare industry exploration brief. The working system is restricted to patterns learned from `Dengue_Raw_Research_Data_v1.csv` and must display a prominent non-diagnostic disclaimer on every user-facing prediction view.
+The official title includes "Dengue Risk Prediction and Clinical Decision Support System" to reflect the Healthcare industry-exploration prototype scope. Those terms do **not** grant medical-device or clinical diagnostic authority; the working system is restricted to patterns learned from `Dengue_Raw_Research_Data_v1.csv` and must display a prominent non-diagnostic disclaimer on every user-facing prediction view.
 
 ## Version history
 
 | Version | Date | Change | Approval state |
 |---|---|---|---|
-| v1.0.0 | 2026-12-01 | Initial governance baseline constructed from `Untitled document.pdf`, direct read-only inspection of `Dengue_Raw_Research_Data_v1.csv`, and structural alignment with the team's shared reference templates (`BREASTWISE_*`) | Planning baseline; `D01`–`D15` remain `OPEN DECISION` until team/instructor confirmation |
-| v1.1.0 | Pending | Lock team names/IDs (`D01`), finalized role split (`D02`), course schedule/deadlines (`D03`), dataset provenance/IRB (`D04`), and GitHub remote (`D14`) | Do not assign until team confirmation |
+| v1.0.0 | 2026-12-01 | Initial governance baseline constructed from `Untitled document.pdf`, direct read-only inspection of `Dengue_Raw_Research_Data_v1.csv`, and structural alignment with reference templates | Planning baseline |
+| v1.1.0 | 2026-12-01 | Recorded official title, Group 6, Course: Machine Learning, and 5-member roster (`M1`–`M5`); initialized `STEP-001`–`STEP-004` repository & registry files | Superseded by v1.2.0 |
+| v1.2.0 | 2026-12-01 | Recorded `CSE431`, Instructor `Shahriar Shakil`, Final Deadline `Friday, 11 December 2026` (`01–11 Dec` stage targets), Mendeley Data DOI `10.17632/t2h5528tc4.1` (`D04`), and public GitHub tracking (`D14`: `https://github.com/jahid-a11y/ML-Project.git`) | Active working baseline; `D02` & minor `D03` clarifications await signoff |
 
 Record author, date, reason, evidence, affected `D`/`STEP`/`G` IDs, reviewer, and approval for every revision. Editorial fixes do not alter scientific commitments; any target, cleaning, split, feature-engineering, metric, model-selection, or threshold change requires a version increment and downstream gate reassessment.
 
@@ -164,7 +165,7 @@ All entries below are **`OPEN DECISION`** at project start and block dependent d
 
 | ID | Decision / missing evidence | Owner | Resolve by | Required resolution |
 |---|---|---|---|---|
-| `D01` | Exact project title, course code/section, semester, instructor name, group number, and all 5 members' full names & student IDs | `M1` + all 5 | `STEP-001` | Signed `docs/scope.md` matching official course registration |
+| `D01` | Official title, Course (`Machine Learning`), Group `6`, and all 5 members' names & IDs recorded (`v1.1.0`); **remaining open:** exact course code/section, semester, and instructor name | `M1` + all 5 | `STEP-001` | Fill course code/instructor in `docs/scope.md` |
 | `D02` | Assignment of implementation, tuning, review, and presentation roles across `M1`–`M5` | All 5 (`M1` records) | `STEP-002` | Agreed `docs/responsibility_matrix.csv` with backups |
 | `D03` | Official milestone deadlines, final submission date/time, report formatting/page rules, AI-percentage calculation formula, hosted vs local demo requirement | `M1` with instructor | `STEP-003` | Source-linked `docs/course_requirements.md` |
 | `D04` | Exact provenance of `Dengue_Raw_Research_Data_v1.csv` (primary team survey vs public repository/supervisor), collection dates/sites, consent/IRB status for minors (`age 14–17`, `n=23`), license & GitHub redistribution permission | `M1` + `M2` review | `STEP-005` | Verified `docs/dataset_card.md` + raw storage/Git rule |
@@ -524,17 +525,17 @@ Cover all **10 required topics**: (1) Title, industry & 5 members' names/IDs; (2
 <a id="os-11"></a>
 # 11. Roles, review and human decisions
 
-## 11.1 Proposed 5-member team architecture (`OPEN DECISION D01/D02`)
+## 11.1 Group 6 5-member roster and proposed roles (`D02` pending confirmation)
 
-`Untitled document.pdf` requires a 5-member team where **every member implements, explains, and presents substantive work**. Actual names/IDs are **`OPEN DECISION D01`**; finalize exact assignments in `STEP-002`:
+`Untitled document.pdf` requires a 5-member team where **every member implements, explains, and presents substantive work**. Names and IDs below are transcribed from Group 6's registration table (`2026-12-01`); exact role allocation (`D02`) is finalized by team agreement in `STEP-002`:
 
-| Slot | Student Name & ID (`D01`) | Primary ownership (`D02` proposal) | Independent review duty | Report & slide ownership |
+| Slot | Student Name & ID (Verified) | Primary ownership (`D02` proposal) | Independent review duty | Report & slide ownership |
 |---|---|---|---|---|
-| `M1` | `OPEN (Lead / Coordinator)` | Project coordination, industry framing, dataset provenance (`D04`), EDA notebook & quality audit, report editorial merge | Verify citations, contribution logs, slide footer IDs, and `<25%` AI log | Cover, Abstract, Industry Background, Related Work, Dataset/EDA, Limitations, Contributions/AI |
-| `M2` | `OPEN` | `utf-8-sig` intake, cleaning `DEC` rules, bilingual `feature_contract.md`, `SPLIT001`, `ColumnTransformer` + domain FE, **LR / KNN / SVM** baselines | Audit model evaluation scripts & XAI OHE feature mapping | Preprocessing & Feature Engineering, Leakage control, LR/KNN/SVM methods |
-| `M3` | `OPEN` | Tree & Ensemble suite (**Decision Tree, Random Forest, Extra Trees, Gradient Boosting / XGBoost**) + ensemble tuning execution | Audit `M2` pipeline configs & `M5` MLP convergence logs | System Architecture, Tree/Ensemble model descriptions & tuning |
-| `M4` | `OPEN` | Common run interface, metric unit-check, hyperparameter tuning orchestration (`>=3` models), calibration/thresholding, frozen held-out test (`EVAL`), error/subgroup analysis | Audit `G03` leakage boundaries, positive class order, and test isolation (`G06`) | Experimental Setup, Tuning tables, Results/Comparison, Error analysis |
-| `M5` | `OPEN` | **MLP Classifier** (Neural Network) + tuning, **SHAP/LIME** explainability wrapper + OHE aggregation, **Bilingual App** (`app/`), input validator & parity tests | Clean-clone install test, UI safety disclaimer audit, live demo backup | Neural Net setup, Explainability & Interpretation, Working Application & Demo |
+| `M1` | **Rakib Mondol** (`232-15-146`) | Project coordination, industry framing, dataset provenance (`D04`), EDA notebook & quality audit, report editorial merge | Verify citations, contribution logs, slide footer IDs, and `<25%` AI log | Cover, Abstract, Industry Background, Related Work, Dataset/EDA, Limitations, Contributions/AI |
+| `M2` | **Jahidul Islam** (`232-15-258`) | `utf-8-sig` intake, cleaning `DEC` rules, bilingual `feature_contract.md`, `SPLIT001`, `ColumnTransformer` + domain FE, **LR / KNN / SVM** baselines | Audit model evaluation scripts & XAI OHE feature mapping | Preprocessing & Feature Engineering, Leakage control, LR/KNN/SVM methods |
+| `M3` | **Sumaiya Islam Trisha** (`232-15-700`) | Tree & Ensemble suite (**Decision Tree, Random Forest, Extra Trees, Gradient Boosting / XGBoost**) + ensemble tuning execution | Audit `M2` pipeline configs & `M5` MLP convergence logs | System Architecture, Tree/Ensemble model descriptions & tuning |
+| `M4` | **Sanzida Akter Nupur** (`232-15-759`) | Common run interface, metric unit-check, hyperparameter tuning orchestration (`>=3` models), calibration/thresholding, frozen held-out test (`EVAL`), error/subgroup analysis | Audit `G03` leakage boundaries, positive class order, and test isolation (`G06`) | Experimental Setup, Tuning tables, Results/Comparison, Error analysis |
+| `M5` | **Abdur Rahman Nayeem** (`232-15-143`) | **MLP Classifier** (Neural Network) + tuning, **SHAP/LIME** explainability wrapper + OHE aggregation, **Bilingual App** (`app/`), input validator & parity tests | Clean-clone install test, UI safety disclaimer audit, live demo backup | Neural Net setup, Explainability & Interpretation, Working Application & Demo |
 
 Notice how this balanced matrix ensures all 5 members own real ML/engineering code, cross-review another teammate's artifacts (preventing single-person bottlenecks or leakage), and have concrete material to present orally!
 
@@ -545,18 +546,18 @@ Software defaults or AI suggestions **never** constitute approval. Human teammat
 <a id="os-12"></a>
 # 12. Daily research operations and milestone control
 
-Because official project milestone dates were not specified in `Untitled document.pdf`, the calendar uses **stage-based sequencing (`S01`–`S08`)** with `OPEN DECISION D03` date fields to be locked in `STEP-001` (with an internal 1-day buffer before every instructor deadline):
+Anchored to the confirmed **`CSE431` Final Deadline: Friday, 11 December 2026** (`01 Dec – 11 Dec 2026`, 10-day compressed delivery plan with internal `10 Dec` freeze buffer; exact clock time & intermediate instructor check-ins remain `OPEN` under `D03`):
 
-| Stage | Steps | Exit gate | Core deliverable bundle | Target / Official due (`D03`) |
+| Stage | Steps | Exit gate | Core deliverable bundle | Target Window (`01–11 Dec 2026`) |
 |---|---|---|---|---|
-| `S01` Kickoff, industry framing & governance | `001`–`004` | `G01` | Roster/roles (`D01`/`D02`), instructor rules (`D03`), industry brief, repo + AI/contribution logs | `OPEN` *(Lock in STEP-001)* |
-| `S02` Dataset provenance, quality audit & EDA | `005`–`011` | `G02` | Dataset card (`D04`), immutable `DS001` + `utf-8-sig` loader, anomaly audit, `01_eda_audit.ipynb`, `>=4` charts, bounded prose | `OPEN` *(Lock in STEP-001)* |
-| `S03` Contract, split, cleaning, FE & Pipelines | `012`–`018` | `G03` | `feature_contract.md`, `evaluation_protocol_v1.md`, `SPLIT001`, cleaning `DEC`s, CV FE ablation, `Pipeline` factory, leakage audit | `OPEN` *(Lock in STEP-001)* |
-| `S04` Eight+ baseline models across `>=5` families | `019`–`027` | `G04` | Shared runner, unit-checked metric script, `8+` baseline `RUN` records, comparable CV baseline table/plots | `OPEN` *(Lock in STEP-001)* |
-| `S05` Tuning, XAI & candidate freeze | `028`–`036` | `G05`, `G06` | `>=3` CV tuning searches + before/after table, SHAP/LIME/perm XAI (with OHE aggregation), frozen candidate + hashed `.joblib` | `OPEN` *(Lock in STEP-001)* |
-| `S06` Bilingual industry app & integration | `037`–`042` | `G07` | Bilingual app UI, strict input validator, safety disclaimer, hash-verified wrapper, parity & clean-clone tests | `OPEN` *(Lock in STEP-001)* |
-| `S07` Held-out test, 17-sec report, 10-topic slides & release | `043`–`047` | `G08` | Single untouched held-out `EVAL`, error/subgroup analysis, 17-section PDF report, 10-topic slides (all IDs in every footer), rehearsal, `<25%` AI log, upload receipt | `OPEN` *(Lock in STEP-001)* |
-| `S08` Optional post-course publication study | `048`–`050` | `G09` | Literature gap memo, IRB/minor-ethics & TRIPOD+AI/PROBAST+AI design, journal go/no-go | Post-course only |
+| `S01` Kickoff, industry framing & governance | `001`–`004` | `G01` | Roster/roles (`D01`/`D02`), `CSE431` rules (`D03`), industry brief, repo + AI/contribution logs | `Tue 01 Dec 2026` |
+| `S02` Dataset provenance, quality audit & EDA | `005`–`011` | `G02` | Dataset card (`D04` Mendeley DOI), immutable `DS001` + `utf-8-sig` loader, anomaly audit, `01_eda_audit.ipynb`, `>=4` charts | `Tue 01 – Wed 02 Dec 2026` |
+| `S03` Contract, split, cleaning, FE & Pipelines | `012`–`018` | `G03` | `feature_contract.md`, `evaluation_protocol_v1.md`, `SPLIT001`, cleaning `DEC`s, CV FE ablation, `Pipeline` factory, leakage audit | `Wed 02 – Thu 03 Dec 2026` |
+| `S04` Eight+ baseline models across `>=5` families | `019`–`027` | `G04` | Shared runner, unit-checked metric script, `8+` baseline `RUN` records, comparable CV baseline table/plots | `Thu 03 – Fri 04 Dec 2026` |
+| `S05` Tuning, XAI & candidate freeze | `028`–`036` | `G05`, `G06` | `>=3` CV tuning searches + before/after table, SHAP/LIME/perm XAI (with OHE aggregation), frozen candidate + hashed `.joblib` | `Sat 05 – Sun 06 Dec 2026` |
+| `S06` Bilingual industry app & integration | `037`–`042` | `G07` | Bilingual app UI, strict input validator, safety disclaimer, hash-verified wrapper, parity & clean-clone tests | `Mon 07 – Tue 08 Dec 2026` |
+| `S07` Held-out test, 17-sec report, 10-topic slides & release | `043`–`047` | `G08` | Single untouched held-out `EVAL`, error/subgroup checks, 17-sec PDF report, 10-topic slides (all IDs in every footer), rehearsal, upload receipt | `Wed 09 – Fri 11 Dec 2026` *(Internal target Thu 10 Dec)* |
+| `S08` Optional post-course publication study | `048`–`050` | `G09` | Literature gap memo, IRB/minor-ethics & TRIPOD+AI/PROBAST+AI design, journal go/no-go | After `11 Dec 2026` |
 
 **Daily status rule:** Every active workday, owners post: `STEP / Status (Not Started | In Progress | Completed) / Artifact & Commit / Reviewer / Blocker / Next action`. "Works on my laptop" without a pushed/shared artifact is not `Completed`.
 

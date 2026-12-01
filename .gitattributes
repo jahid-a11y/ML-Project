@@ -1,0 +1,2 @@
+# Preserve exact raw dataset bytes (UTF-8 BOM + CRLF) across OS clones so SHA-256 checks remain valid
+data/raw/*.csv -text

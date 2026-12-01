@@ -1,0 +1,10 @@
+GateID,Steps,Outcome,Assessor,Date,Versions_Reviewed,Evidence_Links,Unresolved_Issues,Next_Authorized
+G01,001-004,OPEN,Pending Team Signoff,2026-12-01,OS v1.2.0; Blueprint v1.2.0,docs/scope.md; docs/responsibility_matrix.csv; README.md; .gitignore,D02 confirm "no change"; D03 exact submission hour/citation/hosting rules,STEP-004 Git push complete; S02 technical work complete awaiting G02 signoff
+G02,005-011,OPEN (Ready for Team Signoff),M1+M2+M4 Review,2026-12-01,DS001 SHA256 2fe2621d...c31; load_dengue.py; audit_dengue.py; 01_eda_audit.ipynb,docs/dataset_card.md; reports/data_quality_v1.md; TAB01-02; FIG01-05; reports/eda_observations.md,Awaiting teammate review & formal G01/G02 signoff,Proceed to S03 STEP-012 upon signoff
+G03,012-018,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-012-017,Blocked until G02 PASS
+G04,019-027,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-019-026,Blocked until G03 PASS
+G05,028-035,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-028-034,Blocked until G04 PASS
+G06,035-036,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Candidate & threshold freeze before held-out test,Blocked until G05 PASS
+G07,037-042,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-037-041,Blocked until G06 PASS
+G08,043-047,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Awaiting STEP-043-047,Blocked until G06 & G07 PASS
+G09,048-050,NOT ASSESSED,OPEN,OPEN,OPEN,OPEN,Separate post-course track,Blocked until G08 PASS

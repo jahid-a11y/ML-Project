@@ -1,0 +1,24 @@
+﻿col_index,column_name,raw_dtype,semantic_group,non_null_count,null_count,raw_nunique,domain_or_top_values
+1,age,int64,numeric_clean,1018,0,53,"min=14, median=33.0, max=71"
+2,gender,str,binary_bilingual,1018,0,2,top=[Male (পুরুষ): 767; Female (মহিলা): 251]
+3,district,str,geographic_dirty_str,1018,0,28,top=[Dhaka: 522; Dhaka : 202; Gazipur: 66]
+4,area_type,str,multiclass_3level_bilingual,1018,0,3,top=[City Corporation / Urban Area (সিটি কর্পোরেশন / শহর অঞ্চল): 837; Municipality / Semi-urban Area (পৌরসভা / আধা-শহর অঞ্চল): 96; Village / Rural Area (গ্রাম / পল্লি অঞ্চল): 85]
+5,ever_dengue,str,binary_bilingual,1018,0,2,top=[No (না): 954; Yes (হ্যাঁ): 64]
+6,household_dengue_exposure_14d,str,multiclass_3level_bilingual,1018,0,3,top=[No (না): 764; Yes (হ্যাঁ): 247; Not sure (নিশ্চিত নই): 7]
+7,stagnant_water,str,multiclass_3level_bilingual,1018,0,3,top=[Yes (হ্যাঁ): 747; No (না): 173; Not sure (নিশ্চিত নই): 98]
+8,fever_days,int64,numeric_clean,1018,0,17,"min=0, median=6.0, max=16"
+9,max_temperature_f,str,numeric_dirty_str,1006,12,11,top=[104: 272; 103: 230; 102: 200]
+10,headache_severity,int64,numeric_clean,1018,0,10,"min=0, median=9.0, max=10"
+11,retro_orbital_pain,int64,numeric_clean,1018,0,11,"min=0, median=5.0, max=10"
+12,muscle_pain,int64,numeric_clean,1018,0,9,"min=0, median=8.0, max=10"
+13,joint_pain,int64,numeric_clean,1018,0,11,"min=0, median=8.0, max=10"
+14,vomiting_per_day,int64,numeric_clean,1018,0,7,"min=0, median=2.0, max=6"
+15,early_nausea,str,binary_bilingual,1018,0,2,top=[Yes (হ্যাঁ): 877; No (না): 141]
+16,early_rash,str,binary_bilingual,1018,0,2,top=[No (না): 794; Yes (হ্যাঁ): 224]
+17,early_bleeding,str,binary_bilingual,1018,0,2,top=[No (না): 962; Yes (হ্যাঁ): 56]
+18,early_abdominal_pain,str,binary_bilingual,1018,0,2,top=[No (না): 653; Yes (হ্যাঁ): 365]
+19,early_fatigue,str,binary_bilingual,1018,0,2,top=[Yes (হ্যাঁ): 787; No (না): 231]
+20,early_appetite_loss,str,binary_bilingual,1018,0,2,top=[Yes (হ্যাঁ): 741; No (না): 277]
+21,early_chills,str,binary_bilingual,1018,0,2,top=[Yes (হ্যাঁ): 568; No (না): 450]
+22,early_diarrhea,str,binary_bilingual,1018,0,2,top=[No (না): 518; Yes (হ্যাঁ): 500]
+23,dengue_result,str,target_binary,1018,0,2,top=[Dengue Positive (ডেঙ্গু পজিটিভ): 630; Dengue Negative (ডেঙ্গু নেগেটিভ): 388]

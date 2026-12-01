@@ -1,0 +1,11 @@
+﻿check_id,column,finding,affected_count,pct_of_1018,evidence_indices_or_values,recommended_action
+QA-01,max_temperature_f,Explicit NaN missing temperature values,12,1.18,"[13, 165, 226, 265, 306, 311, 401, 505, 539, 553, 888, 941]",Retain rows; impute median + missing indicator inside training CV folds (DEC001)
+QA-02,max_temperature_f,Non-numeric misplaced city string ('Munshiganj'),1,0.1,[467],Coerce non-numeric to NaN prior to fold-local median imputation (DEC001)
+QA-03,max_temperature_f,"Physically implausible numeric value ('8' F, outside [95, 108])",1,0.1,[264],"Sanitize values outside [95.0, 108.0] F to NaN prior to fold-local imputation (DEC001)"
+QA-04,district,Leading/trailing whitespace inflation (28 raw -> 20 stripped strings),296,29.08,"e.g. 'Dhaka ' (202), 'Gazipur ' (41), 'Narayanganj ' (22)",Apply deterministic strip + title-case + spelling dictionary (DEC002)
+QA-05,district,"Casing & spelling variants ('gazipur', 'Munsiganj', 'Chadpur', 'Kishorganj')",4,0.39,"gazipur(1), Munsiganj(1), Chadpur(1), Kishorganj(1)",Map canonical spellings + fold-local OHE min_frequency grouping for rare districts (DEC002)
+QA-06,district,Extreme geographic skew & sparse districts (Dhaka=724; 10 districts <=4 rows),724,71.12,Canonical unique=18; Dhaka=724,Evaluate CV sensitivity with/without district; state regional limit in Report Sec. 14
+QA-07,fever_days,Zero fever duration edge records (fever_days == 0),2,0.2,"[73, 311]",Retain by default; verify stability via training-CV sensitivity run (DEC003)
+QA-08,fever_days,Extended fever duration >=15 days (15-16 days),8,0.79,"[35, 50, 58, 246, 264, 312, 341, 370]",Retain legitimate prolonged fever responses (DEC003)
+QA-09,age,Adolescent respondents under age 18 (ages 14-17),23,2.26,"[14, 14, 14, 15, 15, 15, 16, 16, 16, 16]",Verify survey ethics/de-identification under D04 & gate post-course S08 accordingly
+QA-10,ALL,Exact duplicate rows & stripped 22-feature duplicates,0,0.0,"exact=0, stripped=0, feature_vectors=0",Zero duplicates observed; track row indices + SHA-256 in SPLIT001

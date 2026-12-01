@@ -1,12 +1,14 @@
 # DENGUESENSE AI — PROJECT EXECUTION BLUEPRINT
 
 **Governing policy:** [DengueSense Research Operating System](./DENGUESENSE_RESEARCH_OPERATING_SYSTEM.md)\
-**Course / Semester / Group:** `OPEN DECISION D01/D03` *(Confirm course code, semester, instructor, group number, and submission schedule in `STEP-001` & `STEP-003`)*\
-**Planning state:** future work; no step, run, evaluation, app test, or gate is marked complete by this blueprint.\
-**Scope:** 50 focused execution steps across eight stages (`S01`–`S07` coursework + `S08` optional post-course publication track).\
+**Official project title:** An Explainable Machine Learning-Based Dengue Risk Prediction and Clinical Decision Support System\
+**Course / Instructor / Group:** `CSE431` — Machine Learning | Instructor: `Shahriar Shakil` | **Group 6** | **Final Deadline:** `Friday, 11 December 2026` *(Exact submission clock time remains `OPEN` in `D03`)*\
+**Team roster:** `M1` Rakib Mondol (`232-15-146`), `M2` Jahidul Islam (`232-15-258`), `M3` Sumaiya Islam Trisha (`232-15-700`), `M4` Sanzida Akter Nupur (`232-15-759`), `M5` Abdur Rahman Nayeem (`232-15-143`)\
+**Planning state:** `S01`–`S02` actively executing (`01 Dec 2026`); public repository `https://github.com/jahid-a11y/ML-Project.git` connected; Mendeley provenance `10.17632/t2h5528tc4.1` verified.\
+**Scope:** 50 focused execution steps across eight stages (`S01`–`S07` coursework finishing `11 Dec 2026` + `S08` optional post-course publication track).\
 **Authoritative inputs:** `Untitled document.pdf` (pp. 1–4, detailed course requirements) and read-only audit of `Dengue_Raw_Research_Data_v1.csv` (`1,018` rows × `23` columns; SHA-256 `2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31`).\
 **Template alignment:** Structured to mirror the governance rigor of the shared `BREASTWISE_*` reference templates while customized completely for mixed-type, bilingual Dengue symptom screening data and `Untitled document.pdf` deliverables.\
-**Version / date:** `v1.0.0` / `2026-12-01`
+**Version / date:** `v1.2.0` / `2026-12-01`
 
 ## How to use this blueprint
 
@@ -21,15 +23,15 @@
 
 ## Stage map and calendar framework
 
-| Stage | Steps | Target / Official due (`D03`) | Exit gate |
+| Stage | Steps | Target / Official due (`CSE431` 01–11 Dec 2026) | Exit gate |
 |---|---|---|---|
-| `S01` Kickoff, industry framing & governance setup | `001`–`004` | `OPEN` *(Lock in STEP-001/003)* | `G01` |
-| `S02` Dataset provenance, quality audit & EDA | `005`–`011` | `OPEN` | `G02` |
-| `S03` Contract, split, cleaning, FE & leakage-safe Pipelines | `012`–`018` | `OPEN` | `G03` |
-| `S04` Eight+ baseline models across `>=5` families | `019`–`027` | `OPEN` | `G04` |
-| `S05` Hyperparameter tuning, XAI & candidate freeze | `028`–`036` | `OPEN` | `G05`, `G06` |
-| `S06` Bilingual industry application & integration | `037`–`042` | `OPEN` | `G07` |
-| `S07` Held-out test, 17-sec report, 10-topic slides & release | `043`–`047` | `OPEN` | `G08` |
+| `S01` Kickoff, industry framing & governance setup | `001`–`004` | `Tue 01 Dec 2026` | `G01` |
+| `S02` Dataset provenance, quality audit & EDA | `005`–`011` | `Tue 01 – Wed 02 Dec 2026` | `G02` |
+| `S03` Contract, split, cleaning, FE & leakage-safe Pipelines | `012`–`018` | `Wed 02 – Thu 03 Dec 2026` | `G03` |
+| `S04` Eight+ baseline models across `>=5` families | `019`–`027` | `Thu 03 – Fri 04 Dec 2026` | `G04` |
+| `S05` Hyperparameter tuning, XAI & candidate freeze | `028`–`036` | `Sat 05 – Sun 06 Dec 2026` | `G05`, `G06` |
+| `S06` Bilingual industry application & integration | `037`–`042` | `Mon 07 – Tue 08 Dec 2026` | `G07` |
+| `S07` Held-out test, 17-sec report, 10-topic slides & release | `043`–`047` | `Wed 09 – Fri 11 Dec 2026` *(Internal buffer Thu 10 Dec)* | `G08` |
 | `S08` Post-course publication-readiness study | `048`–`050` | Post-course (supervisor schedule) | `G09` |
 
 ## Dependency chain
@@ -1149,39 +1151,42 @@ Cross-check every number in prose against `TAB`/`EVAL` files; run honest `<25%` 
 
 ---
 
-# Appendix A — Adaptable stage-by-stage work calendar template
+# Appendix A — Stage-by-stage 10-day work calendar (`01 Dec – 11 Dec 2026`)
 
-Because exact course dates (`D03`) were not supplied in `Untitled document.pdf`, fill in your team's real calendar dates and internal `-1 day` handoff targets in `STEP-001`:
+Anchored to **`CSE431` Final Deadline: Friday, 11 December 2026** (with internal Thursday, 10 December buffer for final cross-checking & rehearsal):
 
-| Window / Target Date (`D03`) | Stage / Steps | Accountable lead | Required end-of-window evidence |
+| Date Window | Stage / Steps | Accountable lead | Required end-of-window evidence |
 |---|---|---|---|
-| `Day 1 (OPEN)` | `S01` (`001`–`004`) | `M1` + all 5 | `scope.md`, `responsibility_matrix.csv`, `course_requirements.md`, repo + logs (`G01`) |
-| `Days 2–3 (OPEN)` | `S02` (`005`–`011`) | `M1` + `M2` | `dataset_card.md` (`D04`), `load_dengue.py`, `data_quality_v1.md`, `01_eda_audit.ipynb`, `FIG01`–`05` (`G02`) |
-| `Days 4–6 (OPEN)` | `S03` (`012`–`018`) | `M2` + `M4` | `feature_contract.md`, `evaluation_protocol_v1.md`, `SPLIT001`, `cleaners.py`, `features.py` ablation, `pipelines.py` (`G03`) |
-| `Days 7–9 (OPEN)` | `S04` (`019`–`027`) | `M4` + `M2`/`M3`/`M5` | `metrics.py` tests, `8+` baseline `RUN` logs across `>=5` families, `TAB04`, `FIG06`–`07` (`G04`) |
-| `Days 10–12 (OPEN)` | `S05` (`028`–`036`) | `M4` + `M5`/`M3`/`M2` | `>=3` CV tuning runs, `TAB05`, calibration/sensitivity, `XAI001` (OHE grouped), `freeze_manifest.md`, `.joblib` (`G05`, `G06`) |
-| `Days 13–15 (OPEN)` | `S06` (`037`–`042`) | `M5` + `M2`/`M4` | Bilingual `app.py`, `validators.py`, `predictor.py`, `A01`–`A14` clean-clone parity report (`G07`) |
-| `Days 16–18 (OPEN)` | `S07` (`043`–`047`) | `M4` + `M1` + all 5 | `EVAL001` final test, error/subgroup checks, 17-sec PDF report, 10-topic slides (footer IDs), rehearsal, upload receipt (`G08`) |
-| `Post-submission` | `S08` (`048`–`050`) | Supervisor + all | Literature gap memo, minor-ethics/IRB & external validation plan, `G09` go/no-go |
+| `Tue 01 Dec` | `S01` (`001`–`004`) + `S02` (`005`–`009`) | `M1` + `M2` + all 5 | `scope.md`, `responsibility_matrix.csv`, `course_requirements.md`, `dataset_card.md`, `load_dengue.py`, `TAB01`–`02`, `01_eda_audit.ipynb`, `FIG01`–`05` |
+| `Wed 02 Dec` | Close `G02` (`010`–`011`) + `S03` (`012`–`016`) | `M2` + `M1`/`M4` | `eda_observations.md`, `G02`, `feature_contract.md`, `evaluation_protocol_v1.md`, `SPLIT001`, `cleaners.py`, `features.py` ablation |
+| `Thu 03 Dec` | Close `G03` (`017`–`018`) + start `S04` (`019`–`024`) | `M2`/`M3`/`M4`/`M5` | `pipelines.py`, `G03` PASS, `metrics.py` unit check, baseline configs & `RUN001`–`008` |
+| `Fri 04 Dec` | Finish `S04` (`025`–`027`) | `M4` + `M2` | Unified baseline suite, `TAB04`, `FIG06`–`07`, `G04` PASS |
+| `Sat 05 Dec` | `S05` Tuning (`028`–`032`) | `M4` + `M3`/`M5`/`M2` | `TUNE001`–`003+` searches, `TAB05`, calibration & sensitivity checks |
+| `Sun 06 Dec` | `S05` XAI & Freeze (`033`–`036`) | `M5` + `M4` + all 5 | `XAI001` (OHE grouped), `FIG10`–`12`, `freeze_manifest.md`, `G05`/`G06` PASS, `.joblib` + SHA-256 |
+| `Mon 07 – Tue 08 Dec` | `S06` Bilingual App (`037`–`042`) | `M5` + `M2`/`M4` | Bilingual `app.py`, `validators.py`, `predictor.py`, `A01`–`A14` clean-clone parity (`<= 1e-9`), `G07` PASS |
+| `Wed 09 Dec` | `S07` Held-out Test & Draft (`043`–`046`) | `M4` + `M1` + all 5 | `EVAL001` single held-out run, `TAB06`–`07`, `FIG13`–`14`, error/limits analysis, 17-sec PDF draft |
+| `Thu 10 Dec (Buffer)` | Final Report & Slides Rehearsal (`046`–`047`) | `M1` + all 5 | Complete 17-section PDF report, 10-topic slides (full IDs in **every footer**), 5-speaker + live demo rehearsal |
+| `Fri 11 Dec (FINAL)` | Verification, Upload & Receipt (`047`) | `M1` + all 5 | Final clean-run check, portal upload, timestamped receipt, `course-final-v1` tag, `G08` PASS |
+| `Post-11 Dec` | `S08` (`048`–`050`) | Supervisor + all | Literature gap memo, minor-ethics/IRB & external validation plan, `G09` go/no-go |
 
 **Daily cutoff rule:** Every active workday ends with a pushed commit or artifact link + explicit status (`Not Started` | `In Progress` | `Completed`) + blocker tag.
 
-# Appendix B — 5-member responsibility and review matrix (`OPEN DECISION D02`)
+# Appendix B — Group 6 responsibility and review matrix (`D02` pending confirmation)
 
-Replace `M1`–`M5` placeholders with full student names and IDs once `D01` and `D02` are ratified in `STEP-001`–`002`:
+Names and student IDs are populated from Group 6's roster; finalize or adjust role assignments (`D02`) by team signoff in `STEP-002`:
 
 | Work package | Accountable owner (`D02` proposal) | Independent reviewer | Supporting roles | Evidence owned |
 |---|---|---|---|---|
-| Project coordination, schedule, industry framing, tracker | `M1` | All 5 | All report status | `scope.md`, `milestone_evidence.csv`, `decisions.md` |
-| Dataset provenance (`D04`), schema/quality audit, EDA | `M1` | `M2`, `M4` | `M5` checks UI labels | `dataset_card.md`, `data_quality_v1.md`, `01_eda_audit.ipynb`, `FIG01`–`05` |
-| UTF-8-sig intake, `DEC` cleaners, bilingual contract, `SPLIT001`, domain FE & `Pipeline` factory | `M2` | `M4` (leakage audit) | `M1` domain semantics | `load_dengue.py`, `cleaners.py`, `features.py`, `pipelines.py`, `SPLIT001` |
-| Linear/Distance/Kernel baselines (**LR, KNN, SVM**) | `M2` | `M4` | `M3` | `MODEL-LR/KNN/SVM`, `RUN001`–`003` |
-| Tree & Ensemble baselines (**DT, RF, ET, GB/XGB**) + tree tuning | `M3` | `M4` | `M2` checks shared pipeline | `MODEL-DT/RF/ET/GB`, `RUN004`–`007`, tree `TUNE` runs |
-| Neural Network baseline (**MLP Classifier**) + tuning | `M5` | `M4` & `M3` | `M2` checks scaler | `MODEL-MLP`, `RUN008`, convergence logs |
-| Metric contract, tuning orchestration, calibration, sensitivity, frozen `EVAL001` & error analysis | `M4` | `M2` (metric unit check) | Model owners | `metrics.py`, `TAB04`–`07`, `EVAL001`, `freeze_manifest.md` |
-| Global/Local XAI (**SHAP/LIME/Permutation**) & OHE aggregation | `M5` | `M2` feature map, `M4` lineage | `M1` edits clinical prose | `XAI_PROTOCOL.md`, `ohe_aggregator.py`, `FIG10`–`12`, `XAI001` |
-| Bilingual industry app (`app/`), validator, parity & clean-clone tests | `M5` | `M2` clean-clone test, `M4` metric parity | `M1` disclaimer/copy | `app.py`, `validators.py`, `predictor.py`, `APP001` |
-| 17-section PDF Report & 10-topic Slides (`<25%` AI + Contributions) | `M1` coordinates; assigned section authors | All 5 proofread | `M4` fact-checks stats; `M5` demo | Final PDF, Slides (full IDs in footer), `ai_use.md`, `contributions.csv`, receipt |
+| Project coordination, schedule, industry framing, tracker | `M1` Rakib Mondol (`232-15-146`) | All 5 | All report status | `scope.md`, `milestone_evidence.csv`, `decisions.md` |
+| Dataset provenance (`D04`), schema/quality audit, EDA | `M1` Rakib Mondol (`232-15-146`) | `M2`, `M4` | `M5` checks UI labels | `dataset_card.md`, `data_quality_v1.md`, `01_eda_audit.ipynb`, `FIG01`–`05` |
+| UTF-8-sig intake, `DEC` cleaners, bilingual contract, `SPLIT001`, domain FE & `Pipeline` factory | `M2` Jahidul Islam (`232-15-258`) | `M4` (leakage audit) | `M1` domain semantics | `load_dengue.py`, `cleaners.py`, `features.py`, `pipelines.py`, `SPLIT001` |
+| Linear/Distance/Kernel baselines (**LR, KNN, SVM**) | `M2` Jahidul Islam (`232-15-258`) | `M4` | `M3` | `MODEL-LR/KNN/SVM`, `RUN001`–`003` |
+| Tree & Ensemble baselines (**DT, RF, ET, GB/XGB**) + tree tuning | `M3` Sumaiya Islam Trisha (`232-15-700`) | `M4` | `M2` checks shared pipeline | `MODEL-DT/RF/ET/GB`, `RUN004`–`007`, tree `TUNE` runs |
+| Neural Network baseline (**MLP Classifier**) + tuning | `M5` Abdur Rahman Nayeem (`232-15-143`) | `M4` & `M3` | `M2` checks scaler | `MODEL-MLP`, `RUN008`, convergence logs |
+| Metric contract, tuning orchestration, calibration, sensitivity, frozen `EVAL001` & error analysis | `M4` Sanzida Akter Nupur (`232-15-759`) | `M2` (metric unit check) | Model owners | `metrics.py`, `TAB04`–`07`, `EVAL001`, `freeze_manifest.md` |
+| Global/Local XAI (**SHAP/LIME/Permutation**) & OHE aggregation | `M5` Abdur Rahman Nayeem (`232-15-143`) | `M2` feature map, `M4` lineage | `M1` edits clinical prose | `XAI_PROTOCOL.md`, `ohe_aggregator.py`, `FIG10`–`12`, `XAI001` |
+| Bilingual industry app (`app/`), validator, parity & clean-clone tests | `M5` Abdur Rahman Nayeem (`232-15-143`) | `M2` clean-clone test, `M4` metric parity | `M1` disclaimer/copy | `app.py`, `validators.py`, `predictor.py`, `APP001` |
+| 17-section PDF Report & 10-topic Slides (`<25%` AI + Contributions) | `M1` Rakib Mondol coordinates; assigned section authors | All 5 proofread | `M4` fact-checks stats; `M5` demo | Final PDF, Slides (full IDs in footer), `ai_use.md`, `contributions.csv`, receipt |
 
 # Appendix C — Canonical artifact and registry contracts
 
