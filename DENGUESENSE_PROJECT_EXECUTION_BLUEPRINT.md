@@ -17,7 +17,7 @@
 3. Because team roster (`D01`), milestone calendar (`D03`), dataset provenance (`D04`), and GitHub remote (`D14`) were not supplied in `Untitled document.pdf`, mark unknown metadata `OPEN` until confirmed in `S01`–`S02`—never copy names, dates, or WDBC facts from the `BREASTWISE_*` reference files.
 4. At every work session, log STEP ID, date, actual owner, reviewer, artifact/commit hash, verification evidence, decision/deviation, blocker, and next handoff using tracker statuses `Not Started`, `In Progress`, `Completed`.
 5. Parallel work is allowed only once shared upstream contracts (`feature_contract.md`, `SPLIT001`, `evaluation_protocol_v1.md`) are frozen. Only one designated editor merges changes to shared registries.
-6. **Zero held-out test leakage:** never use the `20%` held-out test partition to choose cleaning thresholds, engineered features, rare-district cutoffs, hyperparameters, thresholds, or XAI examples. Freeze `G06` first.
+6. **Zero held-out test leakage:** never use the `15%` (`n=153`) held-out test partition to choose cleaning thresholds, engineered features, rare-district cutoffs, hyperparameters, thresholds, or XAI examples. Freeze `G06` first.
 7. Keep AI-assisted work strictly `< 25%` of substantive effort (`Untitled document.pdf` Sec. 4) and log every AI usage entry honestly as work proceeds.
 8. `S08` (`STEP-048`–`050` / `G09`) is an independent post-course publication track that begins only after `G08` submission and provenance/IRB resolution (`D04`).
 
@@ -340,7 +340,7 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Effort/parallel work:** 1–2 hours.\
 **Inputs:** Class counts (`630/388`), `Untitled document.pdf` Sec. 3.C–E.\
 **Outputs:** `docs/evaluation_protocol_v1.md` (`T05`), closing `D05` & initiating `D10`.\
-**Procedure:** (1) Fix stratified holdout (`80/20` -> `814` train / `204` test, `random_state=42`, yielding ~`504/310` train and ~`126/78` test). (2) Fix training-only `RepeatedStratifiedKFold` or `5-fold` / `10-fold` `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` (recommend `10-fold` or `5-fold × 3 repeats` for stability on `N=814`). (3) Lock required metrics: Accuracy, Positive Precision, Positive Recall (Sensitivity), Specificity, Positive F1, Macro F1, ROC-AUC, PR-AUC, Brier Score. (4) Lock threshold policy (`D10`): either fixed `0.50` OR training-OOF screening threshold (e.g., max Youden's $J$ or `Sensitivity >= 0.92` rule) evaluated cleanly without test access. (5) Define tie-breaking and candidate selection criteria.\
+**Procedure:** (1) Fix stratified three-way split (`70 / 15 / 15` -> `712` train / `153` validation / `153` test, `random_state=42`). (2) Fix training-only `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` on `train` (`n=712`) for CV baselines/tuning, plus `validation` (`n=153`) as dedicated validation holdout for candidate comparison, calibration, and threshold locking. (3) Lock required metrics: Accuracy, Positive Precision, Positive Recall (Sensitivity), Specificity, Positive F1, Macro F1, ROC-AUC, PR-AUC, Brier Score. (4) Lock threshold policy (`D10`): evaluate fixed `0.50` alongside `validation`-selected screening threshold cleanly without touching `test`. (5) Define tie-breaking and candidate selection criteria.\
 **Planning prompt:** "Audit protocol for any unstated averaging rule, threshold ambiguity, or test-access leak."\
 **Implementation prompt:** "Write `docs/evaluation_protocol_v1.md` and lock config parameters in `src/configs/protocol.yaml`."\
 **Human decisions:** All 5 members sign protocol before modeling.\
@@ -352,16 +352,16 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Definition of Done:** Signed protocol committed before split generation.\
 **Next:** `STEP-014`.
 
-## STEP-014 — Create and verify the locked stratified train/test split (`SPLIT001`)
+## STEP-014 — Create and verify the locked `70/15/15` stratified train/val/test split (`SPLIT001`)
 
-**Objective:** Partition `1,018` rows once into immutable `train` (`814`) and `test` (`204`) manifests.\
-**Why:** Guarantees all `8+` models, feature-engineering ablations, and tuning runs see identical development rows while isolating the test partition.\
+**Objective:** Partition `1,018` rows once into immutable `train` (`712`), `val` (`153`), and `test` (`153`) manifests.\
+**Why:** Guarantees all `8+` models, feature-engineering ablations, and tuning runs see identical `train`/`val` rows while keeping `test` untouched.\
 **Owner/reviewer/deadline:** `M2` builds / `M4` audits / `OPEN`.\
 **Prerequisites:** `STEP-012`–`013`.\
 **Effort/parallel work:** 45 minutes; single-owner execution.\
 **Inputs:** `DS001`, `protocol.yaml`.\
 **Outputs:** `src/data/make_split.py`, `reports/splits/SPLIT001.csv` (RowIndex, row_sha256, `dengue_result`, partition), split summary table.\
-**Procedure:** Run stratified split once on raw row indices using `random_state=42`; assert `len(train) == 814`, `len(test) == 204`, `set(train).isdisjoint(test)`, and matching class ratio (~`61.9%` positive in both); also log distribution of `district` and `max_temperature_f` defects across partitions for awareness without tuning seed on them; restrict test evaluation access until `G06`.\
+**Procedure:** Run two-stage stratified split once on raw row indices using `random_state=42`; assert `len(train) == 712`, `len(val) == 153`, `len(test) == 153`, pairwise disjointness across all three splits, and matching class ratio (~`61.9%` positive in all three); restrict `test` evaluation access until `G06`.\
 **Planning prompt:** "Verify zero row overlap and exact class stratification in `SPLIT001`."\
 **Implementation prompt:** "Generate `SPLIT001.csv` deterministically from `DS001` and save split SHA-256."\
 **Human decisions:** `M2` & `M4` sign split parity.\
@@ -580,14 +580,14 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Effort/parallel work:** 1–2 hours (parallel).\
 **Inputs:** `MODEL-MLP-BASE.yaml`, scaled pipeline branch.\
 **Outputs:** `RUN008` (MLP) CV results, loss/iteration log, convergence record.\
-**Procedure:** Use modest tabular architecture suited to `N=814` (e.g., `hidden_layer_sizes=(64, 32)`, `activation='relu'`, `solver='adam'`, `alpha=1e-4`, `early_stopping=True`, `max_iter=500`, `random_state=42`). Capture `n_iter_`, loss curve, and any `ConvergenceWarning`; never suppress warnings.\
+**Procedure:** Use modest tabular architecture suited to `N=712` (e.g., `hidden_layer_sizes=(64, 32)`, `activation='relu'`, `solver='adam'`, `alpha=1e-4`, `early_stopping=True`, `max_iter=500`, `random_state=42`). Capture `n_iter_`, loss curve, and any `ConvergenceWarning`; never suppress warnings.\
 **Planning prompt:** "Audit whether `early_stopping=True` carves out a validation slice properly inside the training fold without touching outer CV validation rows."\
 **Implementation prompt:** "Execute `MODEL-MLP-BASE` via `run_baseline.py` and log convergence status."\
 **Human decisions:** `M5` & `M4` approve architecture and stopping rule.\
 **Version control/evidence:** Commit config + `RUN008`.\
 **Documentation updates:** `model_registry.csv`, Report Sec. 9.\
 **Verification:** `n_iter_` and convergence status recorded across all CV folds; fold-local scaling confirmed.\
-**Common mistakes:** Over-parameterizing (`(512, 256, 128)`) on 814 rows; ignoring `ConvergenceWarning`.\
+**Common mistakes:** Over-parameterizing (`(512, 256, 128)`) on 712 rows; ignoring `ConvergenceWarning`.\
 **Recovery:** Tune regularization/max_iter explicitly in `S05` rather than silently hiding baseline non-convergence.\
 **Definition of Done:** Neural network baseline traceable and logged.\
 **Next:** `STEP-025`.
@@ -621,7 +621,7 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Inputs:** Frozen `SPLIT001` train split, `MODEL*.yaml`, `run_baseline.py`, `metrics.py`.\
 **Outputs:** Consolidated machine-readable `reports/experiments/baseline_cv_results.csv` + per-fold CV OOF scores (held-out `test` partition remains untouched!).\
 **Procedure:** Run batch command from clean repo state; log `DS001` hash, `SPLIT001` hash, Git commit, runtime, warnings, and CV Mean ± SD for every metric; preserve any failed or slow candidate explicitly.\
-**Planning prompt:** "Check that all 8+ runs report identical `N=814` CV fold totals and identical metric definitions."\
+**Planning prompt:** "Check that all 8+ runs report identical `N=712` train CV + `N=153` validation totals and identical metric definitions."\
 **Implementation prompt:** "Execute unified baseline runner and write `baseline_cv_results.csv`."\
 **Human decisions:** `M4` verifies run completeness.\
 **Version control/evidence:** Commit scripts, `baseline_cv_results.csv`, and run logs.\
@@ -665,7 +665,7 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Effort/parallel work:** 1–2 hours.\
 **Inputs:** `TAB04_baseline_comparison.csv`, compute budget.\
 **Outputs:** `src/configs/TUNE_*.yaml` for `>=3` candidates (e.g., **SVM**, **Random Forest**, **Gradient Boosting / XGBoost**, and/or **MLP Classifier** — recommend tuning **4** models covering Kernel, Bagging, Boosting, and Neural families so coverage easily exceeds the minimum 3!), `docs/tuning_plan.md`.\
-**Procedure:** Specify parameter grids/distributions (including preprocessing hyperparams like `district` `min_frequency` if tuned inside CV!), `GridSearchCV` / `RandomizedSearchCV(n_iter=...)`, `StratifiedKFold`, refit scoring (`roc_auc` or `f1` per `D05`), and runtime cap. Confirm **only `SPLIT001` train rows (`814`)** are passed.\
+**Procedure:** Specify parameter grids/distributions (including preprocessing hyperparams like `district` `min_frequency` if tuned inside CV!), `GridSearchCV` / `RandomizedSearchCV(n_iter=...)`, `StratifiedKFold`, refit scoring (`roc_auc` or `f1` per `D05`), and runtime cap. Confirm **only `SPLIT001` train rows (`712`)** enter CV searches, and `val` (`153`) is used strictly to compare tuned candidates & select thresholds.\
 **Planning prompt:** "Verify candidate parameter names match `Pipeline` step prefixes (`clf__C`, `prep__...`) and search budgets finish feasibly."\
 **Implementation prompt:** "Commit `TUNE_*.yaml` configs and `docs/tuning_plan.md` before executing any search."\
 **Human decisions:** All 5 approve candidate list and scoring rule.\
@@ -685,7 +685,7 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Effort/parallel work:** 1 hour.\
 **Inputs:** `TUNE_*.yaml`, `pipelines.py`.\
 **Outputs:** `src/models/run_tuning.py` outputting full `cv_results_.csv`, `best_params.json`, and before/after delta JSON.\
-**Procedure:** Configure `GridSearchCV`/`RandomizedSearchCV(..., return_train_score=True, error_score=np.nan)`; log all candidate rows (never keep only `best_params_`!); assert `X_train.shape[0] == 814`.\
+**Procedure:** Configure `GridSearchCV`/`RandomizedSearchCV(..., return_train_score=True, error_score=np.nan)`; log all candidate rows (never keep only `best_params_`!); assert `X_train.shape[0] == 712`.\
 **Planning prompt:** "Check that `pre_dispatch` and `random_state` produce deterministic search results."\
 **Implementation prompt:** "Implement `run_tuning.py` saving complete `cv_results_` tables and run manifests."\
 **Human decisions:** `M4` & `M2` review runner.\
@@ -703,7 +703,7 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Owner/reviewer/deadline:** Assigned model owner (`M2` or `M3`) / `M4` / `OPEN`.\
 **Prerequisites:** `STEP-029`.\
 **Effort/parallel work:** 1–2 hours.\
-**Inputs:** `TUNE_MODEL1.yaml`, `SPLIT001` train (`814` rows).\
+**Inputs:** `TUNE_MODEL1.yaml`, `SPLIT001` train (`712` rows) & val (`153` rows).\
 **Outputs:** `reports/experiments/TUNE001_*` full CV results, before/after comparison row.\
 **Procedure:** Run search cleanly; inspect top-5 vs worst candidates, train-vs-val gap (overfitting check), and whether best parameters sit at grid boundaries. Evaluate baseline vs tuned using **identical CV folds**.\
 **Planning prompt:** "Check whether apparent improvement exceeds fold-to-fold standard deviation."\
@@ -809,26 +809,26 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Outputs:** Signed `docs/freeze_manifest.md` recording winning `ModelID`, `RUN`/`TUNE` lineage, `Set A`/`Set B` feature choice, exact hyperparams, locked operating threshold (`0.50` or CV-OOF rule from `D10`), `SPLIT001` hash, selection rationale; `G05` & `G06` `PASS` in `docs/gates.csv`.\
 **Procedure:** Review CV sensitivity, specificity, ROC-AUC, PR-AUC, Brier score, XAI clarity, and inference speed; document why the winner outperforms alternatives; verify `test` partition remains unopened; all 5 sign `freeze_manifest.md`.\
 **Planning prompt:** "Confirm zero held-out test numbers appear anywhere in the selection rationale."\
-**Implementation prompt:** "Commit `docs/freeze_manifest.md` and lock `G05`/`G06` `PASS` before training the final frozen pipeline on full 814 train rows."\
+**Implementation prompt:** "Commit `docs/freeze_manifest.md` and lock `G05`/`G06` `PASS` before exporting the final frozen pipeline (`train`-fitted `N=712` or `train+val` refit per protocol)."\
 **Human decisions:** Unanimous 5-member selection signoff.\
 **Version control/evidence:** Git tag `freeze-v1` + `docs/gates.csv`.\
 **Documentation updates:** Report Sec. 11 justification.\
 **Verification:** `G05` & `G06` `PASS`; exact hyperparameters & threshold immutable.\
-**Common mistakes:** Looking at `20%` test scores to break a tie between RF and XGBoost.\
+**Common mistakes:** Looking at `15%` test scores to break a tie between RF and XGBoost.\
 **Recovery:** If test was viewed, mark holdout exploratory and disclose honestly.\
 **Definition of Done:** Frozen model choice and threshold locked (`G06` `PASS`).\
 **Next:** `STEP-036`.
 
-## STEP-036 — Fit on full training split (`N=814`) and serialize hashed pipeline artifact
+## STEP-036 — Export frozen pipeline artifact & verify SHA-256 reload parity
 
-**Objective:** Fit the exact frozen pipeline on the complete `814`-row training partition once and export a SHA-256-verified `.joblib` artifact.\
+**Objective:** Fit the exact frozen pipeline on the approved training partition (`N=712` `train`, preserving exact threshold/calibration validity against `val` `N=153`) once and export a SHA-256-verified `.joblib` artifact.\
 **Why:** Guarantee identical preprocessing, encoding, feature engineering, and estimator weights in both final test evaluation (`STEP-044`) and the industry web app (`S06`).\
 **Owner/reviewer/deadline:** `M2` & `M5` / `M4` verifies / `OPEN`.\
 **Prerequisites:** `G06` `PASS`.\
 **Effort/parallel work:** 1 hour.\
-**Inputs:** Frozen config from `freeze_manifest.md`, `SPLIT001` train indices (`814` rows).\
+**Inputs:** Frozen config from `freeze_manifest.md`, `SPLIT001` train indices (`712` rows).\
 **Outputs:** `models/MODEL_FINAL/denguesense_pipeline_v1.joblib`, `models/MODEL_FINAL/model_card.json` (SHA-256, `sklearn` version, 22 raw feature names/order, class order `[0, 1]`, threshold, lineage), reload parity check.\
-**Procedure:** Fit frozen pipeline once on `train` (`N=814`); serialize full `Pipeline` (never just the classifier!); compute SHA-256; reload in a fresh Python subprocess and assert identical `predict_proba` on 10 training/synthetic test rows (`max_abs_diff == 0.0`).\
+**Procedure:** Fit frozen pipeline once on `train` (`N=712`); serialize full `Pipeline` (never just the classifier!); compute SHA-256; reload in a fresh Python subprocess and assert identical `predict_proba` on 10 training/synthetic test rows (`max_abs_diff == 0.0`).\
 **Planning prompt:** "Confirm the serialized object starts from raw/canonicalized 22-column DataFrame inputs rather than pre-scaled matrices."\
 **Implementation prompt:** "Run `src/models/export_frozen.py`, save `.joblib` + `model_card.json`, and run clean-process reload test."\
 **Human decisions:** `M4` verifies exported hash matches `G06` config.\
@@ -1001,15 +1001,15 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Owner/reviewer/deadline:** `M4` / `M2` / `OPEN`.\
 **Prerequisites:** `STEP-043`.\
 **Effort/parallel work:** 1–2 hours.\
-**Inputs:** `denguesense_pipeline_v1.joblib`, `SPLIT001` test rows (`N=204`, expected ~`126` Positive / `78` Negative), `metrics.py`.\
+**Inputs:** `denguesense_pipeline_v1.joblib`, `SPLIT001` test rows (`N=153`, ~`95` Positive / `58` Negative), `metrics.py`.\
 **Outputs:** `reports/evaluations/EVAL001_final_test.json`, `TAB06_final_test_metrics.csv`, `TAB07_subgroup_checks.csv`, `FIG13_final_confusion_and_roc_pr.png`, `FIG14_final_calibration.png` (and refresh app Performance view data source!).\
-**Procedure:** (1) Run `src/evaluation/eval_final.py` once on test split (`N=204`) at frozen threshold. (2) Compute all metrics with exact numerators/denominators (`TP, FP, FN, TN`). (3) Generate confusion matrix, ROC curve, PR curve, and calibration plot. (4) Compute descriptive subgroup breakdown (`Male vs Female`, `Dhaka vs Non-Dhaka`, `Urban vs Semi-urban/Rural`, `Clean vs Imputed Temperature`) with sample-size warnings. (5) **Hard stop:** do NOT retune or change threshold after viewing `EVAL001`! Also optionally report the `8+` frozen baseline models on test ONLY if clearly labeled secondary descriptive comparison without changing selection.\
-**Planning prompt:** "Verify test sample count (`N=204`), positive class (`1`), and zero post-test model alterations."\
+**Procedure:** (1) Run `src/evaluation/eval_final.py` once on test split (`N=153`) at frozen threshold. (2) Compute all metrics with exact numerators/denominators (`TP, FP, FN, TN`). (3) Generate confusion matrix, ROC curve, PR curve, and calibration plot. (4) Compute descriptive subgroup breakdown (`Male vs Female`, `Dhaka vs Non-Dhaka`, `Urban vs Semi-urban/Rural`, `Clean vs Imputed Temperature`) with sample-size warnings. (5) **Hard stop:** do NOT retune or change threshold after viewing `EVAL001`! Also optionally report the `8+` frozen baseline models on test ONLY if clearly labeled secondary descriptive comparison without changing selection.\
+**Planning prompt:** "Verify test sample count (`N=153`), positive class (`1`), and zero post-test model alterations."\
 **Implementation prompt:** "Execute `eval_final.py`, archive `EVAL001`, generate `TAB06`–`07` and `FIG13`–`14`."\
 **Human decisions:** `M4` & `M2` co-sign `EVAL001`.\
 **Version control/evidence:** Commit evaluation script, metrics JSON, tables, and figures.\
 **Documentation updates:** App Performance view automatically reads `EVAL001`; Report Sec. 11.\
-**Verification:** Counts reconcile (`TP+FP+FN+TN == 204`); script outputs match tables and UI 100%.\
+**Verification:** Counts reconcile (`TP+FP+FN+TN == 153`); script outputs match tables and UI 100%.\
 **Common mistakes:** Adjusting threshold from `0.50` to `0.42` after seeing test FN count; mislabeling CV numbers as Test.\
 **Recovery:** If a pure code bug (e.g., typo in plot axis) is found without changing model/threshold, document and re-run transparently.\
 **Definition of Done:** Immutable final held-out evaluation complete.\
@@ -1023,14 +1023,14 @@ Every STEP records: **STEP ID; date/session ID; objective; owner/reviewer; input
 **Effort/parallel work:** 2 hours.\
 **Inputs:** `EVAL001_final_test.json`, anonymized error predictions, `dataset_card.md`, `XAI001`.\
 **Outputs:** `reports/evaluations/EVAL001_error_and_limits.md` (feeds Report Sec. 11 & 14).\
-**Procedure:** (1) Inspect FN cases (missed dengue positives) and FP cases — check whether misses lack `early_fatigue`/`early_appetite_loss` or have lower temperatures/early presentation. (2) Compute bootstrap 95% confidence intervals on `N=204` held-out metrics (clearly stating single-split bootstrap assumptions) so small-sample uncertainty is transparent. (3) Document structural limits: `71.12%` Dhaka concentration, symptom-only inputs (no CBC/NS1/IgM), `14` defective temperature rows, potential recall bias in early symptoms, unverified `age 14–17` generalizability, single static snapshot (no seasonal/outbreak-wave temporal split).\
-**Planning prompt:** "Audit every conclusion to ensure uncertainty and non-generalizability are stated proportionally to `N=204`."\
+**Procedure:** (1) Inspect FN cases (missed dengue positives) and FP cases — check whether misses lack `early_fatigue`/`early_appetite_loss` or have lower temperatures/early presentation. (2) Compute bootstrap 95% confidence intervals on `N=153` held-out metrics (clearly stating single-split bootstrap assumptions) so small-sample uncertainty is transparent. (3) Document structural limits: `71.12%` Dhaka concentration, symptom-only inputs (no CBC/NS1/IgM), `14` defective temperature rows, potential recall bias in early symptoms, unverified `age 14–17` generalizability, single static snapshot (no seasonal/outbreak-wave temporal split).\
+**Planning prompt:** "Audit every conclusion to ensure uncertainty and non-generalizability are stated proportionally to `N=153`."\
 **Implementation prompt:** "Write `EVAL001_error_and_limits.md` referencing exact `EVAL001` counts and bootstrap seeds."\
 **Human decisions:** All 5 review error & limitation conclusions.\
 **Version control/evidence:** Commit discussion draft.\
 **Documentation updates:** Report Sec. 11 & 14.\
 **Verification:** Every metric/count ties to `EVAL001`; zero clinical exaggeration.\
-**Common mistakes:** Claiming "100% clinical reliability" from one `N=204` Dhaka-heavy holdout.\
+**Common mistakes:** Claiming "100% clinical reliability" from one `N=153` Dhaka-heavy holdout.\
 **Recovery:** Temper overclaims before report assembly.\
 **Definition of Done:** Evidence-aligned error & limitation narrative approved.\
 **Next:** `STEP-046`.
@@ -1122,7 +1122,7 @@ Cross-check every number in prose against `TAB`/`EVAL` files; run honest `<25%` 
 **Prerequisites:** `STEP-048` approved gap.\
 **Effort/parallel work:** Weeks; **pause analysis until ethics/permissions are confirmed**.\
 **Inputs:** `gap_memo.md`, `dataset_card.md`, `TRIPOD+AI` & `PROBAST+AI` guidance.\
-**Outputs:** IRB/ethics documentation (explicitly addressing collection protocol, lab gold standard for `dengue_result`, and `n=23` minors aged `14–17`), external/multi-district validation plan (never reusing the exposed `20%` course holdout!), calibration/decision-curve/fairness plan, `PROBAST+AI` bias appraisal.\
+**Outputs:** IRB/ethics documentation (explicitly addressing collection protocol, lab gold standard for `dengue_result`, and `n=23` minors aged `14–17`), external/multi-district validation plan (never reusing the exposed `15%` course holdout!), calibration/decision-curve/fairness plan, `PROBAST+AI` bias appraisal.\
 **Verification:** Independent validation cohort or nested external evaluation planned; survey recall bias addressed rigorously.\
 **Next:** `STEP-050`.
 
@@ -1196,7 +1196,7 @@ Use immutable IDs (`DS001`, `DEC001`, `SPLIT001`, `MODEL-LR-BASE`, `RUN001`, `TU
 |---|---|---|
 | Raw data | `data/raw/Dengue_Raw_Research_Data_v1.csv` | Read-only; SHA-256 `2fe2621d...c31` unchanged |
 | Feature contract | `docs/feature_contract.md` | Exact 22 predictor order, bilingual maps, `1=Positive` |
-| Split manifest | `reports/splits/SPLIT001.csv` | Disjoint `814/204` row indices + row SHA-256 |
+| Split manifest | `reports/splits/SPLIT001.csv` | Disjoint `712/153/153` (`70/15/15`) row indices + row SHA-256 |
 | Experiment configs | `src/configs/MODEL*.yaml`, `TUNE*.yaml` | Explicit parameters & seeds before execution |
 | Run & tuning logs | `reports/experiments/` | Mean ± SD CV metrics + full `cv_results_` |
 | Frozen pipeline | `models/MODEL_FINAL/denguesense_pipeline_v1.joblib` | Full fitted pipeline + `model_card.json` SHA-256 |

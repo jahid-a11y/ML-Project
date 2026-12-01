@@ -166,10 +166,10 @@ All entries below are **`OPEN DECISION`** at project start and block dependent d
 | ID | Decision / missing evidence | Owner | Resolve by | Required resolution |
 |---|---|---|---|---|
 | `D01` | Official title, Course (`Machine Learning`), Group `6`, and all 5 members' names & IDs recorded (`v1.1.0`); **remaining open:** exact course code/section, semester, and instructor name | `M1` + all 5 | `STEP-001` | Fill course code/instructor in `docs/scope.md` |
-| `D02` | Assignment of implementation, tuning, review, and presentation roles across `M1`–`M5` | All 5 (`M1` records) | `STEP-002` | Agreed `docs/responsibility_matrix.csv` with backups |
-| `D03` | Official milestone deadlines, final submission date/time, report formatting/page rules, AI-percentage calculation formula, hosted vs local demo requirement | `M1` with instructor | `STEP-003` | Source-linked `docs/course_requirements.md` |
-| `D04` | Exact provenance of `Dengue_Raw_Research_Data_v1.csv` (primary team survey vs public repository/supervisor), collection dates/sites, consent/IRB status for minors (`age 14–17`, `n=23`), license & GitHub redistribution permission | `M1` + `M2` review | `STEP-005` | Verified `docs/dataset_card.md` + raw storage/Git rule |
-| `D05` | Holdout train/test split ratio (e.g., `80/20` -> `814/204`), fixed random seed, CV fold count (e.g., `5-fold` or `10-fold` Stratified K-Fold), primary selection metric, threshold policy | `M2`/`M4` propose; all approve | `STEP-013` | Signed `docs/evaluation_protocol_v1.md` before modeling |
+| `D02` | Role & peer-review allocation locked (`2026-12-01`) | All 5 (`M1` records) | `STEP-002` | Ratified `docs/responsibility_matrix.csv` |
+| `D03` | Official deadlines (`11 Dec 2026`), report formatting/page rules, AI-percentage formula, hosted vs local demo requirement | `M1` with instructor | `STEP-003` | `docs/course_requirements.md` |
+| `D04` | Mendeley Data v1 (`10.17632/t2h5528tc4.1`) provenance, self-reported survey label, minor-age (`14–17`, `n=23`) note | `M1` + `M2` review | `STEP-005` | Verified `docs/dataset_card.md` |
+| `D05` | Stratified **`70 / 15 / 15`** Train / Validation / Test split (`712 / 153 / 153`, `random_state=42`) + `5-fold` training-only CV | `M2`/`M4` propose; user locked | `STEP-013` | Signed `docs/evaluation_protocol_v1.md` before modeling |
 | `D06` | Exact cleaning rules for `max_temperature_f` (`12` `NaN`, `'Munshiganj'`, `'8'`), `fever_days` (`0`, `15–16`), `district` spelling variants (`Munsiganj` -> `Munshiganj`, `Chadpur` -> `Chandpur`, `Kishorganj` -> `Kishoreganj`), rare districts (`min_frequency` threshold), and class-balance weighting | `M1`/`M2` propose; `M4` reviews | `STEP-015` | Recorded `DEC` rules with before/after counts & sensitivity check |
 | `D07` | Bilingual normalization contract & domain Feature Engineering candidates (raw-cleaned 22 features vs engineered composites tested via CV ablation) | `M2` + `M1`/`M4` | `STEP-016` | Frozen `docs/feature_contract.md` + ablation evidence |
 | `D08` | Exact 8+ model lineup (e.g., LR, KNN, SVM, DT, RF, ET, GB or XGBoost/LightGBM, MLP), explicit baseline hyperparameters, and tuning search spaces/budgets (`>=3` models) | Model owners + `M4` | `STEP-019`/`028` | Versioned `src/configs/MODEL###.yaml` files |
@@ -347,9 +347,9 @@ Lock one versioned feature contract before any model run (`STEP-012`):
 
 ## 5.2 Split protocol (`D05`)
 
-- **Holdout partition:** One fixed stratified train/test split (`PLANNING RECOMMENDATION`: `80%` train `n=814` / `20%` test `n=204`, fixed `random_state=42`, finalized in `D05`). Verify class balance (~`61.89%` positive) matches across both partitions.
-- **Cross-validation:** Stratified K-Fold (`5-fold` or `10-fold`, fixed seed) strictly inside the `814`-row training partition for baseline comparison, feature-engineering ablation, hyperparameter tuning, and threshold/calibration assessment.
-- **Zero-overlap manifest:** Save `reports/splits/SPLIT001.csv` with original row index, SHA-256 of normalized row values, target, and partition (`train`/`test`). Keep test labels locked until candidate freeze (`G06`).
+- **Three-way stratified partition (`70 / 15 / 15`):** One fixed stratified split (`70%` train `n=712`, `15%` validation `n=153`, `15%` held-out test `n=153`, `random_state=42`, finalized in `D05`). Verify class balance (~`61.89%` positive) matches across all three partitions.
+- **Cross-validation & validation split role:** Stratified `5-fold` CV strictly inside the `712`-row `train` partition for baseline stability checks, feature-engineering ablation, and hyperparameter tuning; the `153`-row `validation` split serves as the independent development validation set for comparing tuned candidates, assessing probability calibration, locking the operating threshold, and selecting local XAI examples.
+- **Zero-overlap manifest:** Save `reports/splits/SPLIT001.csv` with original row index, SHA-256 of normalized row values, target, and partition (`train`/`val`/`test`). Keep `test` (`n=153`) strictly locked until candidate freeze (`G06`).
 
 ## 5.3 Model-specific leakage-safe `ColumnTransformer` & `Pipeline` boundaries
 
@@ -408,12 +408,12 @@ Tune **at least 3 selected models** (e.g., **SVM**, **Random Forest**, and **Gra
 
 ## 6.4 Model comparison and selection freeze (`G06`)
 
-Compare all baseline and tuned candidates strictly on training CV estimates (mean ± SD). Weigh:
+Compare all baseline and tuned candidates strictly on `train` CV (`n=712`) and `validation` (`n=153`) estimates (mean ± SD + validation split). Weigh:
 - **Dengue-Positive Recall/Sensitivity** (cost of missed positive cases in early screening);
 - **Specificity & Precision** (avoiding excessive false alarms in negative febrile patients);
 - **ROC-AUC & PR-AUC** (threshold-free discrimination);
 - **Calibration / stability across folds / interpretability** (XAI reliability).
-Freeze the single selected pipeline, config hash, and threshold policy (`G06`) **before** evaluating the untouched `20%` held-out test set.
+Freeze the single selected pipeline, config hash, and threshold policy (`G06`) **before** evaluating the untouched `15%` (`n=153`) held-out test set.
 
 <a id="os-07"></a>
 # 7. Evaluation protocol and interpretation
@@ -435,7 +435,7 @@ Lock threshold rule prior to final test: either default `0.50` OR a training-CV 
 
 ## 7.3 Held-out evaluation, subgroup checks & error analysis
 
-Execute the frozen pipeline on the `20%` test partition **once** (`STEP-044`). Alongside aggregate metrics, report descriptive **subgroup breakdowns** (subject to sample-size caveats!) across:
+Execute the frozen pipeline on the `15%` (`n=153`) test partition **once** (`STEP-044`). Alongside aggregate metrics, report descriptive **subgroup breakdowns** (subject to sample-size caveats!) across:
 - `gender` (Male vs Female);
 - `district` (`Dhaka` vs non-Dhaka districts);
 - `area_type` (Urban vs Semi-urban/Rural);

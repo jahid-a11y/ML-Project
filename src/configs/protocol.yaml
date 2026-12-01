@@ -1,0 +1,19 @@
+protocol_version: EVAL_PROTOCOL_v1
+random_state: 42
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  expected_counts:
+    total: 1018
+    train: 712
+    val: 153
+    test: 153
+cv:
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+positive_class: 1
+default_threshold: 0.50
+rare_district_min_frequency: 5
+primary_tuning_scoring: roc_auc

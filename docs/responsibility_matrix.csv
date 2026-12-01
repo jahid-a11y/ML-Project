@@ -1,9 +1,9 @@
 TaskID,Deliverable,Accountable_Owner,Student_ID,Independent_Reviewer,Backup_Owner,Target_Stage,Decision_ID,Status
-TASK-01,Coordination & Scope/Industry Brief (docs/scope.md),Rakib Mondol (M1),232-15-146,All Members,Jahidul Islam (M2),S01,D01,In Progress
-TASK-02,Course Rules Deadlines & AI Policy Confirmation,Rakib Mondol (M1),232-15-146,All Members,Sanzida Akter Nupur (M4),S01,D03,Not Started
-TASK-03,Dataset Provenance Audit & EDA (01_eda_audit.ipynb + FIG01-05),Rakib Mondol (M1),232-15-146,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Jahidul Islam (M2),S02,D04,Not Started
-TASK-04,UTF-8-sig Intake Cleaning DEC Rules & Bilingual Contract,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Rakib Mondol (M1),S02-S03,D06,Not Started
-TASK-05,Locked Stratified Split (SPLIT001) Domain FE & Pipeline Factory,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S03,D05/D07,Not Started
+TASK-01,Coordination & Scope/Industry Brief (docs/scope.md),Rakib Mondol (M1),232-15-146,All Members,Jahidul Islam (M2),S01,D01,Completed
+TASK-02,Course Rules Deadlines & AI Policy Confirmation,Rakib Mondol (M1),232-15-146,All Members,Sanzida Akter Nupur (M4),S01,D03,In Progress
+TASK-03,Dataset Provenance Audit & EDA (01_eda_audit.ipynb + FIG01-05),Rakib Mondol (M1),232-15-146,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Jahidul Islam (M2),S02,D04,Completed
+TASK-04,UTF-8-sig Intake Cleaning DEC Rules & Bilingual Contract,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Rakib Mondol (M1),S02-S03,D06,Completed
+TASK-05,Locked Stratified Split (SPLIT001) Domain FE & Pipeline Factory,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S03,D05/D07,Completed
 TASK-06,Linear Distance & Kernel Baselines (LR / KNN / SVM),Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Abdur Rahman Nayeem (M5),S04,D08,Not Started
 TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB-XGB) & Tree Tuning,Sumaiya Islam Trisha (M3),232-15-700,Sanzida Akter Nupur (M4),Jahidul Islam (M2),S04-S05,D08,Not Started
 TASK-08,Neural Network Baseline (MLP Classifier) & Tuning,Abdur Rahman Nayeem (M5),232-15-143,Sanzida Akter Nupur (M4) & Sumaiya Islam Trisha (M3),Jahidul Islam (M2),S04-S05,D08,Not Started
