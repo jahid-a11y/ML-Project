@@ -1,0 +1,24 @@
+{
+  "run_id": "TUNE002",
+  "tune_id": "TUNE-RF",
+  "baseline_model_id": "MODEL-RF-BASE",
+  "search_type": "randomized",
+  "n_trials": 36,
+  "best_params": {
+    "encoder__geo__min_frequency": 10,
+    "clf__n_estimators": 250,
+    "clf__min_samples_split": 2,
+    "clf__min_samples_leaf": 1,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 12,
+    "clf__class_weight": "balanced"
+  },
+  "search_best_cv_roc_auc": 0.995303,
+  "search_train_split_roc_auc": 1.0,
+  "boundary_hits": [
+    "encoder__geo__min_frequency=10 (upper bound)",
+    "clf__min_samples_split=2 (lower bound)",
+    "clf__min_samples_leaf=1 (lower bound)"
+  ],
+  "warnings_count": 0
+}

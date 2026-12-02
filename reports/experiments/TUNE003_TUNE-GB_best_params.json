@@ -1,0 +1,26 @@
+{
+  "run_id": "TUNE003",
+  "tune_id": "TUNE-GB",
+  "baseline_model_id": "MODEL-GB-BASE",
+  "search_type": "randomized",
+  "n_trials": 36,
+  "best_params": {
+    "encoder__geo__min_frequency": 3,
+    "clf__subsample": 1.0,
+    "clf__n_estimators": 100,
+    "clf__min_samples_leaf": 3,
+    "clf__max_features": "sqrt",
+    "clf__max_depth": 2,
+    "clf__learning_rate": 0.15
+  },
+  "search_best_cv_roc_auc": 0.995145,
+  "search_train_split_roc_auc": 0.999901,
+  "boundary_hits": [
+    "encoder__geo__min_frequency=3 (lower bound)",
+    "clf__subsample=1.0 (upper bound)",
+    "clf__n_estimators=100 (lower bound)",
+    "clf__max_depth=2 (lower bound)",
+    "clf__learning_rate=0.15 (upper bound)"
+  ],
+  "warnings_count": 0
+}

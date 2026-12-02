@@ -1,0 +1,20 @@
+{
+  "run_id": "TUNE001",
+  "tune_id": "TUNE-SVM",
+  "baseline_model_id": "MODEL-SVM-BASE",
+  "search_type": "grid",
+  "n_trials": 120,
+  "best_params": {
+    "clf__estimator__C": 10.0,
+    "clf__estimator__class_weight": "balanced",
+    "clf__estimator__gamma": 0.01,
+    "encoder__geo__min_frequency": 10
+  },
+  "search_best_cv_roc_auc": 0.995909,
+  "search_train_split_roc_auc": 0.998152,
+  "boundary_hits": [
+    "clf__estimator__C=10.0 (upper bound)",
+    "clf__estimator__gamma=0.01 (lower bound)"
+  ],
+  "warnings_count": 0
+}

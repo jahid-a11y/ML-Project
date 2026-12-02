@@ -1,0 +1,25 @@
+tune_id: TUNE-MLP
+run_id: TUNE004
+baseline_model_id: MODEL-MLP-BASE
+display_name: MLP Classifier (Tuned)
+family: Neural Network
+owner: Abdur Rahman Nayeem (M5)
+reviewer: Sanzida Akter Nupur (M4)
+estimator_class: sklearn.neural_network.MLPClassifier
+scale_numeric: true
+include_fe: false
+base_params:
+  solver: adam
+  early_stopping: true
+  validation_fraction: 0.15
+  max_iter: 800
+  random_state: 42
+search_type: randomized
+n_iter: 30
+refit_metric: roc_auc
+param_space:
+  clf__hidden_layer_sizes: [[32], [64], [64, 32], [96, 48], [64, 32, 16]]
+  clf__alpha: [0.0001, 0.001, 0.01, 0.05, 0.1]
+  clf__learning_rate_init: [0.0005, 0.001, 0.003, 0.005]
+  clf__activation: ["relu", "tanh"]
+  encoder__geo__min_frequency: [3, 5, 10]
