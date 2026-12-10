@@ -695,7 +695,6 @@ def _render_home_view(txt: dict[str, str], predictor: DenguePredictor, lang: str
             unsafe_allow_html=True,
         )
 
-    st.info(txt["menu_hint"])
     st.warning(f"**{txt['disclaimer_title']}**\n\n{txt['disclaimer_body']}")
 
     col1, col2 = st.columns(2)
