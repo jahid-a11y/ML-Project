@@ -259,11 +259,12 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     nav_screen.click().run()
     assert not at.exception
 
-    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot cleanly rendered
+    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot + Next-Step guidance
     run_btn = [b for b in at.button if UI_COPY["en"]["run_btn"] in b.label][0]
     run_btn.click().run()
     assert not at.exception
     assert len(at.metric) == 3
+    assert any("Risk-Increasing Drivers" in i.value for i in at.info)
 
     # Trigger Warning-Sign Urgent Case preset & submit -> WHO clinical red-flag error banner must show
     urgent_btn = [b for b in at.button if b.label == "Warning-Sign Urgent Case"][0]
@@ -290,11 +291,15 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     else:
         assert any("LOCKED" in i.value for i in at.info)
 
-    # Check Safety view renders cleanly
+    # Check Safety view renders cleanly and supports Bangla switch
     nav_safety = [b for b in at.sidebar.button if b.key == "nav_btn_safety"][0]
     nav_safety.click().run()
     assert not at.exception
     assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
+    at.sidebar.radio[0].set_value("bn").run()
+    assert not at.exception
+    assert any("ক্লিনিক্যাল সতর্কতা" in m.value for m in at.markdown)
+    at.sidebar.radio[0].set_value("en").run()
 
     # Check new Dataset & Team view renders ID-sorted cards (143 < 146 < 258 < 700 < 759) & Provenance expander
     nav_team = [b for b in at.sidebar.button if b.key == "nav_btn_team"][0]

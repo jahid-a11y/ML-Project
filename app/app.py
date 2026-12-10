@@ -632,29 +632,18 @@ def _render_home_view(txt: dict[str, str], predictor: DenguePredictor, lang: str
 
     col1, col2 = st.columns(2)
     with col1:
-        st.subheader("Healthcare Triage Context / কেন এই সিস্টেম")
-        st.markdown(
-            """
-            - **Outbreak Bottleneck:** Seasonal dengue surges overwhelm outpatient clinics in urban hubs like Dhaka before confirmatory lab tests (`NS1`, `IgM/IgG`, `CBC/platelet`) return.
-            - **Intended Stakeholders:** Primary-care triage nurses, telemedicine intake staff, community clinic workers, and febrile citizens seeking structured symptom guidance.
-            - **Bilingual 22-Feature Pipeline:** Accepts both English and বাংলা survey choices, enforces strict clinical bounds (`DEC001`–`004`), and uses the frozen **`TUNE-GB`** model locked prior to held-out testing (`G06`).
-            """
-        )
+        st.subheader(txt["triage_ctx_title"])
+        st.markdown(txt["triage_ctx_md"])
     with col2:
-        st.subheader("Key Clinical Decision Support Capabilities")
-        st.markdown(
-            """
-            - **WHO Warning-Sign Guardrail:** Deterministically triggers urgent physician escalation banners on early bleeding, severe abdominal pain, or persistent vomiting (`>= 3/day`) regardless of probability score.
-            - **Real-Time Local XAI:** Aggregates one-hot SHAP attributions cleanly back to all 22 clinical symptoms so users inspect the exact symptom drivers behind every screening score.
-            - **Zero-Disk Privacy & Cloud Readiness:** Evaluates both single-patient forms and uploaded batch CSVs strictly in memory with SHA-256 startup verification.
-            """
-        )
+        st.subheader(txt["cap_title"])
+        st.markdown(txt["cap_md"])
 
 
 def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> None:
+    st.markdown(f'<div class="dw-hero-title">{txt["screen_hero_title"]}</div>', unsafe_allow_html=True)
     st.warning(f"**{txt['disclaimer_title']}**\n\n{txt['disclaimer_body']}")
 
-    st.markdown("#### Quick Synthetic Demo Presets / ডেমো রোগীর তথ্য (Zero Real Patient PII)")
+    st.markdown(f"#### {txt['presets_header']}")
     pcols = st.columns(len(SYNTHETIC_DEMO_PRESETS))
     for col, pname in zip(pcols, SYNTHETIC_DEMO_PRESETS.keys()):
         if col.button(pname, width="stretch", key=f"btn_preset_{pname}"):
@@ -749,9 +738,10 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> N
                 )
 
             m1, m2, m3 = st.columns(3)
-            m1.metric("Screening Result (Not Diagnosis)", result.screening_label)
-            m2.metric("Model Screening Score", f"{result.screening_score:.4f}")
-            m3.metric("Locked Operating Threshold", f"{result.operating_threshold:.2f}")
+            flag_display = txt["flag_pos"] if result.screening_flag else txt["flag_neg"]
+            m1.metric(txt["res_flag_lbl"], flag_display)
+            m2.metric(txt["res_score_lbl"], f"{result.screening_score:.4f}")
+            m3.metric(txt["res_thresh_lbl"], f"{result.operating_threshold:.2f}")
 
             st.caption(
                 f"Lineage: `{result.tune_id}` (`{result.model_version}`) | Artifact SHA-256: `{result.artifact_sha256_short}...`"
@@ -759,6 +749,19 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> N
             fig_shap = _render_local_shap_figure(result)
             st.pyplot(fig_shap)
             plt.close(fig_shap)
+
+            # Textual Top Symptom Drivers & Next-Step Clinical Guidance
+            pos_drivers = sorted([(k, v) for k, v in result.local_shap.items() if v > 0], key=lambda kv: kv[1], reverse=True)[:3]
+            neg_drivers = sorted([(k, v) for k, v in result.local_shap.items() if v < 0], key=lambda kv: kv[1])[:3]
+            pos_str = ", ".join(f"`{k}` ({v:+.3f})" for k, v in pos_drivers) or "None"
+            neg_str = ", ".join(f"`{k}` ({v:+.3f})" for k, v in neg_drivers) or "None"
+            guidance = txt["guidance_pos"] if (result.screening_flag or result.clinical_red_flags) else txt["guidance_neg"]
+            st.markdown(f"#### {txt['drivers_title']}")
+            st.info(
+                f"- **{txt['pos_drv_lbl']}:** {pos_str}\n"
+                f"- **{txt['neg_drv_lbl']}:** {neg_str}\n\n"
+                f"{guidance}"
+            )
 
         except InputValidationError as exc:
             st.error(f"Input Validation Blocked Model Execution: {exc}")
@@ -797,15 +800,15 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> N
                 st.error(f"Batch CSV Rejected: {exc}")
 
 
-def _render_performance_view() -> None:
-    st.markdown('<div class="dw-hero-title">Model Benchmarks, Final Test &amp; XAI</div>', unsafe_allow_html=True)
+def _render_performance_view(txt: dict[str, str]) -> None:
+    st.markdown(f'<div class="dw-hero-title">{txt["perf_hero_title"]}</div>', unsafe_allow_html=True)
 
     eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
     if eval_path.exists():
         eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
         m = eval_data["held_out_metrics"]
         st.success(
-            f"**Final Held-Out Test Confirmation (`EVAL001`, N = {m['n_samples']}, Threshold {m['threshold']:.2f}) Completed:** "
+            f"**Final Held-Out Test Confirmation · EVAL001 · N = {m['n_samples']} · Threshold {m['threshold']:.2f}:** "
             f"`TP={m['tp']}`, `FP={m['fp']}`, `FN={m['fn']}`, `TN={m['tn']}`"
         )
         t1, t2, t3, t4 = st.columns(4)
@@ -814,30 +817,45 @@ def _render_performance_view() -> None:
         t3.metric("Held-Out Specificity", f"{m['specificity']:.4f}")
         t4.metric("Held-Out Brier Score", f"{m['brier_score']:.4f}")
     else:
+        eval_data = None
         st.info(
-            "**Held-Out Test Partition (`SPLIT001` `test`, `N = 153`) Status: LOCKED / Pending Stage `S07` (`EVAL001`).**\n\n"
+            "**Held-Out Test Partition · SPLIT001 · N = 153 Status: LOCKED / Pending Stage S07.**\n\n"
             "All tables and charts below come dynamically from 5-Fold Train CV (`N = 712`) and Validation (`N = 153`)."
         )
 
     tab0, tab1, tab2, tab3 = st.tabs(
         [
-            "Held-Out Test (`EVAL001`, N=153)",
-            "Baselines (8 Models / 6 Families)",
-            "Tuning & Calibration (S05)",
-            "Global & Local XAI",
+            txt["tab_eval"],
+            txt["tab_base"],
+            txt["tab_tune"],
+            txt["tab_xai"],
         ]
     )
     with tab0:
-        if eval_path.exists():
-            st.markdown("##### Cross-Partition Generalization Reconciliation (`TAB06_final_test_metrics`)")
+        if eval_data is not None:
+            st.markdown("##### Cross-Partition Generalization Reconciliation")
             st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB06_final_test_metrics.csv"), width="stretch", hide_index=True)
             c1, c2 = st.columns(2)
             c1.image(str(ROOT / "reports/figures/FIG14_final_confusion_and_roc_pr.png"), width="stretch")
             c2.image(str(ROOT / "reports/figures/FIG15_final_calibration.png"), width="stretch")
-            st.markdown("##### Held-Out Subgroup & Descriptive Robustness Checks (`TAB07_subgroup_checks`)")
+            st.markdown("##### Held-Out Subgroup & Descriptive Robustness Checks")
             st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB07_subgroup_checks.csv"), width="stretch", hide_index=True)
+
+            if eval_data.get("error_cases"):
+                st.markdown("##### Held-Out Error Case Audit · 3 / 153 Misclassified Records")
+                err_df = pd.DataFrame(eval_data["error_cases"])
+                st.dataframe(err_df, width="stretch", hide_index=True)
+                st.caption(
+                    "Clinical Guardrail Note: Test FN Row #559 (ML Score = 0.0788) reported `vomiting_per_day = 3`, "
+                    "which is caught deterministically by our WHO clinical red-flag alert regardless of probability score."
+                )
+
+            desc_path = ROOT / "reports/tables/TAB06b_all_baselines_test_descriptive.csv"
+            if desc_path.exists():
+                with st.expander("Secondary Descriptive Comparison · All 8 Baselines on Test", expanded=False):
+                    st.dataframe(pd.read_csv(desc_path), width="stretch", hide_index=True)
         else:
-            st.info("Held-out test confirmation artifacts (`TAB06_final_test_metrics`, `FIG14`–`15`) unlock once `EVAL001` executes.")
+            st.info("Held-out test confirmation artifacts unlock once `EVAL001` executes.")
     with tab1:
         st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB04_baseline_cv_results.csv"), width="stretch")
         st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB05_baseline_val_results.csv"), width="stretch")
@@ -859,37 +877,16 @@ def _render_performance_view() -> None:
         st.image(str(ROOT / "reports/figures/FIG13_local_explanations_cases.png"), width="stretch")
 
 
-def _render_safety_view() -> None:
-    st.subheader("Dataset Provenance, Survey Bias & Clinical Deployment Caveats")
-    st.markdown(
-        """
-        - **Dataset Provenance (`D04`):** Mendeley Data v1 (`DOI: 10.17632/t2h5528tc4.1`), *Early Detection of Dengue Infection Using Machine Learning: A Survey Dataset from Bangladesh* (`N = 1,018` rows: `630` Positive / `388` Negative). Target labels were self-reported in a bilingual questionnaire rather than hospital-linked PCR/NS1 lab records.
-        - **Geographic Concentration (`71.12%` Dhaka):** Removing the `district` feature entirely changed `TUNE-GB` 5-fold OOF ROC-AUC by only `-0.0004` (`0.9947 -> 0.9943`), proving symptom rules drive discrimination rather than city lookup; unseen districts route safely into scikit-learn's `infrequent` OHE bucket.
-        - **Survey Recall Patterns (`EDA RF17`):** Strong model sensitivity to `early_appetite_loss` (#2 SHAP) and `early_fatigue` (#6 SHAP) reflects retrospective survey recall associations rather than standalone biological causation.
-        - **Symptom-Only Scope:** No hematocrit, platelet count, WBC, or NS1/IgM assay inputs exist in the schema. Always corroborate any screening flag with standard clinical examination and dengue laboratory testing.
-        """
-    )
+def _render_safety_view(txt: dict[str, str]) -> None:
+    st.markdown(f'<div class="dw-hero-title">{txt["safety_hero_title"]}</div>', unsafe_allow_html=True)
+    st.markdown(txt["safety_md"])
 
 
-def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None:
-    if lang == "bn":
-        hero_title = "ডেটাসেট ও ডেঙ্গুওয়াচ AI পরিচিতি"
-        notice_text = (
-            "⚠ <strong>শিক্ষামূলক ও নন-ক্লিনিক্যাল নোটিশ:</strong> DengueWatch AI একটি পাবলিক গবেষণা জরিপ ডেটাসেটের ওপর ভিত্তি করে "
-            "তৈরি শিক্ষামূলক মেশিন লার্নিং প্রোটোটাইপ। এটি কোনো চিকিৎসাসামগ্রী নয় এবং রোগ নির্ণয় বা চিকিৎসার সিদ্ধান্তে ব্যবহারযোগ্য নয়।"
-        )
-    else:
-        hero_title = "Dataset & About DengueWatch AI"
-        notice_text = (
-            "⚠ <strong>Educational &amp; Non-Clinical Notice:</strong> DengueWatch AI is an educational machine-learning prototype built using a "
-            "public research survey dataset. It is not a medical device and must not be used to diagnose, screen, or guide clinical treatment. "
-            "Any health concern should be discussed with a qualified healthcare professional."
-        )
-
+def _render_dataset_and_team_view(lang: str, txt: dict[str, str], predictor: DenguePredictor) -> None:
     st.markdown(
         f"""
-        <div class="dw-hero-title">{hero_title}</div>
-        <div class="dw-banner-notice">{notice_text}</div>
+        <div class="dw-hero-title">{txt["team_hero_title"]}</div>
+        <div class="dw-banner-notice">{txt["team_notice_html"]}</div>
         """,
         unsafe_allow_html=True,
     )
@@ -901,12 +898,12 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
             <div class="dw-info-card">
                 <div class="dw-info-card-title">🗄️ Official Dataset Provenance</div>
                 <ul>
-                    <li><strong>Dataset:</strong> Early Detection of Dengue Infection Using Machine Learning (Bangladesh Survey)</li>
-                    <li><strong>Repository:</strong> Mendeley Data (<span class="dw-chip">Version 1</span>)</li>
+                    <li><strong>Dataset:</strong> Early Detection of Dengue Infection Using Machine Learning — Bangladesh Survey</li>
+                    <li><strong>Repository:</strong> Mendeley Data · <span class="dw-chip">Version 1</span></li>
                     <li><strong>DOI:</strong> <span class="dw-chip">10.17632/t2h5528tc4.1</span> | <strong>Format:</strong> <span class="dw-chip">UTF-8-SIG CSV</span></li>
-                    <li><strong>Creators:</strong> Md Niazul Islam Naim &amp; Abir Hasan (Bangladesh Survey Cohort)</li>
-                    <li><strong>Predictors:</strong> 22 bilingual features covering demographics, exposure history, fever days &amp; temperature, pain scales (0–10), and 8 early symptoms</li>
-                    <li><strong>Target Contract:</strong> <span class="dw-chip">Negative → 0</span> (388), <span class="dw-chip">Positive → 1</span> (630, positive class); N = 1,018</li>
+                    <li><strong>Creators:</strong> Md Niazul Islam Naim &amp; Abir Hasan</li>
+                    <li><strong>Predictors:</strong> 22 bilingual features covering demographics, exposure history, fever days &amp; temperature, 0–10 pain scales, and 8 early symptoms</li>
+                    <li><strong>Target Contract:</strong> <span class="dw-chip">Negative → 0</span> · 388, <span class="dw-chip">Positive → 1</span> · 630; N = 1,018</li>
                 </ul>
             </div>
             """,
@@ -918,9 +915,9 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
             <div class="dw-info-card">
                 <div class="dw-info-card-title">⚠️ Key Limitations &amp; Responsible-Use Boundaries</div>
                 <ul>
-                    <li><strong>Survey Self-Report Cohort:</strong> 1,018 bilingual Google Forms responses (71.12% Dhaka); outcomes are self-reported rather than hospital PCR/NS1 lab records.</li>
+                    <li><strong>Survey Self-Report Cohort:</strong> 1,018 bilingual Google Forms responses with 71.12% Dhaka share; outcomes are self-reported rather than hospital PCR/NS1 lab records.</li>
                     <li><strong>Survey Recall Association:</strong> Sharp signal on <span class="dw-chip">early_appetite_loss</span> and <span class="dw-chip">early_fatigue</span> reflects retrospective symptom recall associations.</li>
-                    <li><strong>Symptom-Only Model Scope:</strong> Calibrated <span class="dw-chip">TUNE-GB</span> scores (threshold <span class="dw-chip">0.40</span>) exclude CBC platelet, WBC, hematocrit, and NS1 assay markers.</li>
+                    <li><strong>Symptom-Only Model Scope:</strong> Calibrated <span class="dw-chip">TUNE-GB</span> scores at threshold <span class="dw-chip">0.40</span> exclude CBC platelet, WBC, hematocrit, and NS1 assay markers.</li>
                     <li><strong>Non-Clinical Prototype:</strong> Built strictly for CSE431 coursework; never for clinical diagnosis, autonomous triage, or treatment replacement.</li>
                 </ul>
             </div>
@@ -933,14 +930,14 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
         st.markdown(
             """
             <div class="dw-stat-card">
-                <div class="dw-stat-head">CLASS DISTRIBUTION (FULL COHORT · N = 1,018)</div>
+                <div class="dw-stat-head">CLASS DISTRIBUTION · FULL COHORT · N = 1,018</div>
                 <div class="dw-bar">
                     <div style="width: 38.11%; background-color: #059669;"></div>
                     <div style="width: 61.89%; background-color: #ef4444;"></div>
                 </div>
                 <div class="dw-stat-foot">
-                    <span>Negative (0): 388 (38.11%)</span>
-                    <span>Positive (1): 630 (61.89%)</span>
+                    <span>Negative 0: 388 · 38.11%</span>
+                    <span>Positive 1: 630 · 61.89%</span>
                 </div>
             </div>
             """,
@@ -950,16 +947,16 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
         st.markdown(
             """
             <div class="dw-stat-card">
-                <div class="dw-stat-head">STRATIFIED HOLDOUT PARTITION (SPLIT001 · SEED 42)</div>
+                <div class="dw-stat-head">STRATIFIED HOLDOUT PARTITION · SPLIT001 · SEED 42</div>
                 <div class="dw-bar">
                     <div style="width: 70.00%; background-color: #0ea5e9;"></div>
                     <div style="width: 15.00%; background-color: #6366f1;"></div>
                     <div style="width: 15.00%; background-color: #f59e0b;"></div>
                 </div>
                 <div class="dw-stat-foot">
-                    <span>Train / 5-Fold CV (70%): 712 rows</span>
-                    <span>Val (15%): 153 rows</span>
-                    <span>Locked Test (15%): 153 rows</span>
+                    <span>Train / CV 70%: 712 rows</span>
+                    <span>Val 15%: 153 rows</span>
+                    <span>Test 15%: 153 rows</span>
                 </div>
             </div>
             """,
@@ -968,15 +965,15 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
 
     part_df = pd.DataFrame(
         [
-            {"Partition": "Full Mendeley Survey Dataset", "Total Rows": 1018, "Negative (0)": "388 (38.11%)", "Positive (1)": "630 (61.89%)"},
-            {"Partition": "Training / 5-Fold CV Pool (70%)", "Total Rows": 712, "Negative (0)": "272 (38.20%)", "Positive (1)": "440 (61.80%)"},
-            {"Partition": "Validation Pool (15%)", "Total Rows": 153, "Negative (0)": "58 (37.91%)", "Positive (1)": "95 (62.09%)"},
-            {"Partition": "Locked Held-Out Test Split (15%)", "Total Rows": 153, "Negative (0)": "58 (37.91%)", "Positive (1)": "95 (62.09%)"},
+            {"Partition": "Full Mendeley Survey Dataset", "Total Rows": 1018, "Negative 0": "388 · 38.11%", "Positive 1": "630 · 61.89%"},
+            {"Partition": "Training / 5-Fold CV Pool · 70%", "Total Rows": 712, "Negative 0": "272 · 38.20%", "Positive 1": "440 · 61.80%"},
+            {"Partition": "Validation Pool · 15%", "Total Rows": 153, "Negative 0": "58 · 37.91%", "Positive 1": "95 · 62.09%"},
+            {"Partition": "Held-Out Test Split · 15%", "Total Rows": 153, "Negative 0": "58 · 37.91%", "Positive 1": "95 · 62.09%"},
         ]
     )
     st.dataframe(part_df, width="stretch", hide_index=True)
 
-    with st.expander("Verified Dataset Audit Summary", expanded=False):
+    with st.expander(txt["audit_expander"], expanded=False):
         t1, t2 = st.tabs(["Audit Tables", "EDA Visuals"])
         with t1:
             st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB01_schema_summary.csv"), width="stretch")
@@ -985,16 +982,19 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
         with t2:
             c1, c2 = st.columns(2)
             c1.image(str(ROOT / "reports/figures/FIG01_target_and_demographics.png"), width="stretch")
-            c2.image(str(ROOT / "reports/figures/FIG05_symptom_positivity_rates.png"), width="stretch")
+            c2.image(str(ROOT / "reports/figures/FIG02_numeric_distributions_and_outliers.png"), width="stretch")
             c3, c4 = st.columns(2)
             c3.image(str(ROOT / "reports/figures/FIG03_missingness_and_data_defects.png"), width="stretch")
-            c4.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
+            c4.image(str(ROOT / "reports/figures/FIG04_correlation_and_association_heatmaps.png"), width="stretch")
+            c5, c6 = st.columns(2)
+            c5.image(str(ROOT / "reports/figures/FIG05_symptom_positivity_rates.png"), width="stretch")
+            c6.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
 
-    st.subheader("Project Team — CSE431 Machine Learning")
+    st.subheader(txt["team_section_title"])
 
     members = [
         ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
-        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability (XAI) & Validation"),
+        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability & Validation"),
         ("JI", "Jahidul Islam", "232-15-258", "Team Lead, Model Fit & App Engineering"),
         ("ST", "Sumaiya Islam Trisha", "232-15-700", "Problem Formulation, EDA & Preprocessing"),
         ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides & Project Report"),
@@ -1019,7 +1019,7 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
         if eval_path.exists()
         else predictor.card["held_out_test_status"]
     )
-    with st.expander("Frozen Pipeline Provenance", expanded=False):
+    with st.expander(txt["prov_expander"], expanded=False):
         st.json(
             {
                 "model_version": predictor.card["model_version"],
@@ -1117,19 +1117,16 @@ def main() -> None:
         )
 
     view = st.session_state.active_view
-    if view not in ("home", "perf", "team"):
-        st.title(txt["app_title"])
-
     if view == "home":
         _render_home_view(txt, predictor, lang)
     elif view == "screen":
         _render_screening_view(txt, predictor)
     elif view == "perf":
-        _render_performance_view()
+        _render_performance_view(txt)
     elif view == "safety":
-        _render_safety_view()
+        _render_safety_view(txt)
     else:
-        _render_dataset_and_team_view(lang, predictor)
+        _render_dataset_and_team_view(lang, txt, predictor)
 
 
 if __name__ == "__main__":
