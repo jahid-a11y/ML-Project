@@ -1,2 +1,6 @@
-# Preserve exact raw dataset bytes (UTF-8 BOM + CRLF) across OS clones so SHA-256 checks remain valid
+# Preserve exact raw dataset bytes (UTF-8 BOM + CRLF) and ML binaries across OS clones
 data/raw/*.csv -text
+*.joblib binary
+*.npy binary
+*.npz binary
+*.png binary
