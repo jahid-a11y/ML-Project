@@ -250,39 +250,58 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("ডেঙ্গুওয়াচ AI" in t.value for t in at.title)
 
-    # Switch back to English and navigate to Screening view
+    # Toggle Dark Mode ON and navigate back to English
+    at.sidebar.toggle[0].set_value(True).run()
+    assert not at.exception
     at.sidebar.radio[0].set_value("en").run()
-    at.sidebar.radio[1].set_value(UI_COPY["en"]["nav_screen"]).run()
     assert not at.exception
 
-    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot cleanly rendered
-    at.button[-1].click().run()
+    # Navigate to Screening view via sidebar pill button
+    nav_screen = [b for b in at.sidebar.button if b.key == "nav_btn_screen"][0]
+    nav_screen.click().run()
+    assert not at.exception
+
+    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot cleanly rendered (in Dark Mode too)
+    run_btn = [b for b in at.button if UI_COPY["en"]["run_btn"] in b.label][0]
+    run_btn.click().run()
     assert not at.exception
     assert len(at.metric) == 3
 
     # Trigger Warning-Sign Urgent Case preset & submit -> WHO clinical red-flag error banner must show
     urgent_btn = [b for b in at.button if b.label == "Warning-Sign Urgent Case"][0]
     urgent_btn.click().run()
-    at.button[-1].click().run()
+    run_btn = [b for b in at.button if UI_COPY["en"]["run_btn"] in b.label][0]
+    run_btn.click().run()
     assert not at.exception
     assert any("URGENT CLINICAL WARNING SIGNS" in e.value for e in at.error)
 
     # Inject Munshiganj text into Max Temperature field & submit -> clean validation error without crash
     temp_input = [t for t in at.text_input if "Max Temperature" in t.label][0]
     temp_input.set_value("Munshiganj")
-    at.button[-1].click().run()
+    run_btn = [b for b in at.button if UI_COPY["en"]["run_btn"] in b.label][0]
+    run_btn.click().run()
     assert not at.exception
     assert any("Input Validation Blocked" in e.value for e in at.error)
 
-    # Check Performance view shows locked held-out notice (pre-S07)
-    at.sidebar.radio[1].set_value(UI_COPY["en"]["nav_perf"]).run()
+    # Toggle Dark Mode back OFF and verify Performance view shows locked held-out notice
+    at.sidebar.toggle[0].set_value(False).run()
+    nav_perf = [b for b in at.sidebar.button if b.key == "nav_btn_perf"][0]
+    nav_perf.click().run()
     assert not at.exception
     assert any("LOCKED" in i.value for i in at.info)
 
     # Check Safety view renders cleanly
-    at.sidebar.radio[1].set_value(UI_COPY["en"]["nav_safety"]).run()
+    nav_safety = [b for b in at.sidebar.button if b.key == "nav_btn_safety"][0]
+    nav_safety.click().run()
     assert not at.exception
     assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
+
+    # Check new Dataset & Team view renders all verified cohort stats & 5-member roster cleanly
+    nav_team = [b for b in at.sidebar.button if b.key == "nav_btn_team"][0]
+    nav_team.click().run()
+    assert not at.exception
+    assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
+    assert any("Shahriar Shakil" in c.value for c in at.caption)
 
 
 def test_streamlit_cloud_sys_path_import_safety() -> None:
