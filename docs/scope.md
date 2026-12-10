@@ -8,15 +8,15 @@
 - **Official Final Deadline:** `Friday, 11 December 2026` *(Confirm exact submission hour/portal under `D03`)*
 - **Status:** Active (`S01` governance & `S02` execution in progress as of `2026-12-01`).
 
-## Team Roster (5 Members)
+## Team Roster & Finalized Contributions (5 Members)
 
-| Slot | Full Name | Student ID |
-|---|---|---|
-| `M1` | Rakib Mondol | `232-15-146` |
-| `M2` | Jahidul Islam | `232-15-258` |
-| `M3` | Sumaiya Islam Trisha | `232-15-700` |
-| `M4` | Sanzida Akter Nupur | `232-15-759` |
-| `M5` | Abdur Rahman Nayeem | `232-15-143` |
+| Slot | Full Name | Student ID | Finalized Ownership |
+|---|---|---|---|
+| `M1` | Sumaiya Islam Trisha | `232-15-700` | Team Lead, Scope & Integration (Problem Identification) |
+| `M2` | Jahidul Islam | `232-15-258` | EDA, Data Preprocessing, Model Fit & App Engineering |
+| `M3` | Abdur Rahman Nayeem | `232-15-143` | Hyperparameter Tuning & Evaluation Review |
+| `M4` | Md. Rakib Mondol | `232-15-146` | Explainability (XAI) & Validation |
+| `M5` | Sanzida Akter Nupur | `232-15-759` | Presentation Slides, Project Report & Visualization |
 
 ## Healthcare Industry Exploration (`Untitled document.pdf` Sec. 2)
 

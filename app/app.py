@@ -306,6 +306,149 @@ def _inject_theme_css(dark_mode: bool) -> None:
         .dw-warn-card * {{
             color: {palette["warn_text"]} !important;
         }}
+        .dw-eyebrow {{
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: {palette["accent"]} !important;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }}
+        .dw-hero-title {{
+            font-size: 2.05rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: {palette["text"]} !important;
+            margin: 0 0 6px 0;
+        }}
+        .dw-hero-sub {{
+            font-size: 0.96rem;
+            color: {palette["muted"]} !important;
+            margin-bottom: 16px;
+        }}
+        .dw-banner-notice {{
+            background-color: {palette["warn_bg"]};
+            border: 1px solid {palette["warn_border"]};
+            color: {palette["warn_text"]} !important;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }}
+        .dw-banner-notice * {{
+            color: {palette["warn_text"]} !important;
+        }}
+        .dw-info-card {{
+            background-color: {palette["card"]};
+            border: 1px solid {palette["border"]};
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: {palette["shadow"]};
+            height: 100%;
+            margin-bottom: 14px;
+        }}
+        .dw-info-card-title {{
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: {palette["text"]} !important;
+            margin-bottom: 10px;
+        }}
+        .dw-info-card ul {{
+            margin: 0;
+            padding-left: 18px;
+            color: {palette["text"]} !important;
+            font-size: 0.90rem;
+            line-height: 1.65;
+        }}
+        .dw-info-card li {{
+            margin-bottom: 6px;
+            color: {palette["text"]} !important;
+        }}
+        .dw-chip {{
+            background-color: {palette["pill_bg"]};
+            color: {palette["pill_text"]} !important;
+            border: 1px solid {palette["pill_border"]};
+            border-radius: 6px;
+            padding: 1px 6px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }}
+        .dw-stat-card {{
+            background-color: {palette["card"]};
+            border: 1px solid {palette["border"]};
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: {palette["shadow"]};
+            margin-bottom: 14px;
+        }}
+        .dw-stat-head {{
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: {palette["muted"]} !important;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }}
+        .dw-bar {{
+            display: flex;
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }}
+        .dw-stat-foot {{
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.80rem;
+            color: {palette["text"]} !important;
+            font-weight: 500;
+        }}
+        .dw-team-card {{
+            background-color: {palette["card"]};
+            border: 1px solid {palette["border"]};
+            border-radius: 16px;
+            padding: 16px 16px 18px 16px;
+            box-shadow: {palette["shadow"]};
+            min-height: 175px;
+            margin-bottom: 10px;
+        }}
+        .dw-avatar {{
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: {palette["pill_bg"]};
+            color: {palette["pill_text"]} !important;
+            border: 1px solid {palette["pill_border"]};
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.90rem;
+            margin-bottom: 12px;
+        }}
+        .dw-member-name {{
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: {palette["text"]} !important;
+            margin-bottom: 2px;
+        }}
+        .dw-member-id {{
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: {palette["accent"]} !important;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }}
+        .dw-member-role {{
+            font-size: 0.82rem;
+            color: {palette["muted"]} !important;
+            line-height: 1.4;
+        }}
         {dark_overrides}
         </style>
         """,
@@ -595,56 +738,152 @@ def _render_safety_view() -> None:
     )
 
 
-def _render_dataset_and_team_view() -> None:
-    st.subheader("Dataset Provenance (`DS001`) & Group 6 Teamwork (`CSE431`)")
+def _render_dataset_and_team_view(lang: str) -> None:
+    if lang == "bn":
+        hero_title = "ডেটাসেট ও ডেঙ্গুওয়াচ AI পরিচিতি"
+        hero_sub = "অফিশিয়াল Mendeley Data বাংলাদেশ ডেঙ্গু ডেটাসেট পরিচিতি, লকড পার্টিশন সংখ্যা, সীমাবদ্ধতা ও CSE431 গ্রুপ ০৬-এর দলগত পরিচিতি।"
+        notice_text = (
+            "⚠ <strong>শিক্ষামূলক ও নন-ক্লিনিক্যাল নোটিশ:</strong> DengueWatch AI একটি পাবলিক গবেষণা জরিপ ডেটাসেটের ওপর ভিত্তি করে "
+            "তৈরি শিক্ষামূলক মেশিন লার্নিং প্রোটোটাইপ। এটি কোনো চিকিৎসাসামগ্রী নয় এবং রোগ নির্ণয় বা চিকিৎসার সিদ্ধান্তে ব্যবহারযোগ্য নয়।"
+        )
+    else:
+        hero_title = "Dataset & About DengueWatch AI"
+        hero_sub = "Official Mendeley Data Bangladesh Dengue dataset provenance, locked partition counts, methodological limits, and CSE431 Machine Learning Group 06 team details."
+        notice_text = (
+            "⚠ <strong>Educational &amp; Non-Clinical Notice:</strong> DengueWatch AI is an educational machine-learning prototype built using a "
+            "public research survey dataset. It is not a medical device and must not be used to diagnose, screen, or guide clinical treatment. "
+            "Any health concern should be discussed with a qualified healthcare professional."
+        )
 
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Cohort Records", "1,018")
-    k2.metric("Predictors (Bilingual)", "22")
-    k3.metric("Positive Class Balance", "61.89%")
-    k4.metric("Stratified Split", "712 / 153 / 153")
+    st.markdown(
+        f"""
+        <div class="dw-eyebrow">DATA PROVENANCE, LIMITATIONS &amp; GROUP 06 ROSTER</div>
+        <div class="dw-hero-title">{hero_title}</div>
+        <div class="dw-hero-sub">{hero_sub}</div>
+        <div class="dw-banner-notice">{notice_text}</div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-    d_col, t_col = st.columns([1.05, 1.15])
-    with d_col:
-        st.markdown("#### Mendeley Survey Dataset (`DS001`)")
+    c_left, c_right = st.columns(2)
+    with c_left:
         st.markdown(
             """
-            - **Title:** *Early Detection of Dengue Infection Using Machine Learning: A Survey Dataset from Bangladesh*
-            - **Authors & Origin:** Md Niazul Islam Naim & Abir Hasan — Mendeley Data v1 ([DOI: `10.17632/t2h5528tc4.1`](https://doi.org/10.17632/t2h5528tc4.1))
-            - **Immutable Raw File:** `data/raw/Dengue_Raw_Research_Data_v1.csv` (`399,546` bytes; SHA-256 `2fe2621d...c31`)
-            - **Zero-Leakage Ingestion (`DEC001`–`DEC005`):** Raw CSV chosen over globally pre-cleaned CSV; invalid temperature bounds (`'Munshiganj'`, `'8'`) and `296` district formatting typos are repaired cleanly inside fold-local pipelines (`70%` Train / `15%` Val / `15%` Test).
+            <div class="dw-info-card">
+                <div class="dw-info-card-title">🗄️ Official Dataset Provenance</div>
+                <ul>
+                    <li><strong>Dataset:</strong> Early Detection of Dengue Infection Using Machine Learning (Bangladesh Survey)</li>
+                    <li><strong>Repository:</strong> Mendeley Data (<span class="dw-chip">Version 1</span>)</li>
+                    <li><strong>DOI:</strong> <span class="dw-chip">10.17632/t2h5528tc4.1</span> | <strong>Format:</strong> <span class="dw-chip">UTF-8-SIG CSV</span></li>
+                    <li><strong>Creators:</strong> Md Niazul Islam Naim &amp; Abir Hasan (Bangladesh Survey Cohort)</li>
+                    <li><strong>Predictors:</strong> 22 bilingual features covering demographics, exposure history, fever days &amp; temperature, pain scales (0–10), and 8 early symptoms</li>
+                    <li><strong>Target Contract:</strong> <span class="dw-chip">Negative → 0</span> (388), <span class="dw-chip">Positive → 1</span> (630, positive class); N = 1,018</li>
+                </ul>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with c_right:
+        st.markdown(
             """
+            <div class="dw-info-card">
+                <div class="dw-info-card-title">⚠️ Key Limitations &amp; Responsible-Use Boundaries</div>
+                <ul>
+                    <li><strong>Survey Self-Report Cohort:</strong> 1,018 bilingual Google Forms responses (71.12% Dhaka); outcomes are self-reported rather than hospital PCR/NS1 lab records.</li>
+                    <li><strong>Survey Recall Association:</strong> Sharp signal on <span class="dw-chip">early_appetite_loss</span> and <span class="dw-chip">early_fatigue</span> reflects retrospective symptom recall associations.</li>
+                    <li><strong>Symptom-Only Model Scope:</strong> Calibrated <span class="dw-chip">TUNE-GB</span> scores (threshold <span class="dw-chip">0.40</span>) exclude CBC platelet, WBC, hematocrit, and NS1 assay markers.</li>
+                    <li><strong>Non-Clinical Prototype:</strong> Built strictly for CSE431 coursework; never for clinical diagnosis, autonomous triage, or treatment replacement.</li>
+                </ul>
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
-    with t_col:
-        st.markdown("#### CSE431 — Group 6 Roster & Supervision")
-        st.caption("Course: CSE431 Machine Learning | Instructor: Shahriar Shakil | Final Deadline: Friday, 11 Dec 2026")
-        team_df = pd.DataFrame(
-            [
-                {"Slot": "M1", "Member Name": "Rakib Mondol", "Student ID": "232-15-146", "Primary Accountability": "Coordination, Scope, Dataset Provenance, EDA & Report Integration"},
-                {"Slot": "M2", "Member Name": "Jahidul Islam", "Student ID": "232-15-258", "Primary Accountability": "Intake, Cleaners, SPLIT001, FE & LR / KNN / SVM Baselines"},
-                {"Slot": "M3", "Member Name": "Sumaiya Islam Trisha", "Student ID": "232-15-700", "Primary Accountability": "Decision Tree, Random Forest, Extra Trees & Gradient Boosting"},
-                {"Slot": "M4", "Member Name": "Sanzida Akter Nupur", "Student ID": "232-15-759", "Primary Accountability": "Metrics, Tuning Orchestration, Calibration & EVAL001 Audit"},
-                {"Slot": "M5", "Member Name": "Abdur Rahman Nayeem", "Student ID": "232-15-143", "Primary Accountability": "MLP Classifier, SHAP/LIME XAI & Bilingual Streamlit App"},
-            ]
-        )
-        st.dataframe(team_df, width="stretch", hide_index=True)
 
-    tab_a, tab_b, tab_c = st.tabs(["Task Accountability Matrix", "EDA & Schema Audits (`TAB01`–`03`)", "EDA Visuals (`FIG01`–`06`)"])
-    with tab_a:
-        resp_path = ROOT / "docs" / "responsibility_matrix.csv"
-        if resp_path.exists():
-            st.dataframe(pd.read_csv(resp_path), width="stretch", hide_index=True)
-    with tab_b:
-        st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB01_schema_summary.csv"), width="stretch")
-        st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB02_quality_audit.csv"), width="stretch")
-        st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB03_fe_ablation.csv"), width="stretch")
-    with tab_c:
-        c1, c2 = st.columns(2)
-        c1.image(str(ROOT / "reports/figures/FIG01_target_and_demographics.png"), width="stretch")
-        c2.image(str(ROOT / "reports/figures/FIG05_symptom_positivity_rates.png"), width="stretch")
-        c3, c4 = st.columns(2)
-        c3.image(str(ROOT / "reports/figures/FIG03_missingness_and_data_defects.png"), width="stretch")
-        c4.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
+    b_left, b_right = st.columns(2)
+    with b_left:
+        st.markdown(
+            """
+            <div class="dw-stat-card">
+                <div class="dw-stat-head">CLASS DISTRIBUTION (FULL COHORT · N = 1,018)</div>
+                <div class="dw-bar">
+                    <div style="width: 38.11%; background-color: #059669;"></div>
+                    <div style="width: 61.89%; background-color: #ef4444;"></div>
+                </div>
+                <div class="dw-stat-foot">
+                    <span>Negative (0): 388 (38.11%)</span>
+                    <span>Positive (1): 630 (61.89%)</span>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with b_right:
+        st.markdown(
+            """
+            <div class="dw-stat-card">
+                <div class="dw-stat-head">STRATIFIED HOLDOUT PARTITION (SPLIT001 · SEED 42)</div>
+                <div class="dw-bar">
+                    <div style="width: 70.00%; background-color: #0ea5e9;"></div>
+                    <div style="width: 15.00%; background-color: #6366f1;"></div>
+                    <div style="width: 15.00%; background-color: #f59e0b;"></div>
+                </div>
+                <div class="dw-stat-foot">
+                    <span>Train / 5-Fold CV (70%): 712 rows</span>
+                    <span>Val (15%): 153 rows</span>
+                    <span>Locked Test (15%): 153 rows</span>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    part_df = pd.DataFrame(
+        [
+            {"Partition": "Full Mendeley Survey Dataset", "Total Rows": 1018, "Negative (0)": "388 (38.11%)", "Positive (1)": "630 (61.89%)"},
+            {"Partition": "Training / 5-Fold CV Pool (70%)", "Total Rows": 712, "Negative (0)": "272 (38.20%)", "Positive (1)": "440 (61.80%)"},
+            {"Partition": "Validation Pool (15%)", "Total Rows": 153, "Negative (0)": "58 (37.91%)", "Positive (1)": "95 (62.09%)"},
+            {"Partition": "Locked Held-Out Test Split (15%)", "Total Rows": 153, "Negative (0)": "58 (37.91%)", "Positive (1)": "95 (62.09%)"},
+        ]
+    )
+    st.dataframe(part_df, width="stretch", hide_index=True)
+
+    with st.expander("Verified Dataset Audit Summary (TAB01–03 & EDA Visuals)", expanded=False):
+        t1, t2 = st.tabs(["Audit Tables (`TAB01`–`03`)", "EDA Visuals (`FIG01`–`06`)"])
+        with t1:
+            st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB01_schema_summary.csv"), width="stretch")
+            st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB02_quality_audit.csv"), width="stretch")
+            st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB03_fe_ablation.csv"), width="stretch")
+        with t2:
+            c1, c2 = st.columns(2)
+            c1.image(str(ROOT / "reports/figures/FIG01_target_and_demographics.png"), width="stretch")
+            c2.image(str(ROOT / "reports/figures/FIG05_symptom_positivity_rates.png"), width="stretch")
+            c3, c4 = st.columns(2)
+            c3.image(str(ROOT / "reports/figures/FIG03_missingness_and_data_defects.png"), width="stretch")
+            c4.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
+
+    st.subheader("Project Team — CSE431 Machine Learning (Fall 2026 · Group 06)")
+    st.caption("Instructor: Shahriar Shakil | Final Deadline: Friday, 11 December 2026")
+
+    members = [
+        ("ST", "Sumaiya Islam Trisha", "232-15-700", "Team Lead, Scope & Integration (Problem Identification)"),
+        ("JI", "Jahidul Islam", "232-15-258", "EDA, Data Preprocessing, Model Fit & App Engineering"),
+        ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
+        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability (XAI) & Validation"),
+        ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides, Project Report & Visualization"),
+    ]
+    tcols = st.columns(5)
+    for col, (initials, name, sid, role) in zip(tcols, members):
+        col.markdown(
+            f"""
+            <div class="dw-team-card">
+                <div class="dw-avatar">{initials}</div>
+                <div class="dw-member-name">{name}</div>
+                <div class="dw-member-id">{sid}</div>
+                <div class="dw-member-role">{role}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 def main() -> None:
@@ -741,10 +980,11 @@ def main() -> None:
             unsafe_allow_html=True,
         )
 
-    st.title(txt["app_title"])
-    st.caption(txt["app_subtitle"])
-
     view = st.session_state.active_view
+    if view != "team":
+        st.title(txt["app_title"])
+        st.caption(txt["app_subtitle"])
+
     if view == "home":
         _render_home_view(txt, predictor)
     elif view == "screen":
@@ -754,7 +994,7 @@ def main() -> None:
     elif view == "safety":
         _render_safety_view()
     else:
-        _render_dataset_and_team_view()
+        _render_dataset_and_team_view(lang)
 
 
 if __name__ == "__main__":

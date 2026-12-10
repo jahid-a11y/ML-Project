@@ -6,13 +6,13 @@
 
 ## Team Roster (Group 6)
 
-| Slot | Student Full Name | Student ID | Provisional Primary Ownership (`D02`) |
+| Slot | Student Full Name | Student ID | Primary Ownership (`D02`) |
 |---|---|---|---|
-| `M1` | Rakib Mondol | `232-15-146` | Coordination, scope, dataset provenance (`D04`), EDA, report editorial integration |
-| `M2` | Jahidul Islam | `232-15-258` | `utf-8-sig` intake, cleaning `DEC` rules, bilingual contract, `SPLIT001`, FE, **LR / KNN / SVM** |
-| `M3` | Sumaiya Islam Trisha | `232-15-700` | Tree & Ensemble suite (**Decision Tree, Random Forest, Extra Trees, Gradient Boosting / XGBoost**) |
-| `M4` | Sanzida Akter Nupur | `232-15-759` | Metric contract, tuning orchestration, calibration, frozen `EVAL001`, error & subgroup analysis |
-| `M5` | Abdur Rahman Nayeem | `232-15-143` | **MLP Classifier**, **SHAP/LIME** explainability + OHE aggregation, bilingual web application (`app/`) |
+| `M1` | Sumaiya Islam Trisha | `232-15-700` | **Team Lead**, Scope & Integration (Problem Identification) |
+| `M2` | Jahidul Islam | `232-15-258` | **EDA**, Data Preprocessing, Model Fit & Streamlit App Engineering |
+| `M3` | Abdur Rahman Nayeem | `232-15-143` | **Hyperparameter Tuning** & Evaluation Review |
+| `M4` | Md. Rakib Mondol | `232-15-146` | **Explainability (XAI)** & Validation |
+| `M5` | Sanzida Akter Nupur | `232-15-759` | **Presentation Slides**, Project Report & Visualization |
 
 ## Governing Documents
 
