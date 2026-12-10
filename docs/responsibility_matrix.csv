@@ -9,5 +9,5 @@ TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB) & Tree Tuning,Sumaiya Isla
 TASK-08,Neural Network Baseline (MLP Classifier) & Tuning,Abdur Rahman Nayeem (M5),232-15-143,Sanzida Akter Nupur (M4) & Sumaiya Islam Trisha (M3),Jahidul Islam (M2),S04-S05,D08,Completed
 TASK-09,Metric Unit-Check Tuning Orchestration & Frozen Held-Out Test (EVAL001),Sanzida Akter Nupur (M4),232-15-759,Jahidul Islam (M2),Rakib Mondol (M1),S04-S07,D05/D10,In Progress (S04-S05 Freeze Completed; S07 EVAL001 Test Pending)
 TASK-10,Global/Local Explainability (SHAP/LIME/Perm + OHE Aggregation),Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nayeem (M4),Rakib Mondol (M1),S05,D09,Completed
-TASK-11,Bilingual Industry App Validators & Parity Testing,Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S06,D13,Not Started
+TASK-11,Bilingual Industry App Validators & Parity Testing,Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S06,D13,Completed
 TASK-12,17-Section PDF Report 10-Topic Slides & Final Submission,Rakib Mondol (M1) + All 5,232-15-146,All 5 Members,Sanzida Akter Nupur (M4),S07,D11/D12,Not Started

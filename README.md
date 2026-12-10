@@ -40,3 +40,13 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
+
+## Launch Bilingual Clinical Screening App & Run Tests (`S06`)
+
+```powershell
+# Run full test suite (pipeline + A01-A14 app validation & parity tests)
+.\.venv\Scripts\python.exe -m pytest -v
+
+# Start bilingual (English / বাংলা) Streamlit Clinical Decision Support Web App
+.\.venv\Scripts\streamlit.exe run app/app.py
+```
