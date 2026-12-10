@@ -174,11 +174,6 @@ def _inject_theme_css() -> None:
             line-height: 1.2;
             color: {palette["text"]} !important;
         }}
-        .dw-brand-sub {{
-            font-size: 0.78rem;
-            color: {palette["muted"]} !important;
-            margin-top: 2px;
-        }}
         .dw-section-label {{
             font-size: 0.72rem;
             font-weight: 700;
@@ -1017,10 +1012,7 @@ def main() -> None:
             """
             <div class="dw-brand">
                 <div class="dw-brand-icon">🎯</div>
-                <div>
-                    <div class="dw-brand-title">DengueWatch AI</div>
-                    <div class="dw-brand-sub">CSE431 · Fall 2026 · Group 06</div>
-                </div>
+                <div class="dw-brand-title">DengueWatch AI</div>
             </div>
             """,
             unsafe_allow_html=True,
