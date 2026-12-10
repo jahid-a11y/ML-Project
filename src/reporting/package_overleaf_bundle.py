@@ -39,6 +39,12 @@ def validate_tex(tex_path: Path, fig_dir_src: Path, release_dir: Path) -> Path:
     bad_underscores = [(i + 1, ln.strip()) for i, ln in enumerate(cleaned.splitlines()) if "_" in ln]
     assert not bad_underscores, f"Unescaped underscores in text: {bad_underscores[:5]}"
 
+    # 4b. Check unescaped '&' outside tabular/url/href/path
+    no_tbl = re.sub(r"\\begin\{tabular\}.*?\\end\{tabular\}", "", text, flags=re.DOTALL)
+    no_url_amps = re.sub(r"\\(?:url|href|path)\{[^}]*\}", "", no_tbl)
+    bad_amps = [(i + 1, ln.strip()) for i, ln in enumerate(no_url_amps.splitlines()) if re.search(r"(?<!\\)&", ln)]
+    assert not bad_amps, f"Unescaped ampersands outside tabular: {bad_amps[:5]}"
+
     # 5. Check tabular column counts on every data row
     for tbl_match in re.finditer(r"\\begin\{tabular\}\{((?:[^{}]|\{[^{}]*\})+)\}(.*?)\\end\{tabular\}", text, flags=re.DOTALL):
         colspec, body = tbl_match.group(1), tbl_match.group(2)

@@ -283,7 +283,7 @@ def build_deck() -> Path:
         [
             "Fail-closed bilingual pipeline: Deterministic sanitization (DEC001–DEC005) -> 70/15/15 stratified lock (SPLIT001) -> Fold-local preprocessing & TUNE-GB (frozen @ 0.40).",
             "Hybrid Clinical Safety Layer: Pairs statistical ML probability with deterministic WHO warning-sign alerts (early_bleeding, early_abdominal_pain, vomiting >= 3/day).",
-            "Public Bilingual Streamlit Cloud Web App: English & বাংলা UI, Light/Dark modes, instant local grouped SHAP charts & SHA-256 verification (Non-Diagnostic Disclaimer enforced).",
+            "Public Bilingual Streamlit Cloud Web App: English & বাংলা UI, instant local grouped SHAP charts & SHA-256 verification (Non-Diagnostic Disclaimer enforced).",
         ],
         accent_color=EMERALD,
     )
@@ -476,7 +476,7 @@ def build_deck() -> Path:
         "Bilingual Public Web Architecture",
         [
             "Hosted on Streamlit Community Cloud (Python 3.14 + lean app/requirements.txt).",
-            "Sleek floating ☰ Drawer with 5 views (Overview, Screening, Benchmarks & XAI, Safety, Dataset & Team), Light/Dark Mode toggle, English/বাংলা switch.",
+            "Sleek floating ☰ Drawer with 5 views (Overview, Screening, Benchmarks & XAI, Safety, Dataset & Team) and English/বাংলা toggle.",
             "Fail-closed startup: Verifies frozen .joblib SHA-256 against model_card.json (24500057...) before serving predictions.",
         ],
         accent_color=INDIGO,
@@ -499,7 +499,7 @@ def build_deck() -> Path:
         [
             "1. Classic Suspected Preset (104.5°F, severe pains) -> High positive screening score (>0.95) + local Top-10 SHAP explanation chart.",
             "2. Warning-Sign Urgent Preset (bleeding + abdominal pain + vomiting 4/day) -> Deterministic WHO Urgent Alert Banner fires regardless of probability.",
-            "3. Error Guardrail + Dark Mode + বাংলা Toggle -> Typing 'Munshiganj' in temperature cleanly blocks execution with actionable bilingual error message.",
+            "3. Error Guardrail + বাংলা Toggle -> Typing 'Munshiganj' in temperature cleanly blocks execution with actionable bilingual error message.",
         ],
         accent_color=CRIMSON,
         fill_color=SOFT_INDIGO,

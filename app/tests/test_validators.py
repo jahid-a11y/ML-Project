@@ -250,9 +250,7 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("ডেঙ্গুওয়াচ AI" in m.value for m in at.markdown)
 
-    # Toggle Dark Mode ON and navigate back to English
-    at.sidebar.toggle[0].set_value(True).run()
-    assert not at.exception
+    # Switch language back to English
     at.sidebar.radio[0].set_value("en").run()
     assert not at.exception
 
@@ -261,7 +259,7 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     nav_screen.click().run()
     assert not at.exception
 
-    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot cleanly rendered (in Dark Mode too)
+    # Submit default Classic preset form -> disclaimer + 3 metrics + SHAP plot cleanly rendered
     run_btn = [b for b in at.button if UI_COPY["en"]["run_btn"] in b.label][0]
     run_btn.click().run()
     assert not at.exception
@@ -283,8 +281,7 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("Input Validation Blocked" in e.value for e in at.error)
 
-    # Toggle Dark Mode back OFF and verify Performance view dynamically reflects EVAL001 state
-    at.sidebar.toggle[0].set_value(False).run()
+    # Navigate to Performance view and verify dynamic EVAL001 state
     nav_perf = [b for b in at.sidebar.button if b.key == "nav_btn_perf"][0]
     nav_perf.click().run()
     assert not at.exception

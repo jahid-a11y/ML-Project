@@ -45,89 +45,27 @@ def load_verified_predictor() -> DenguePredictor:
     return DenguePredictor()
 
 
-def _inject_theme_css(dark_mode: bool) -> None:
-    """Apply clean Light/Dark theme + floating hamburger (☰) drawer styling."""
-    if dark_mode:
-        palette = {
-            "bg": "#0b1120",
-            "surface": "#111827",
-            "card": "#1e293b",
-            "border": "#334155",
-            "text": "#f1f5f9",
-            "muted": "#94a3b8",
-            "accent": "#6366f1",
-            "pill_bg": "#1e1b4b",
-            "pill_text": "#c7d2fe",
-            "pill_border": "#4f46e5",
-            "ok_bg": "#064e3b",
-            "ok_text": "#6ee7b7",
-            "ok_border": "#059669",
-            "warn_bg": "#422006",
-            "warn_text": "#fde68a",
-            "warn_border": "#b45309",
-            "shadow": "0 4px 14px rgba(0, 0, 0, 0.45)",
-        }
-    else:
-        palette = {
-            "bg": "#ffffff",
-            "surface": "#f8fafc",
-            "card": "#ffffff",
-            "border": "#e2e8f0",
-            "text": "#0f172a",
-            "muted": "#64748b",
-            "accent": "#4f46e5",
-            "pill_bg": "#eef2ff",
-            "pill_text": "#4338ca",
-            "pill_border": "#6366f1",
-            "ok_bg": "#ecfdf5",
-            "ok_text": "#047857",
-            "ok_border": "#a7f3d0",
-            "warn_bg": "#fefce8",
-            "warn_text": "#854d0e",
-            "warn_border": "#fde68a",
-            "shadow": "0 4px 12px rgba(15, 23, 42, 0.08)",
-        }
-
-    dark_overrides = ""
-    if dark_mode:
-        dark_overrides = f"""
-        .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], header[data-testid="stHeader"] {{
-            background-color: {palette["bg"]} !important;
-            color: {palette["text"]} !important;
-        }}
-        .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp p, .stApp label,
-        .stApp li, .stApp span, [data-testid="stCaptionContainer"],
-        [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{
-            color: {palette["text"]} !important;
-        }}
-        [data-testid="stForm"], [data-testid="stMetric"], [data-testid="stExpander"],
-        div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{
-            background-color: {palette["card"]} !important;
-            border-color: {palette["border"]} !important;
-            color: {palette["text"]} !important;
-        }}
-        div[data-baseweb="input"] input, div[data-baseweb="base-input"] input {{
-            color: {palette["text"]} !important;
-            -webkit-text-fill-color: {palette["text"]} !important;
-        }}
-        button[data-baseweb="tab"] {{
-            color: {palette["muted"]} !important;
-        }}
-        button[data-baseweb="tab"][aria-selected="true"] {{
-            color: #ffffff !important;
-        }}
-        [data-testid="stAlert"] {{
-            background-color: {palette["card"]} !important;
-            border-color: {palette["border"]} !important;
-            color: {palette["text"]} !important;
-        }}
-        section[data-testid="stSidebar"] div[data-testid="stButton"] button[kind="secondary"],
-        [data-testid="stBaseButton-secondary"] {{
-            background-color: {palette["card"]} !important;
-            border-color: {palette["border"]} !important;
-            color: {palette["text"]} !important;
-        }}
-        """
+def _inject_theme_css() -> None:
+    """Apply clean Light clinical theme + floating hamburger (☰) drawer styling."""
+    palette = {
+        "bg": "#ffffff",
+        "surface": "#f8fafc",
+        "card": "#ffffff",
+        "border": "#e2e8f0",
+        "text": "#0f172a",
+        "muted": "#64748b",
+        "accent": "#4f46e5",
+        "pill_bg": "#eef2ff",
+        "pill_text": "#4338ca",
+        "pill_border": "#6366f1",
+        "ok_bg": "#ecfdf5",
+        "ok_text": "#047857",
+        "ok_border": "#a7f3d0",
+        "warn_bg": "#fefce8",
+        "warn_text": "#854d0e",
+        "warn_border": "#fde68a",
+        "shadow": "0 4px 12px rgba(15, 23, 42, 0.08)",
+    }
 
     st.markdown(
         f"""
@@ -564,7 +502,6 @@ def _inject_theme_css(dark_mode: bool) -> None:
             font-weight: 800;
             color: {palette["text"]} !important;
         }}
-        {dark_overrides}
         </style>
         """,
         unsafe_allow_html=True,
@@ -574,8 +511,6 @@ def _inject_theme_css(dark_mode: bool) -> None:
 def _init_app_state() -> None:
     if "active_view" not in st.session_state:
         st.session_state.active_view = "home"
-    if "dark_mode" not in st.session_state:
-        st.session_state.dark_mode = False
     if "form_values" not in st.session_state:
         default_preset = SYNTHETIC_DEMO_PRESETS["Classic Suspected Case"]
         st.session_state.form_values = dict(default_preset["record"])
@@ -590,16 +525,14 @@ def _apply_preset(preset_name: str) -> None:
     st.session_state.active_preset = preset_name
 
 
-def _render_local_shap_figure(result, *, dark_mode: bool = False) -> plt.Figure:
+def _render_local_shap_figure(result) -> plt.Figure:
     sorted_items = sorted(result.local_shap.items(), key=lambda kv: abs(kv[1]), reverse=True)[:10][::-1]
     names = [k for k, _ in sorted_items]
     vals = [v for _, v in sorted_items]
 
-    bg = "#0f172a" if dark_mode else "#ffffff"
-    fg = "#f1f5f9" if dark_mode else "#0f172a"
-    pos_col = "#f87171" if dark_mode else "#d62728"
-    neg_col = "#60a5fa" if dark_mode else "#1f77b4"
-    cols = [pos_col if v >= 0 else neg_col for v in vals]
+    bg = "#ffffff"
+    fg = "#0f172a"
+    cols = ["#d62728" if v >= 0 else "#1f77b4" for v in vals]
 
     fig, ax = plt.subplots(figsize=(8.0, 4.3), facecolor=bg)
     ax.set_facecolor(bg)
@@ -718,7 +651,7 @@ def _render_home_view(txt: dict[str, str], predictor: DenguePredictor, lang: str
         )
 
 
-def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor, *, dark_mode: bool) -> None:
+def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> None:
     st.warning(f"**{txt['disclaimer_title']}**\n\n{txt['disclaimer_body']}")
 
     st.markdown("#### Quick Synthetic Demo Presets / ডেমো রোগীর তথ্য (Zero Real Patient PII)")
@@ -823,7 +756,7 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor, *, d
             st.caption(
                 f"Lineage: `{result.tune_id}` (`{result.model_version}`) | Artifact SHA-256: `{result.artifact_sha256_short}...`"
             )
-            fig_shap = _render_local_shap_figure(result, dark_mode=dark_mode)
+            fig_shap = _render_local_shap_figure(result)
             st.pyplot(fig_shap)
             plt.close(fig_shap)
 
@@ -1112,8 +1045,7 @@ def main() -> None:
 
     eval_exists = (ROOT / "reports" / "evaluations" / "EVAL001_final_test.json").exists()
     lang_code = st.session_state.get("lang_radio", "en")
-    dark_active = bool(st.session_state.get("dark_mode_toggle", st.session_state.get("dark_mode", False)))
-    _inject_theme_css(dark_active)
+    _inject_theme_css()
 
     with st.sidebar:
         st.markdown(
@@ -1150,17 +1082,7 @@ def main() -> None:
                 st.session_state.active_view = key_id
                 st.rerun()
 
-        st.markdown(f'<div class="dw-section-label">{txt["appearance_header"]}</div>', unsafe_allow_html=True)
-        dark_mode = st.toggle(
-            txt["dark_mode_label"],
-            value=dark_active,
-            key="dark_mode_toggle",
-        )
-        if dark_mode != dark_active:
-            st.session_state.dark_mode = dark_mode
-            st.rerun()
-        st.session_state.dark_mode = dark_mode
-
+        st.markdown(f'<div class="dw-section-label">{txt["language_header"]}</div>', unsafe_allow_html=True)
         lang = st.radio(
             "Language / ভাষা",
             ["en", "bn"],
@@ -1201,7 +1123,7 @@ def main() -> None:
     if view == "home":
         _render_home_view(txt, predictor, lang)
     elif view == "screen":
-        _render_screening_view(txt, predictor, dark_mode=st.session_state.dark_mode)
+        _render_screening_view(txt, predictor)
     elif view == "perf":
         _render_performance_view()
     elif view == "safety":

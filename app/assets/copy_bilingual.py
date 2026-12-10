@@ -14,9 +14,8 @@ UI_COPY: dict[str, dict[str, str]] = {
             "cannot replace NS1/IgM/PCR lab diagnostics, CBC platelet monitoring, or qualified physician judgment."
         ),
         "workspace_header": "WORKSPACE",
-        "appearance_header": "APPEARANCE",
+        "language_header": "LANGUAGE",
         "integrity_header": "ARTIFACT INTEGRITY",
-        "dark_mode_label": "Dark Mode",
         "nav_label": "Navigation View",
         "nav_home": "Overview",
         "nav_screen": "Screening",
@@ -43,9 +42,8 @@ UI_COPY: dict[str, dict[str, str]] = {
             "রেজিস্টার্ড ডাক্তারের সিদ্ধান্তের বিকল্প নয়।"
         ),
         "workspace_header": "ওয়ার্কস্পেস",
-        "appearance_header": "থিম ও ভাষা",
+        "language_header": "ভাষা",
         "integrity_header": "মডেল ইন্টিগ্রিটি",
-        "dark_mode_label": "ডার্ক মোড (Dark Mode)",
         "nav_label": "নেভিগেশন ভিউ",
         "nav_home": "হোম ও ব্রিফ",
         "nav_screen": "প্রাথমিক স্ক্রিনিং",
