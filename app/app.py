@@ -25,11 +25,9 @@ from app.validators import (
     VALID_EXPOSURE_DISPLAY,
     VALID_GENDER_DISPLAY,
     VALID_YES_NO_DISPLAY,
-    validate_batch_dataframe,
     validate_single_record,
 )
 from src.inference.predictor import DenguePredictor
-from src.preprocessing.schema import PREDICTOR_COLUMNS
 
 st.set_page_config(
     page_title="DengueWatch AI — Clinical Triage Support",
@@ -765,39 +763,6 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> N
 
         except InputValidationError as exc:
             st.error(f"Input Validation Blocked Model Execution: {exc}")
-
-    # Optional In-Memory Batch CSV Screening
-    with st.expander(txt["batch_header"], expanded=False):
-        sample_df = pd.DataFrame([p["record"] for p in SYNTHETIC_DEMO_PRESETS.values()]).loc[:, list(PREDICTOR_COLUMNS)]
-        st.download_button(
-            "Download 3-Row Synthetic Sample CSV Template (Zero PII)",
-            data=sample_df.to_csv(index=False).encode("utf-8"),
-            file_name="denguesense_sample_3rows.csv",
-            mime="text/csv",
-        )
-        allow_na_temp = st.checkbox(
-            "Allow missing `max_temperature_f` in batch CSV (triggers pipeline median imputation)",
-            value=False,
-        )
-        uploaded_file = st.file_uploader("Upload 22-column Dengue CSV (processed in RAM only)", type=["csv"])
-        if uploaded_file is not None:
-            try:
-                raw_batch = pd.read_csv(uploaded_file, encoding="utf-8-sig", keep_default_na=True)
-                valid_batch = validate_batch_dataframe(raw_batch, allow_missing_temp=allow_na_temp)
-                scored_batch = predictor.predict_batch(valid_batch)
-                st.success(f"Validated & scored {len(scored_batch)} rows in memory (nothing written to disk).")
-                st.dataframe(
-                    scored_batch[["age", "district", "max_temperature_f", "screening_score", "screening_flag", "clinical_red_flags"]].head(25),
-                    width="stretch",
-                )
-                st.download_button(
-                    "Download Scored Batch CSV",
-                    data=scored_batch.to_csv(index=False).encode("utf-8"),
-                    file_name="denguesense_batch_screening.csv",
-                    mime="text/csv",
-                )
-            except Exception as exc:
-                st.error(f"Batch CSV Rejected: {exc}")
 
 
 def _render_performance_view(txt: dict[str, str]) -> None:

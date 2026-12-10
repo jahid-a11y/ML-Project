@@ -32,7 +32,7 @@ UI_COPY: dict[str, dict[str, str]] = {
         "cap_md": (
             "- **WHO Warning-Sign Guardrail:** Deterministically triggers urgent physician escalation banners on early bleeding, severe abdominal pain, or persistent vomiting (`>= 3/day`) regardless of probability score.\n"
             "- **Real-Time Local XAI:** Aggregates one-hot SHAP attributions cleanly back to all 22 clinical symptoms so users inspect the exact symptom drivers behind every screening score.\n"
-            "- **Zero-Disk Privacy & Cloud Readiness:** Evaluates both single-patient forms and uploaded batch CSVs strictly in memory with SHA-256 startup verification."
+            "- **Zero-Disk Privacy & Cloud Readiness:** Evaluates patient symptom inputs strictly in memory without server disk retention and with fail-closed SHA-256 startup verification."
         ),
         "screen_hero_title": "Early Dengue Screening",
         "presets_header": "Quick Synthetic Demo Presets — Zero Real Patient PII",
@@ -58,7 +58,6 @@ UI_COPY: dict[str, dict[str, str]] = {
             "physician assessment and emergency monitoring regardless of ML screening score:"
         ),
         "run_btn": "Run Screening Assessment",
-        "batch_header": "In-Memory Batch CSV Screening — Zero Disk Retention",
         "perf_hero_title": "Model Benchmarks, Final Test & XAI",
         "tab_eval": "Held-Out Test Evaluation",
         "tab_base": "Baselines · 8 Models / 6 Families",
@@ -110,7 +109,7 @@ UI_COPY: dict[str, dict[str, str]] = {
         "cap_md": (
             "- **WHO সতর্কতা গার্ডরেইল:** মডেলের স্কোর কম হলেও রক্তপাত, পেটে তীব্র ব্যথা বা দিনে ৩+ বার বমির ক্ষেত্রে স্বয়ংক্রিয়ভাবে জরুরি সতর্কতা দেখায়।\n"
             "- **রিয়েল-টাইম লোকাল XAI:** প্রতিটি প্রেডিকশনের পেছনে কোন কোন লক্ষণ কতটুকু ভূমিকা রাখল তা তাৎক্ষণিক OHE-grouped SHAP গ্রাফে দেখায়।\n"
-            "- **জিরো-ডিস্ক প্রাইভেসি:** একক ফর্ম বা আপলোড করা CSV ফাইল শুধু মেমোরিতে প্রসেস হয়, সার্ভারে কোনো রোগীর তথ্য সেভ হয় না।"
+            "- **জিরো-ডিস্ক প্রাইভেসি:** ফর্মে দেওয়া রোগীর তথ্য শুধু মেমোরিতে প্রসেস হয়, সার্ভারে কোনো রোগীর তথ্য সেভ হয় না।"
         ),
         "screen_hero_title": "প্রাথমিক ডেঙ্গু স্ক্রিনিং",
         "presets_header": "কুইক ডেমো রোগীর তথ্য — বাস্তব কোনো রোগীর তথ্য নয়",
@@ -136,7 +135,6 @@ UI_COPY: dict[str, dict[str, str]] = {
             "অবিলম্বে চিকিৎসকের সরাসরি মূল্যায়ন ও চিকিৎসা নিশ্চিত করুন:"
         ),
         "run_btn": "স্ক্রিনিং মূল্যায়ন চালান",
-        "batch_header": "ইন-মেমরি ব্যাচ CSV স্ক্রিনিং — কোনো ডেটা সেভ হয় না",
         "perf_hero_title": "মডেল বেঞ্চমার্ক, ফাইনাল টেস্ট ও XAI",
         "tab_eval": "ফাইনাল হেল্ড-আউট টেস্ট",
         "tab_base": "বেসলাইন · ৮ মডেল / ৬ পরিবার",
