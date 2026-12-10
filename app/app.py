@@ -865,7 +865,7 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor, *, d
 
 
 def _render_performance_view() -> None:
-    st.subheader("Dynamic Model Benchmarks & Explainability Artifacts")
+    st.markdown('<div class="dw-hero-title">Model Benchmarks, Final Test &amp; XAI</div>', unsafe_allow_html=True)
 
     eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
     if eval_path.exists():
@@ -1195,7 +1195,7 @@ def main() -> None:
         )
 
     view = st.session_state.active_view
-    if view not in ("home", "team"):
+    if view not in ("home", "perf", "team"):
         st.title(txt["app_title"])
 
     if view == "home":
