@@ -13,7 +13,7 @@ from pptx.util import Inches, Pt
 
 from src.data.load_dengue import get_project_root
 
-FOOTER_IDS = "CSE431 Group 6 | IDs: 232-15-700 • 232-15-258 • 232-15-143 • 232-15-146 • 232-15-759"
+FOOTER_IDS = "CSE431 Group 6 | IDs: 232-15-258 • 232-15-700 • 232-15-759 • 232-15-143 • 232-15-146"
 
 NAVY = RGBColor(15, 23, 42)       # #0F172A
 SLATE_DARK = RGBColor(30, 41, 59) # #1E293B
@@ -217,11 +217,11 @@ def build_deck() -> Path:
 
     # 5 Team Cards on Title Slide
     roster = [
-        ("Sumaiya Islam Trisha", "232-15-700", "Team Lead, Scope &\nProblem Integration"),
-        ("Jahidul Islam", "232-15-258", "EDA, Preprocessing,\nModel Fit & Web App"),
+        ("Jahidul Islam", "232-15-258", "Team Lead, Model Fit &\nApp Engineering"),
+        ("Sumaiya Islam Trisha", "232-15-700", "Problem Formulation,\nEDA & Preprocessing"),
+        ("Sanzida Akter Nupur", "232-15-759", "Presentation Slides &\nProject Report"),
         ("Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning &\nEvaluation Review"),
         ("Md. Rakib Mondol", "232-15-146", "Explainability (XAI) &\nValidation Audit"),
-        ("Sanzida Akter Nupur", "232-15-759", "Slides, Project Report &\nVisualization"),
     ]
     for i, (name, sid, role) in enumerate(roster):
         x = 0.75 + i * 2.40
@@ -294,7 +294,7 @@ def build_deck() -> Path:
     # ------------------------------------------------------------------
     s3 = prs.slides.add_slide(blank)
     _add_bg(s3)
-    _add_header(s3, "Topic 03A  •  Dataset & Integrity", "Mendeley Bangladesh Dengue Survey (DS001) & Cleaning", "Jahidul Islam")
+    _add_header(s3, "Topic 03A  •  Dataset & Integrity", "Mendeley Bangladesh Dengue Survey (DS001) & Cleaning", "Sumaiya Islam Trisha")
 
     _add_kpi_box(s3, 0.55, 1.30, 2.85, 1.05, "1,018", "Total Survey Rows (22 Features)", INDIGO)
     _add_kpi_box(s3, 3.60, 1.30, 2.85, 1.05, "61.89%", "Positive Class (630 Pos / 388 Neg)", CRIMSON)
@@ -320,7 +320,7 @@ def build_deck() -> Path:
     # ------------------------------------------------------------------
     s4 = prs.slides.add_slide(blank)
     _add_bg(s4)
-    _add_header(s4, "Topic 03B  •  EDA & Feature Engineering", "Clinical Patterns, Survey Bias & Fold-Local FE Ablation", "Jahidul Islam")
+    _add_header(s4, "Topic 03B  •  EDA & Feature Engineering", "Clinical Patterns, Survey Bias & Fold-Local FE Ablation", "Sumaiya Islam Trisha")
 
     s4.shapes.add_picture(str(fig_dir / "FIG05_symptom_positivity_rates.png"), Inches(0.55), Inches(1.30), width=Inches(6.20))
     _add_card(
@@ -547,11 +547,11 @@ def build_deck() -> Path:
     _add_header(s11, "Topic 10A  •  Group 06 Accountability", "Individual Team Member Contributions", "Sanzida Akter Nupur")
 
     contribs = [
-        ("Sumaiya Islam Trisha (232-15-700)", "Team Lead, Scope & Problem Integration", "Coordinated S01–S07 governance, defined 5 healthcare industry exploration pillars, milestone signoffs & scope boundaries.", INDIGO),
-        ("Jahidul Islam (232-15-258)", "EDA, Preprocessing, Model Fit & App", "Built UTF-8-SIG ingestion, DEC001–005 cleaners, 70/15/15 SPLIT001, FE ablation, 8 baseline fits & public Streamlit Cloud app.", EMERALD),
-        ("Abdur Rahman Nayeem (232-15-143)", "Hyperparameter Tuning & Evaluation", "Executed 4-family CV hyperparameter sweeps, calibration & threshold selection (0.40), G06 freeze & EVAL001 held-out test confirmation.", CRIMSON),
+        ("Jahidul Islam (232-15-258)", "Team Lead, Model Fit & App Engineering", "Led Group 06 S01–S07 execution, fitted 8 core baseline models across 6 families, and engineered & deployed the public Streamlit Cloud clinical app.", INDIGO),
+        ("Sumaiya Islam Trisha (232-15-700)", "Problem Formulation, EDA & Preprocessing", "Defined healthcare triage problem formulation, audited DS001 data defects (QA-01–10), implemented DEC001–005 cleaners, SPLIT001 lock & FE ablation.", EMERALD),
+        ("Sanzida Akter Nupur (232-15-759)", "Presentation Slides & Project Report", "Prepared visualization charts (FIG01–FIG15), assembled the 17-section Overleaf LaTeX/PDF report and designed the 12-slide presentation deck.", NAVY),
+        ("Abdur Rahman Nayeem (232-15-143)", "Hyperparameter Tuning & Evaluation Review", "Executed 4-family CV hyperparameter sweeps, calibration & threshold selection (0.40), G06 freeze & EVAL001 held-out test confirmation.", CRIMSON),
         ("Md. Rakib Mondol (232-15-146)", "Explainability (XAI) & Validation", "Developed OHE-grouped Shapley explainer, Permutation & LIME concordance, recall-bias critique, A01–A14 parity & subgroup checks.", AMBER),
-        ("Sanzida Akter Nupur (232-15-759)", "Slides, Report & Visualization", "Designed publication charts (FIG01–FIG15), assembled 17-section LaTeX/PDF report, 12-slide presentation deck & visualization QA.", NAVY),
     ]
     for idx, (m_name, m_role, m_desc, col) in enumerate(contribs):
         y = 1.32 + idx * 1.10
@@ -582,8 +582,8 @@ def build_deck() -> Path:
         s12, 6.85, 1.35, 5.90, 2.75,
         "5-Speaker Presentation & Demo Allocation",
         [
-            "Sumaiya Islam Trisha (700): Intro, Problem & Objectives (Slides 1–2)",
-            "Jahidul Islam (258): Dataset, EDA/FE, Baselines & Live Demo (Slides 3–5, 9)",
+            "Jahidul Islam (258): Team Intro, Baselines & Live App Demo (Slides 1, 5, 9)",
+            "Sumaiya Islam Trisha (700): Problem, Dataset, EDA & Preprocessing (Slides 2–4)",
             "Abdur Rahman Nayeem (143): Tuning & EVAL001 Test (Slides 6–7)",
             "Md. Rakib Mondol (146): XAI, Errors & Limitations (Slides 8, 10)",
             "Sanzida Akter Nupur (759): Contributions, AI Log & Summary (Slides 11–12)",

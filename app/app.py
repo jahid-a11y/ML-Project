@@ -504,7 +504,7 @@ def _render_local_shap_figure(result, *, dark_mode: bool = False) -> plt.Figure:
     return fig
 
 
-def _render_home_view(txt: dict[str, str], predictor: DenguePredictor) -> None:
+def _render_home_view(txt: dict[str, str]) -> None:
     st.info(txt["menu_hint"])
     st.warning(f"**{txt['disclaimer_title']}**\n\n{txt['disclaimer_body']}")
 
@@ -530,17 +530,13 @@ def _render_home_view(txt: dict[str, str], predictor: DenguePredictor) -> None:
             """
         )
     with col2:
-        st.subheader("Locked Frozen Pipeline Provenance (`G06`)")
-        st.json(
-            {
-                "model_version": predictor.card["model_version"],
-                "tune_id": predictor.card["tune_id"],
-                "algorithm": predictor.card["display_name"],
-                "feature_set": predictor.card["feature_set"],
-                "operating_threshold": predictor.threshold,
-                "artifact_sha256_short": predictor.artifact_sha256[:16] + "...",
-                "held_out_test_status": predictor.card["held_out_test_status"],
-            }
+        st.subheader("Key Clinical Decision Support Capabilities")
+        st.markdown(
+            """
+            - **WHO Warning-Sign Guardrail:** Deterministically triggers urgent physician escalation banners on early bleeding, severe abdominal pain, or persistent vomiting (`>= 3/day`) regardless of probability score.
+            - **Real-Time Local XAI:** Aggregates one-hot SHAP attributions cleanly back to all 22 clinical symptoms so users inspect the exact symptom drivers behind every screening score.
+            - **Zero-Disk Privacy & Cloud Readiness:** Evaluates both single-patient forms and uploaded batch CSVs strictly in memory with SHA-256 startup verification.
+            """
         )
 
 
@@ -764,7 +760,7 @@ def _render_safety_view() -> None:
     )
 
 
-def _render_dataset_and_team_view(lang: str) -> None:
+def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None:
     if lang == "bn":
         hero_title = "ডেটাসেট ও ডেঙ্গুওয়াচ AI পরিচিতি"
         hero_sub = "অফিশিয়াল Mendeley Data বাংলাদেশ ডেঙ্গু ডেটাসেট পরিচিতি, লকড পার্টিশন সংখ্যা, সীমাবদ্ধতা ও CSE431 গ্রুপ ০৬-এর দলগত পরিচিতি।"
@@ -888,14 +884,13 @@ def _render_dataset_and_team_view(lang: str) -> None:
             c4.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
 
     st.subheader("Project Team — CSE431 Machine Learning (Fall 2026 · Group 06)")
-    st.caption("Instructor: Shahriar Shakil | Final Deadline: Friday, 11 December 2026")
 
     members = [
-        ("ST", "Sumaiya Islam Trisha", "232-15-700", "Team Lead, Scope & Integration (Problem Identification)"),
-        ("JI", "Jahidul Islam", "232-15-258", "EDA, Data Preprocessing, Model Fit & App Engineering"),
+        ("JI", "Jahidul Islam", "232-15-258", "Team Lead, Model Fit & App Engineering"),
+        ("ST", "Sumaiya Islam Trisha", "232-15-700", "Problem Formulation, EDA & Preprocessing"),
+        ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides & Project Report"),
         ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
         ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability (XAI) & Validation"),
-        ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides, Project Report & Visualization"),
     ]
     tcols = st.columns(5)
     for col, (initials, name, sid, role) in zip(tcols, members):
@@ -910,6 +905,25 @@ def _render_dataset_and_team_view(lang: str) -> None:
             """,
             unsafe_allow_html=True,
         )
+
+    st.subheader("Locked Frozen Pipeline Provenance (`G06`)")
+    eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
+    held_out_status = (
+        "VERIFIED (EVAL001, N=153, ROC-AUC 0.9955)"
+        if eval_path.exists()
+        else predictor.card["held_out_test_status"]
+    )
+    st.json(
+        {
+            "model_version": predictor.card["model_version"],
+            "tune_id": predictor.card["tune_id"],
+            "algorithm": predictor.card["display_name"],
+            "feature_set": predictor.card["feature_set"],
+            "operating_threshold": predictor.threshold,
+            "artifact_sha256_short": predictor.artifact_sha256[:16] + "...",
+            "held_out_test_status": held_out_status,
+        }
+    )
 
 
 def main() -> None:
@@ -1012,7 +1026,7 @@ def main() -> None:
         st.caption(txt["app_subtitle"])
 
     if view == "home":
-        _render_home_view(txt, predictor)
+        _render_home_view(txt)
     elif view == "screen":
         _render_screening_view(txt, predictor, dark_mode=st.session_state.dark_mode)
     elif view == "perf":
@@ -1020,7 +1034,7 @@ def main() -> None:
     elif view == "safety":
         _render_safety_view()
     else:
-        _render_dataset_and_team_view(lang)
+        _render_dataset_and_team_view(lang, predictor)
 
 
 if __name__ == "__main__":

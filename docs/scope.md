@@ -12,11 +12,11 @@
 
 | Slot | Full Name | Student ID | Finalized Ownership |
 |---|---|---|---|
-| `M1` | Sumaiya Islam Trisha | `232-15-700` | Team Lead, Scope & Integration (Problem Identification) |
-| `M2` | Jahidul Islam | `232-15-258` | EDA, Data Preprocessing, Model Fit & App Engineering |
-| `M3` | Abdur Rahman Nayeem | `232-15-143` | Hyperparameter Tuning & Evaluation Review |
-| `M4` | Md. Rakib Mondol | `232-15-146` | Explainability (XAI) & Validation |
-| `M5` | Sanzida Akter Nupur | `232-15-759` | Presentation Slides, Project Report & Visualization |
+| `M1` | Jahidul Islam | `232-15-258` | Team Lead, Model Fit & App Engineering |
+| `M2` | Sumaiya Islam Trisha | `232-15-700` | Problem Formulation, EDA & Preprocessing |
+| `M3` | Sanzida Akter Nupur | `232-15-759` | Presentation Slides & Project Report |
+| `M4` | Abdur Rahman Nayeem | `232-15-143` | Hyperparameter Tuning & Evaluation Review |
+| `M5` | Md. Rakib Mondol | `232-15-146` | Explainability (XAI) & Validation |
 
 ## Healthcare Industry Exploration (`Untitled document.pdf` Sec. 2)
 

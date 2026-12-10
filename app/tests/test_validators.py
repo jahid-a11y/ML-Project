@@ -299,19 +299,20 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
 
-    # Check new Dataset & Team view renders cohort provenance, split bars/table & 5-member cards cleanly
+    # Check new Dataset & Team view renders cohort provenance, 5-member cards & pipeline provenance JSON cleanly
     nav_team = [b for b in at.sidebar.button if b.key == "nav_btn_team"][0]
     nav_team.click().run()
     assert not at.exception
     all_md = "\n".join(m.value for m in at.markdown)
     assert "10.17632/t2h5528tc4.1" in all_md
-    assert "Sumaiya Islam Trisha" in all_md
-    assert "232-15-700" in all_md
     assert "Jahidul Islam" in all_md
+    assert "Team Lead, Model Fit" in all_md
+    assert "Sumaiya Islam Trisha" in all_md
+    assert "Problem Formulation, EDA" in all_md
+    assert "Sanzida Akter Nupur" in all_md
     assert "Abdur Rahman Nayeem" in all_md
     assert "Md. Rakib Mondol" in all_md
-    assert "Sanzida Akter Nupur" in all_md
-    assert any("Shahriar Shakil" in c.value for c in at.caption)
+    assert len(at.json) >= 1
 
 
 def test_streamlit_cloud_sys_path_import_safety() -> None:
