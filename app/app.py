@@ -449,6 +449,121 @@ def _inject_theme_css(dark_mode: bool) -> None:
             color: {palette["muted"]} !important;
             line-height: 1.4;
         }}
+        .dw-main-hero-title {{
+            font-size: 2.35rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: {palette["text"]} !important;
+            margin: 4px 0 6px 0;
+        }}
+        .dw-main-hero-sub {{
+            font-size: 1.24rem;
+            font-weight: 700;
+            color: {palette["accent"]} !important;
+            margin-bottom: 12px;
+        }}
+        .dw-main-hero-desc {{
+            font-size: 0.96rem;
+            color: {palette["muted"]} !important;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            max-width: 620px;
+        }}
+        .dw-hero-badges {{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }}
+        .dw-hero-badge {{
+            background-color: {palette["card"]};
+            border: 1px solid {palette["border"]};
+            color: {palette["text"]} !important;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }}
+        .dw-summary-card {{
+            background-color: {palette["card"]};
+            border: 1px solid {palette["border"]};
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: {palette["shadow"]};
+            margin-bottom: 12px;
+        }}
+        .dw-summary-top {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }}
+        .dw-summary-kicker {{
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: {palette["accent"]} !important;
+        }}
+        .dw-summary-id {{
+            font-family: monospace;
+            font-size: 0.80rem;
+            font-weight: 700;
+            color: {palette["muted"]} !important;
+        }}
+        .dw-summary-mid {{
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }}
+        .dw-ring {{
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 4.5px solid {palette["accent"]};
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.96rem;
+            color: {palette["text"]} !important;
+            flex-shrink: 0;
+        }}
+        .dw-ring-title {{
+            font-size: 0.73rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: {palette["accent"]} !important;
+            margin-bottom: 2px;
+        }}
+        .dw-ring-sub {{
+            font-size: 0.84rem;
+            color: {palette["muted"]} !important;
+            line-height: 1.4;
+        }}
+        .dw-mini-grid {{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }}
+        .dw-mini-tile {{
+            background-color: {palette["surface"]};
+            border: 1px solid {palette["border"]};
+            border-radius: 10px;
+            padding: 8px 10px;
+        }}
+        .dw-mini-lbl {{
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: {palette["muted"]} !important;
+            margin-bottom: 2px;
+        }}
+        .dw-mini-val {{
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: {palette["text"]} !important;
+        }}
         {dark_overrides}
         </style>
         """,
@@ -504,20 +619,84 @@ def _render_local_shap_figure(result, *, dark_mode: bool = False) -> plt.Figure:
     return fig
 
 
-def _render_home_view(txt: dict[str, str]) -> None:
+def _render_home_view(txt: dict[str, str], predictor: DenguePredictor, lang: str) -> None:
+    eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
+    if eval_path.exists():
+        ev = json.loads(eval_path.read_text(encoding="utf-8"))["held_out_metrics"]
+        k1_lbl, k1_val = "HELD-OUT SENS", f"{ev['pos_recall_sensitivity']*100:.2f}%"
+        k2_lbl, k2_val = "SPECIFICITY", f"{ev['specificity']*100:.2f}%"
+        k3_lbl, k3_val = "TEST ERRORS", f"{ev['fn']} FN / {ev['fp']} FP"
+    else:
+        k1_lbl, k1_val = "VAL SENSITIVITY", "100.00%"
+        k2_lbl, k2_val = "SPECIFICITY", "96.55%"
+        k3_lbl, k3_val = "VAL ERRORS", "0 FN / 2 FP"
+
+    if lang == "bn":
+        hero_h = "ডেঙ্গুওয়াচ AI"
+        hero_s = "ডেঙ্গু ঝুঁকি স্ক্রিনিং ও ক্লিনিক্যাল সহায়তা সিস্টেম"
+        hero_p = (
+            "বাংলাদেশের Mendeley জরিপ ডেটাসেটে (N = 1,018, ২২টি দ্বিভাষিক ফিচার) প্রশিক্ষিত "
+            "SHA-256 ভেরিফায়েড ও লিকেজ-মুক্ত Scikit-learn পাইপলাইনে চালিত একটি শিক্ষামূলক ক্লিনিক্যাল ট্রায়াজ প্রোটোটাইপ।"
+        )
+    else:
+        hero_h = "DengueWatch AI"
+        hero_s = "Dengue Risk Screening & Clinical Decision Support"
+        hero_p = (
+            "An educational machine-learning research prototype running a SHA-256 verified, leakage-safe "
+            "Scikit-learn pipeline trained on the Mendeley Data Bangladesh Dengue Survey cohort (N = 1,018, 22 bilingual predictors)."
+        )
+
+    hero_l, hero_r = st.columns([1.3, 1.0])
+    with hero_l:
+        st.markdown(
+            f"""
+            <div class="dw-main-hero-title">{hero_h}</div>
+            <div class="dw-main-hero-sub">{hero_s}</div>
+            <div class="dw-main-hero-desc">{hero_p}</div>
+            <div class="dw-hero-badges">
+                <span class="dw-hero-badge">Mendeley Survey · 22 Features</span>
+                <span class="dw-hero-badge">Frozen {predictor.card["tune_id"]} Pipeline</span>
+                <span class="dw-hero-badge">Fail-Closed SHA-256</span>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with hero_r:
+        st.markdown(
+            f"""
+            <div class="dw-summary-card">
+                <div class="dw-summary-top">
+                    <span class="dw-summary-kicker">SELECTED MODEL SUMMARY</span>
+                    <span class="dw-summary-id">{predictor.card["tune_id"]}</span>
+                </div>
+                <div class="dw-summary-mid">
+                    <div class="dw-ring">0.9951</div>
+                    <div>
+                        <div class="dw-ring-title">5-FOLD CV ROC-AUC (TRAIN ONLY)</div>
+                        <div class="dw-ring-sub">Selected from 12 candidates (8 baselines + 4 tuned families) with 0 warnings.</div>
+                    </div>
+                </div>
+                <div class="dw-mini-grid">
+                    <div class="dw-mini-tile">
+                        <div class="dw-mini-lbl">{k1_lbl}</div>
+                        <div class="dw-mini-val">{k1_val}</div>
+                    </div>
+                    <div class="dw-mini-tile">
+                        <div class="dw-mini-lbl">{k2_lbl}</div>
+                        <div class="dw-mini-val">{k2_val}</div>
+                    </div>
+                    <div class="dw-mini-tile">
+                        <div class="dw-mini-lbl">{k3_lbl}</div>
+                        <div class="dw-mini-val">{k3_val}</div>
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     st.info(txt["menu_hint"])
     st.warning(f"**{txt['disclaimer_title']}**\n\n{txt['disclaimer_body']}")
-
-    q1, q2, q3 = st.columns(3)
-    if q1.button(f"🧪 {txt['nav_screen']}", width="stretch", key="home_jump_screen"):
-        st.session_state.active_view = "screen"
-        st.rerun()
-    if q2.button(f"📈 {txt['nav_perf']}", width="stretch", key="home_jump_perf"):
-        st.session_state.active_view = "perf"
-        st.rerun()
-    if q3.button(f"👥 {txt['nav_team']}", width="stretch", key="home_jump_team"):
-        st.session_state.active_view = "team"
-        st.rerun()
 
     col1, col2 = st.columns(2)
     with col1:
@@ -763,14 +942,12 @@ def _render_safety_view() -> None:
 def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None:
     if lang == "bn":
         hero_title = "ডেটাসেট ও ডেঙ্গুওয়াচ AI পরিচিতি"
-        hero_sub = "অফিশিয়াল Mendeley Data বাংলাদেশ ডেঙ্গু ডেটাসেট পরিচিতি, লকড পার্টিশন সংখ্যা, সীমাবদ্ধতা ও CSE431 গ্রুপ ০৬-এর দলগত পরিচিতি।"
         notice_text = (
             "⚠ <strong>শিক্ষামূলক ও নন-ক্লিনিক্যাল নোটিশ:</strong> DengueWatch AI একটি পাবলিক গবেষণা জরিপ ডেটাসেটের ওপর ভিত্তি করে "
             "তৈরি শিক্ষামূলক মেশিন লার্নিং প্রোটোটাইপ। এটি কোনো চিকিৎসাসামগ্রী নয় এবং রোগ নির্ণয় বা চিকিৎসার সিদ্ধান্তে ব্যবহারযোগ্য নয়।"
         )
     else:
         hero_title = "Dataset & About DengueWatch AI"
-        hero_sub = "Official Mendeley Data Bangladesh Dengue dataset provenance, locked partition counts, methodological limits, and CSE431 Machine Learning Group 06 team details."
         notice_text = (
             "⚠ <strong>Educational &amp; Non-Clinical Notice:</strong> DengueWatch AI is an educational machine-learning prototype built using a "
             "public research survey dataset. It is not a medical device and must not be used to diagnose, screen, or guide clinical treatment. "
@@ -779,9 +956,7 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
 
     st.markdown(
         f"""
-        <div class="dw-eyebrow">DATA PROVENANCE, LIMITATIONS &amp; GROUP 06 ROSTER</div>
         <div class="dw-hero-title">{hero_title}</div>
-        <div class="dw-hero-sub">{hero_sub}</div>
         <div class="dw-banner-notice">{notice_text}</div>
         """,
         unsafe_allow_html=True,
@@ -869,8 +1044,8 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
     )
     st.dataframe(part_df, width="stretch", hide_index=True)
 
-    with st.expander("Verified Dataset Audit Summary (TAB01–03 & EDA Visuals)", expanded=False):
-        t1, t2 = st.tabs(["Audit Tables (`TAB01`–`03`)", "EDA Visuals (`FIG01`–`06`)"])
+    with st.expander("Verified Dataset Audit Summary", expanded=False):
+        t1, t2 = st.tabs(["Audit Tables", "EDA Visuals"])
         with t1:
             st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB01_schema_summary.csv"), width="stretch")
             st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB02_quality_audit.csv"), width="stretch")
@@ -883,14 +1058,14 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
             c3.image(str(ROOT / "reports/figures/FIG03_missingness_and_data_defects.png"), width="stretch")
             c4.image(str(ROOT / "reports/figures/FIG06_fe_ablation_cv.png"), width="stretch")
 
-    st.subheader("Project Team — CSE431 Machine Learning (Fall 2026 · Group 06)")
+    st.subheader("Project Team — CSE431 Machine Learning")
 
     members = [
+        ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
+        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability (XAI) & Validation"),
         ("JI", "Jahidul Islam", "232-15-258", "Team Lead, Model Fit & App Engineering"),
         ("ST", "Sumaiya Islam Trisha", "232-15-700", "Problem Formulation, EDA & Preprocessing"),
         ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides & Project Report"),
-        ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
-        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability (XAI) & Validation"),
     ]
     tcols = st.columns(5)
     for col, (initials, name, sid, role) in zip(tcols, members):
@@ -906,24 +1081,24 @@ def _render_dataset_and_team_view(lang: str, predictor: DenguePredictor) -> None
             unsafe_allow_html=True,
         )
 
-    st.subheader("Locked Frozen Pipeline Provenance (`G06`)")
     eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
     held_out_status = (
         "VERIFIED (EVAL001, N=153, ROC-AUC 0.9955)"
         if eval_path.exists()
         else predictor.card["held_out_test_status"]
     )
-    st.json(
-        {
-            "model_version": predictor.card["model_version"],
-            "tune_id": predictor.card["tune_id"],
-            "algorithm": predictor.card["display_name"],
-            "feature_set": predictor.card["feature_set"],
-            "operating_threshold": predictor.threshold,
-            "artifact_sha256_short": predictor.artifact_sha256[:16] + "...",
-            "held_out_test_status": held_out_status,
-        }
-    )
+    with st.expander("Frozen Pipeline Provenance", expanded=False):
+        st.json(
+            {
+                "model_version": predictor.card["model_version"],
+                "tune_id": predictor.card["tune_id"],
+                "algorithm": predictor.card["display_name"],
+                "feature_set": predictor.card["feature_set"],
+                "operating_threshold": predictor.threshold,
+                "artifact_sha256_short": predictor.artifact_sha256[:16] + "...",
+                "held_out_test_status": held_out_status,
+            }
+        )
 
 
 def main() -> None:
@@ -1021,12 +1196,11 @@ def main() -> None:
         )
 
     view = st.session_state.active_view
-    if view != "team":
+    if view not in ("home", "team"):
         st.title(txt["app_title"])
-        st.caption(txt["app_subtitle"])
 
     if view == "home":
-        _render_home_view(txt)
+        _render_home_view(txt, predictor, lang)
     elif view == "screen":
         _render_screening_view(txt, predictor, dark_mode=st.session_state.dark_mode)
     elif view == "perf":

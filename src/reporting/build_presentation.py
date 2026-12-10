@@ -13,7 +13,7 @@ from pptx.util import Inches, Pt
 
 from src.data.load_dengue import get_project_root
 
-FOOTER_IDS = "CSE431 Group 6 | IDs: 232-15-258 • 232-15-700 • 232-15-759 • 232-15-143 • 232-15-146"
+FOOTER_IDS = "CSE431 Group 6 | IDs: 232-15-143 • 232-15-146 • 232-15-258 • 232-15-700 • 232-15-759"
 
 NAVY = RGBColor(15, 23, 42)       # #0F172A
 SLATE_DARK = RGBColor(30, 41, 59) # #1E293B
@@ -215,13 +215,13 @@ def build_deck() -> Path:
     tp2.font.color.rgb = RGBColor(165, 180, 252)
     tp2.space_before = Pt(10)
 
-    # 5 Team Cards on Title Slide
+    # 5 Team Cards on Title Slide (Sorted Ascending by Student ID)
     roster = [
+        ("Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning &\nEvaluation Review"),
+        ("Md. Rakib Mondol", "232-15-146", "Explainability (XAI) &\nValidation Audit"),
         ("Jahidul Islam", "232-15-258", "Team Lead, Model Fit &\nApp Engineering"),
         ("Sumaiya Islam Trisha", "232-15-700", "Problem Formulation,\nEDA & Preprocessing"),
         ("Sanzida Akter Nupur", "232-15-759", "Presentation Slides &\nProject Report"),
-        ("Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning &\nEvaluation Review"),
-        ("Md. Rakib Mondol", "232-15-146", "Explainability (XAI) &\nValidation Audit"),
     ]
     for i, (name, sid, role) in enumerate(roster):
         x = 0.75 + i * 2.40
@@ -547,11 +547,11 @@ def build_deck() -> Path:
     _add_header(s11, "Topic 10A  •  Group 06 Accountability", "Individual Team Member Contributions", "Sanzida Akter Nupur")
 
     contribs = [
+        ("Abdur Rahman Nayeem (232-15-143)", "Hyperparameter Tuning & Evaluation Review", "Executed 4-family CV hyperparameter sweeps, calibration & threshold selection (0.40), G06 freeze & EVAL001 held-out test confirmation.", CRIMSON),
+        ("Md. Rakib Mondol (232-15-146)", "Explainability (XAI) & Validation", "Developed OHE-grouped Shapley explainer, Permutation & LIME concordance, recall-bias critique, A01–A14 parity & subgroup checks.", AMBER),
         ("Jahidul Islam (232-15-258)", "Team Lead, Model Fit & App Engineering", "Led Group 06 S01–S07 execution, fitted 8 core baseline models across 6 families, and engineered & deployed the public Streamlit Cloud clinical app.", INDIGO),
         ("Sumaiya Islam Trisha (232-15-700)", "Problem Formulation, EDA & Preprocessing", "Defined healthcare triage problem formulation, audited DS001 data defects (QA-01–10), implemented DEC001–005 cleaners, SPLIT001 lock & FE ablation.", EMERALD),
         ("Sanzida Akter Nupur (232-15-759)", "Presentation Slides & Project Report", "Prepared visualization charts (FIG01–FIG15), assembled the 17-section Overleaf LaTeX/PDF report and designed the 12-slide presentation deck.", NAVY),
-        ("Abdur Rahman Nayeem (232-15-143)", "Hyperparameter Tuning & Evaluation Review", "Executed 4-family CV hyperparameter sweeps, calibration & threshold selection (0.40), G06 freeze & EVAL001 held-out test confirmation.", CRIMSON),
-        ("Md. Rakib Mondol (232-15-146)", "Explainability (XAI) & Validation", "Developed OHE-grouped Shapley explainer, Permutation & LIME concordance, recall-bias critique, A01–A14 parity & subgroup checks.", AMBER),
     ]
     for idx, (m_name, m_role, m_desc, col) in enumerate(contribs):
         y = 1.32 + idx * 1.10

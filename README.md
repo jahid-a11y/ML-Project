@@ -8,11 +8,11 @@
 
 | Slot | Student Full Name | Student ID | Primary Ownership (`D02`) |
 |---|---|---|---|
-| `M1` | Jahidul Islam | `232-15-258` | **Team Lead**, Model Fit & Streamlit App Engineering |
-| `M2` | Sumaiya Islam Trisha | `232-15-700` | **Problem Formulation**, EDA & Data Preprocessing |
-| `M3` | Sanzida Akter Nupur | `232-15-759` | **Presentation Slides** & Project Report |
-| `M4` | Abdur Rahman Nayeem | `232-15-143` | **Hyperparameter Tuning** & Evaluation Review |
-| `M5` | Md. Rakib Mondol | `232-15-146` | **Explainability (XAI)** & Validation |
+| `M1` | Abdur Rahman Nayeem | `232-15-143` | **Hyperparameter Tuning** & Evaluation Review |
+| `M2` | Md. Rakib Mondol | `232-15-146` | **Explainability (XAI)** & Validation |
+| `M3` | Jahidul Islam | `232-15-258` | **Team Lead**, Model Fit & Streamlit App Engineering |
+| `M4` | Sumaiya Islam Trisha | `232-15-700` | **Problem Formulation**, EDA & Data Preprocessing |
+| `M5` | Sanzida Akter Nupur | `232-15-759` | **Presentation Slides** & Project Report |
 
 ## Governing Documents
 

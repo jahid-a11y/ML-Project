@@ -245,10 +245,10 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert len(at.warning) >= 1  # Non-diagnostic disclaimer banner on Home
 
-    # Switch language to Bangla and check title renders cleanly
+    # Switch language to Bangla and check Bangla hero renders cleanly
     at.sidebar.radio[0].set_value("bn").run()
     assert not at.exception
-    assert any("ডেঙ্গুওয়াচ AI" in t.value for t in at.title)
+    assert any("ডেঙ্গুওয়াচ AI" in m.value for m in at.markdown)
 
     # Toggle Dark Mode ON and navigate back to English
     at.sidebar.toggle[0].set_value(True).run()
@@ -299,19 +299,16 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
 
-    # Check new Dataset & Team view renders cohort provenance, 5-member cards & pipeline provenance JSON cleanly
+    # Check new Dataset & Team view renders ID-sorted cards (143 < 146 < 258 < 700 < 759) & Provenance expander
     nav_team = [b for b in at.sidebar.button if b.key == "nav_btn_team"][0]
     nav_team.click().run()
     assert not at.exception
     all_md = "\n".join(m.value for m in at.markdown)
     assert "10.17632/t2h5528tc4.1" in all_md
-    assert "Jahidul Islam" in all_md
-    assert "Team Lead, Model Fit" in all_md
-    assert "Sumaiya Islam Trisha" in all_md
-    assert "Problem Formulation, EDA" in all_md
-    assert "Sanzida Akter Nupur" in all_md
-    assert "Abdur Rahman Nayeem" in all_md
-    assert "Md. Rakib Mondol" in all_md
+    id_positions = [all_md.index(sid) for sid in ("232-15-143", "232-15-146", "232-15-258", "232-15-700", "232-15-759")]
+    assert id_positions == sorted(id_positions)
+    assert any("Frozen Pipeline Provenance" in e.label for e in at.expander)
+    assert any("Verified Dataset Audit Summary" in e.label for e in at.expander)
     assert len(at.json) >= 1
 
 
