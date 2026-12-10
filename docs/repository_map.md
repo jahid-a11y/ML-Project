@@ -9,5 +9,6 @@ Maps every canonical artifact from the OS/Blueprint to actual workspace paths (`
 | Governance & planning docs | `docs/` | Tracked in Git |
 | Source modules | `src/{data,preprocessing,models,evaluation,explainability,inference,configs}/` | Tracked in Git |
 | Bilingual app & tests | `app/`, `tests/` | Tracked in Git |
-| Experiment & evaluation outputs | `reports/{figures,tables,experiments,evaluations,explainability,app_tests,releases,literature}/` | Tracked in Git (omit row-level sensitive dumps if restricted by `D04`) |
+| Experiment & evaluation outputs | `reports/{figures,tables,experiments,evaluations,explainability,app_tests,literature}/` | Tracked in Git (omit row-level sensitive dumps if restricted by `D04`) |
+| Course report & presentation slides | `reports/releases/COURSE_FINAL/` (`*.pptx`, `*.tex`, `*.pdf`, `*.zip`) | Ignored (`.gitignore` — kept local only, never uploaded to GitHub) |
 | Post-course manuscript home | `reports/publication/` | Ignored (`reports/publication/` in `.gitignore`) |

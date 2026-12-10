@@ -24,3 +24,9 @@ models/MODEL_FINAL/*.pkl
 
 # Optional post-course publication drafts
 reports/publication/
+
+# Course final project report & presentation slides (keep local only, never upload to GitHub)
+reports/releases/COURSE_FINAL/
+*.pptx
+*.tex
+*.pdf
