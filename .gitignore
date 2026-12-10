@@ -19,6 +19,7 @@ data/*
 !data/raw/
 !data/raw/Dengue_Raw_Research_Data_v1.csv
 models/MODEL_FINAL/*.joblib
+!models/MODEL_FINAL/denguesense_pipeline_v1.joblib
 models/MODEL_FINAL/*.pkl
 
 # Optional post-course publication drafts

@@ -1,0 +1,12 @@
+# Lean runtime dependencies for Streamlit Community Cloud (`app/app.py` takes precedence over root requirements.txt).
+# All versions verified with Linux manylinux/py3 wheels across Python 3.12, 3.13, and 3.14,
+# matching the exact scikit-learn / numpy versions used to freeze `denguesense_pipeline_v1.joblib`.
+streamlit==1.67.0
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+pyyaml==6.0.4
+matplotlib==3.11.2
+shap==0.54.1

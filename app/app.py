@@ -219,6 +219,13 @@ def _render_screening_view(txt: dict[str, str], predictor: DenguePredictor) -> N
 
     # Optional In-Memory Batch CSV Screening
     with st.expander(txt["batch_header"], expanded=False):
+        sample_df = pd.DataFrame([p["record"] for p in SYNTHETIC_DEMO_PRESETS.values()]).loc[:, list(PREDICTOR_COLUMNS)]
+        st.download_button(
+            "Download 3-Row Synthetic Sample CSV Template (Zero PII)",
+            data=sample_df.to_csv(index=False).encode("utf-8"),
+            file_name="denguesense_sample_3rows.csv",
+            mime="text/csv",
+        )
         allow_na_temp = st.checkbox(
             "Allow missing `max_temperature_f` in batch CSV (triggers pipeline median imputation)",
             value=False,

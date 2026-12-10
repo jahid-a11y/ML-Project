@@ -47,6 +47,15 @@ pip install -r requirements.txt
 # Run full test suite (pipeline + A01-A14 app validation & parity tests)
 .\.venv\Scripts\python.exe -m pytest -v
 
-# Start bilingual (English / বাংলা) Streamlit Clinical Decision Support Web App
+# Start bilingual (English / বাংলা) Streamlit Clinical Decision Support Web App locally
 .\.venv\Scripts\streamlit.exe run app/app.py
 ```
+
+## Public Hosting on Streamlit Community Cloud (`share.streamlit.io`)
+
+Deploy straight from GitHub so anyone with the public link can access the app:
+
+1. Sign in at `https://share.streamlit.io` with GitHub and click **Create app** -> **Yup, I have an app**.
+2. Set **Repository:** `jahid-a11y/ML-Project`, **Branch:** `main`, **Main file path:** `app/app.py`.
+3. Under **Advanced settings**, ensure **Python version** is `3.12`, `3.13`, or `3.14` (Streamlit Cloud automatically installs the lean `app/requirements.txt` runtime dependencies and loads the tracked frozen artifact `models/MODEL_FINAL/denguesense_pipeline_v1.joblib`).
+4. Click **Deploy** to publish the public shareable URL.
