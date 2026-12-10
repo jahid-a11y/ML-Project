@@ -12,8 +12,11 @@ import pandas as pd
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+# Ensure repository root precedes app/ directory so `import app` resolves to the package,
+# not app/app.py when launched on Streamlit Community Cloud.
+sys.path = [str(ROOT)] + [p for p in sys.path if p != str(ROOT)]
+if "app" in sys.modules and getattr(sys.modules["app"], "__path__", None) is None:
+    del sys.modules["app"]
 
 from app.assets.copy_bilingual import SYNTHETIC_DEMO_PRESETS, UI_COPY
 from app.validators import (

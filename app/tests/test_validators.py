@@ -5,6 +5,8 @@ from __future__ import annotations
 import copy
 import math
 from pathlib import Path
+import subprocess
+import sys
 
 import joblib
 import numpy as np
@@ -281,3 +283,17 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     at.sidebar.radio[1].set_value(UI_COPY["en"]["nav_safety"]).run()
     assert not at.exception
     assert any("10.17632/t2h5528tc4.1" in m.value for m in at.markdown)
+
+
+def test_streamlit_cloud_sys_path_import_safety() -> None:
+    """Verify app/app.py does not collide with package `app` when sys.path[0] is app/."""
+    root = get_project_root()
+    app_dir = root / "app"
+    probe = (
+        "import sys, runpy; "
+        f"sys.path = [{str(app_dir)!r}, {str(root)!r}] + [p for p in sys.path if p not in ({str(app_dir)!r}, {str(root)!r})]; "
+        f"runpy.run_path({str(app_dir / 'app.py')!r}, run_name='__main__'); "
+        "print('SYS_PATH_OK')"
+    )
+    proc = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True)
+    assert "SYS_PATH_OK" in proc.stdout
