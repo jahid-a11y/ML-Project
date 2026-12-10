@@ -696,15 +696,41 @@ def _render_performance_view() -> None:
     eval_path = ROOT / "reports" / "evaluations" / "EVAL001_final_test.json"
     if eval_path.exists():
         eval_data = json.loads(eval_path.read_text(encoding="utf-8"))
-        st.success("Final Held-Out Test Confirmation (`N = 153`) Completed (`EVAL001`):")
-        st.json(eval_data)
+        m = eval_data["held_out_metrics"]
+        st.success(
+            f"**Final Held-Out Test Confirmation (`EVAL001`, N = {m['n_samples']}, Threshold {m['threshold']:.2f}) Completed:** "
+            f"`TP={m['tp']}`, `FP={m['fp']}`, `FN={m['fn']}`, `TN={m['tn']}`"
+        )
+        t1, t2, t3, t4 = st.columns(4)
+        t1.metric("Held-Out ROC-AUC", f"{m['roc_auc']:.4f}")
+        t2.metric("Held-Out Sensitivity", f"{m['pos_recall_sensitivity']:.4f}")
+        t3.metric("Held-Out Specificity", f"{m['specificity']:.4f}")
+        t4.metric("Held-Out Brier Score", f"{m['brier_score']:.4f}")
     else:
         st.info(
             "**Held-Out Test Partition (`SPLIT001` `test`, `N = 153`) Status: LOCKED / Pending Stage `S07` (`EVAL001`).**\n\n"
             "All tables and charts below come dynamically from 5-Fold Train CV (`N = 712`) and Validation (`N = 153`)."
         )
 
-    tab1, tab2, tab3 = st.tabs(["Baselines (8 Models / 6 Families)", "Tuning & Calibration (S05)", "Global & Local XAI"])
+    tab0, tab1, tab2, tab3 = st.tabs(
+        [
+            "Held-Out Test (`EVAL001`, N=153)",
+            "Baselines (8 Models / 6 Families)",
+            "Tuning & Calibration (S05)",
+            "Global & Local XAI",
+        ]
+    )
+    with tab0:
+        if eval_path.exists():
+            st.markdown("##### Cross-Partition Generalization Reconciliation (`TAB06_final_test_metrics`)")
+            st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB06_final_test_metrics.csv"), width="stretch", hide_index=True)
+            c1, c2 = st.columns(2)
+            c1.image(str(ROOT / "reports/figures/FIG14_final_confusion_and_roc_pr.png"), width="stretch")
+            c2.image(str(ROOT / "reports/figures/FIG15_final_calibration.png"), width="stretch")
+            st.markdown("##### Held-Out Subgroup & Descriptive Robustness Checks (`TAB07_subgroup_checks`)")
+            st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB07_subgroup_checks.csv"), width="stretch", hide_index=True)
+        else:
+            st.info("Held-out test confirmation artifacts (`TAB06_final_test_metrics`, `FIG14`–`15`) unlock once `EVAL001` executes.")
     with tab1:
         st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB04_baseline_cv_results.csv"), width="stretch")
         st.dataframe(pd.read_csv(ROOT / "reports/tables/TAB05_baseline_val_results.csv"), width="stretch")

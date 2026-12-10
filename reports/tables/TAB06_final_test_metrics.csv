@@ -1,0 +1,4 @@
+partition,n_samples,threshold,accuracy,pos_precision,pos_recall_sensitivity,specificity,pos_f1,roc_auc,pr_auc,brier_score
+"5-Fold Train CV OOF (N=712, Threshold 0.40)",712,0.4,0.9733,,0.9795,0.9632,0.9784,0.9951,,0.0204
+"Validation Split (N=153, Threshold 0.40)",153,0.4,0.9869,0.9794,1.0,0.9655,0.9896,0.9989,0.9993,0.0127
+"Held-Out Test Confirmation EVAL001 (N=153, Threshold 0.40)",153,0.4,0.9804,0.9894,0.9789,0.9828,0.9841,0.9955,0.9972,0.0214

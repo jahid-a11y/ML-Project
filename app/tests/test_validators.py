@@ -283,12 +283,15 @@ def test_a14_disclaimer_zero_disk_write_and_headless_streamlit_apptest(tmp_path:
     assert not at.exception
     assert any("Input Validation Blocked" in e.value for e in at.error)
 
-    # Toggle Dark Mode back OFF and verify Performance view shows locked held-out notice
+    # Toggle Dark Mode back OFF and verify Performance view dynamically reflects EVAL001 state
     at.sidebar.toggle[0].set_value(False).run()
     nav_perf = [b for b in at.sidebar.button if b.key == "nav_btn_perf"][0]
     nav_perf.click().run()
     assert not at.exception
-    assert any("LOCKED" in i.value for i in at.info)
+    if (root / "reports" / "evaluations" / "EVAL001_final_test.json").exists():
+        assert any("EVAL001" in s.value for s in at.success)
+    else:
+        assert any("LOCKED" in i.value for i in at.info)
 
     # Check Safety view renders cleanly
     nav_safety = [b for b in at.sidebar.button if b.key == "nav_btn_safety"][0]

@@ -1,13 +1,13 @@
 TaskID,Deliverable,Accountable_Owner,Student_ID,Independent_Reviewer,Backup_Owner,Target_Stage,Decision_ID,Status
 TASK-01,Coordination & Scope/Industry Brief (docs/scope.md),Rakib Mondol (M1),232-15-146,All Members,Jahidul Islam (M2),S01,D01,Completed
-TASK-02,Course Rules Deadlines & AI Policy Confirmation,Rakib Mondol (M1),232-15-146,All Members,Sanzida Akter Nupur (M4),S01,D03,In Progress
-TASK-03,Dataset Provenance Audit & EDA (01_eda_audit.ipynb + FIG01-05),Rakib Mondol (M1),232-15-146,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Jahidul Islam (M2),S02,D04,Completed
-TASK-04,UTF-8-sig Intake Cleaning DEC Rules & Bilingual Contract,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Rakib Mondol (M1),S02-S03,D06,Completed
-TASK-05,Locked Stratified Split (SPLIT001) Domain FE & Pipeline Factory,Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S03,D05/D07,Completed
-TASK-06,Linear Distance & Kernel Baselines (LR / KNN / SVM),Jahidul Islam (M2),232-15-258,Sanzida Akter Nupur (M4),Abdur Rahman Nayeem (M5),S04,D08,Completed
-TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB) & Tree Tuning,Sumaiya Islam Trisha (M3),232-15-700,Sanzida Akter Nupur (M4),Jahidul Islam (M2),S04-S05,D08,Completed
-TASK-08,Neural Network Baseline (MLP Classifier) & Tuning,Abdur Rahman Nayeem (M5),232-15-143,Sanzida Akter Nupur (M4) & Sumaiya Islam Trisha (M3),Jahidul Islam (M2),S04-S05,D08,Completed
-TASK-09,Metric Unit-Check Tuning Orchestration & Frozen Held-Out Test (EVAL001),Sanzida Akter Nupur (M4),232-15-759,Jahidul Islam (M2),Rakib Mondol (M1),S04-S07,D05/D10,In Progress (S04-S05 Freeze Completed; S07 EVAL001 Test Pending)
-TASK-10,Global/Local Explainability (SHAP/LIME/Perm + OHE Aggregation),Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nayeem (M4),Rakib Mondol (M1),S05,D09,Completed
-TASK-11,Bilingual Industry App Validators & Parity Testing,Abdur Rahman Nayeem (M5),232-15-143,Jahidul Islam (M2) & Sanzida Akter Nupur (M4),Sumaiya Islam Trisha (M3),S06,D13,Completed
-TASK-12,17-Section PDF Report 10-Topic Slides & Final Submission,Rakib Mondol (M1) + All 5,232-15-146,All 5 Members,Sanzida Akter Nupur (M4),S07,D11/D12,Not Started
+TASK-02,Course Rules Deadlines & AI Policy Confirmation,Sumaiya Islam Trisha (232-15-700),232-15-700,All Members,Sanzida Akter Nupur (232-15-759),S01-S07,D03,Completed
+TASK-03,Dataset Provenance Audit & EDA (01_eda_audit.ipynb + FIG01-05),Jahidul Islam (232-15-258),232-15-258,Abdur Rahman Nayeem (232-15-143),Sumaiya Islam Trisha (232-15-700),S02,D04,Completed
+TASK-04,UTF-8-sig Intake Cleaning DEC Rules & Bilingual Contract,Jahidul Islam (232-15-258),232-15-258,Abdur Rahman Nayeem (232-15-143),Sumaiya Islam Trisha (232-15-700),S02-S03,D06,Completed
+TASK-05,Locked Stratified Split (SPLIT001) Domain FE & Pipeline Factory,Jahidul Islam (232-15-258),232-15-258,Abdur Rahman Nayeem (232-15-143),Md. Rakib Mondol (232-15-146),S03,D05/D07,Completed
+TASK-06,Linear Distance & Kernel Baselines (LR / KNN / SVM),Jahidul Islam (232-15-258),232-15-258,Abdur Rahman Nayeem (232-15-143),Md. Rakib Mondol (232-15-146),S04,D08,Completed
+TASK-07,Tree & Ensemble Baselines (DT / RF / ET / GB) & Tree Tuning,Jahidul Islam (232-15-258) & Abdur Rahman Nayeem (232-15-143),232-15-143,Md. Rakib Mondol (232-15-146),Sumaiya Islam Trisha (232-15-700),S04-S05,D08,Completed
+TASK-08,Neural Network Baseline (MLP Classifier) & Tuning,Abdur Rahman Nayeem (232-15-143),232-15-143,Md. Rakib Mondol (232-15-146),Jahidul Islam (232-15-258),S04-S05,D08,Completed
+TASK-09,Metric Unit-Check Tuning Orchestration & Frozen Held-Out Test (EVAL001),Abdur Rahman Nayeem (232-15-143),232-15-143,Md. Rakib Mondol (232-15-146),Sumaiya Islam Trisha (232-15-700),S04-S07,D05/D10,Completed
+TASK-10,Global/Local Explainability (SHAP/LIME/Perm + OHE Aggregation),Md. Rakib Mondol (232-15-146),232-15-146,Abdur Rahman Nayeem (232-15-143),Jahidul Islam (232-15-258),S05,D09,Completed
+TASK-11,Bilingual Industry App Validators & Parity Testing,Jahidul Islam (232-15-258) & Md. Rakib Mondol (232-15-146),232-15-258,Abdur Rahman Nayeem (232-15-143),Sumaiya Islam Trisha (232-15-700),S06,D13,Completed
+TASK-12,17-Section PDF Report 10-Topic Slides & Final Submission,Sanzida Akter Nupur (232-15-759) + All 5,232-15-759,All 5 Members,Sumaiya Islam Trisha (232-15-700),S07,D11/D12,Completed

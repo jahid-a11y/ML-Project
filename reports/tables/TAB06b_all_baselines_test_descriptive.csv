@@ -1,0 +1,9 @@
+model_id,display_name,family,threshold,tp,fp,fn,tn,accuracy,sensitivity,specificity,pos_f1,roc_auc,pr_auc,brier_score
+MODEL-ET-BASE,Extra Trees,Ensemble (Randomized Trees),0.5,94,2,1,56,0.9804,0.9895,0.9655,0.9843,0.9981,0.9988,0.0193
+MODEL-RF-BASE,Random Forest,Ensemble (Bagging),0.5,93,2,2,56,0.9739,0.9789,0.9655,0.9789,0.9978,0.9986,0.0217
+MODEL-GB-BASE,Gradient Boosting,Ensemble (Boosting),0.5,91,1,4,57,0.9673,0.9579,0.9828,0.9733,0.9964,0.9978,0.0239
+MODEL-SVM-BASE,Support Vector Machine (RBF),Kernel-based,0.5,93,1,2,57,0.9804,0.9789,0.9828,0.9841,0.9947,0.9971,0.0177
+MODEL-LR-BASE,Logistic Regression,Linear / Statistical,0.5,93,2,2,56,0.9739,0.9789,0.9655,0.9789,0.9862,0.9916,0.0272
+MODEL-KNN-BASE,K-Nearest Neighbors,Distance-based,0.5,92,2,3,56,0.9673,0.9684,0.9655,0.9735,0.9861,0.9905,0.0293
+MODEL-MLP-BASE,MLP Classifier,Neural Network,0.5,91,2,4,56,0.9608,0.9579,0.9655,0.9681,0.9833,0.9925,0.0477
+MODEL-DT-BASE,Decision Tree,Tree-based,0.5,88,2,7,56,0.9412,0.9263,0.9655,0.9514,0.9459,0.9515,0.0588

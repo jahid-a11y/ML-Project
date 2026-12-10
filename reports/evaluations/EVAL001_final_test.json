@@ -1,0 +1,114 @@
+{
+  "eval_id": "EVAL001",
+  "tune_id": "TUNE-GB",
+  "model_version": "denguesense_pipeline_v1",
+  "artifact_sha256": "24500057138fa5db3853d8bbbfd7fc074c231d81fcbad604975c50aae8c05737",
+  "dataset_sha256": "2fe2621d35a42223e704b60581496e8a586a00913b16bc29393b46d4394f1c31",
+  "split_sha256": "c894faee70d12635f62f0d2c9a5d6b555f59c8efe4930b7eba1bc1e760e36674",
+  "operating_threshold": 0.4,
+  "single_shot_confirmation": true,
+  "held_out_metrics": {
+    "n_samples": 153,
+    "threshold": 0.4,
+    "tp": 93,
+    "fp": 1,
+    "fn": 2,
+    "tn": 57,
+    "accuracy": 0.9804,
+    "pos_precision": 0.9894,
+    "pos_recall_sensitivity": 0.9789,
+    "specificity": 0.9828,
+    "pos_f1": 0.9841,
+    "macro_f1": 0.9792,
+    "roc_auc": 0.9955,
+    "pr_auc": 0.9972,
+    "brier_score": 0.0214
+  },
+  "bootstrap_95_ci_10000": {
+    "accuracy": [
+      0.9542,
+      1.0
+    ],
+    "pos_precision": [
+      0.9681,
+      1.0
+    ],
+    "pos_recall_sensitivity": [
+      0.9474,
+      1.0
+    ],
+    "specificity": [
+      0.9483,
+      1.0
+    ],
+    "pos_f1": [
+      0.963,
+      1.0
+    ],
+    "roc_auc": [
+      0.9873,
+      1.0
+    ],
+    "pr_auc": [
+      0.9921,
+      1.0
+    ],
+    "brier_score": [
+      0.0057,
+      0.0421
+    ]
+  },
+  "error_cases": [
+    {
+      "split_row_index": 559,
+      "outcome_type": "FN",
+      "y_true": 1,
+      "y_score": 0.078796,
+      "age": 23,
+      "district": "Dhaka",
+      "max_temperature_f": "101",
+      "headache_severity": 8,
+      "retro_orbital_pain": 0,
+      "muscle_pain": 5,
+      "early_appetite_loss": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_fatigue": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_bleeding": "No (\u09a8\u09be)",
+      "early_abdominal_pain": "No (\u09a8\u09be)",
+      "vomiting_per_day": 3
+    },
+    {
+      "split_row_index": 854,
+      "outcome_type": "FN",
+      "y_true": 1,
+      "y_score": 0.204115,
+      "age": 36,
+      "district": "Dhaka",
+      "max_temperature_f": "102",
+      "headache_severity": 7,
+      "retro_orbital_pain": 6,
+      "muscle_pain": 7,
+      "early_appetite_loss": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_fatigue": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_bleeding": "No (\u09a8\u09be)",
+      "early_abdominal_pain": "No (\u09a8\u09be)",
+      "vomiting_per_day": 1
+    },
+    {
+      "split_row_index": 893,
+      "outcome_type": "FP",
+      "y_true": 0,
+      "y_score": 0.970405,
+      "age": 40,
+      "district": "Dhaka",
+      "max_temperature_f": "102",
+      "headache_severity": 10,
+      "retro_orbital_pain": 5,
+      "muscle_pain": 4,
+      "early_appetite_loss": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_fatigue": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "early_bleeding": "No (\u09a8\u09be)",
+      "early_abdominal_pain": "Yes (\u09b9\u09cd\u09af\u09be\u0981)",
+      "vomiting_per_day": 3
+    }
+  ]
+}

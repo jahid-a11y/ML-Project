@@ -1,0 +1,9 @@
+subgroup_variable,subgroup,n_test,n_positive,n_negative,tp,fp,fn,tn,accuracy,sensitivity,specificity,roc_auc,sample_note
+Gender,Male,123,78,45,76,1,2,44,0.9756,0.9744,0.9778,0.9943,Adequate descriptive stratum
+Gender,Female,30,17,13,17,0,0,13,1.0,1.0,1.0,1.0,Adequate descriptive stratum
+Location,Dhaka,111,69,42,67,1,2,41,0.973,0.971,0.9762,0.9941,Adequate descriptive stratum
+Location,Non-Dhaka,42,26,16,26,0,0,16,1.0,1.0,1.0,1.0,Adequate descriptive stratum
+Area Type,Urban,123,78,45,76,1,2,44,0.9756,0.9744,0.9778,0.9952,Adequate descriptive stratum
+Area Type,Semi-urban / Rural,30,17,13,17,0,0,13,1.0,1.0,1.0,1.0,Adequate descriptive stratum
+Temp Integrity,Clean Numeric Temp,153,95,58,93,1,2,57,0.9804,0.9789,0.9828,0.9955,Adequate descriptive stratum
+Temp Integrity,Imputed / Missing Temp,0,0,0,0,0,0,0,,,,,Zero samples in SPLIT001 test
