@@ -954,10 +954,10 @@ def _render_dataset_and_team_view(lang: str, txt: dict[str, str], predictor: Den
 
     members = [
         ("AN", "Abdur Rahman Nayeem", "232-15-143", "Hyperparameter Tuning & Evaluation Review"),
-        ("RM", "Md. Rakib Mondol", "232-15-146", "Explainability & Validation"),
+        ("RM", "Md. Rakib Mondol", "232-15-146", "XAI, Validation & Final Testing"),
         ("JI", "Jahidul Islam", "232-15-258", "Team Lead, Model Fit & App Engineering"),
-        ("ST", "Sumaiya Islam Trisha", "232-15-700", "Problem Formulation, EDA & Preprocessing"),
-        ("SN", "Sanzida Akter Nupur", "232-15-759", "Presentation Slides & Project Report"),
+        ("ST", "Sumaiya Islam Trisha", "232-15-700", "Problem Formulation & EDA"),
+        ("SN", "Sanzida Akter Nupur", "232-15-759", "Data Preprocessing"),
     ]
     tcols = st.columns(5)
     for col, (initials, name, sid, role) in zip(tcols, members):
